@@ -1,0 +1,47 @@
+digraph Dialog {
+  graph [rankdir=LR, bgcolor="#ffffff", margin=0.1, pad=0.18, nodesep=0.27, ranksep=0.74, fontname="Arial"];
+  node [shape=box, style="filled,rounded", color="#b9c9de", fillcolor="#f3f6fa", fontname="Arial", fontsize=11, margin="0.14,0.10"];
+  edge [color="#547097", fontcolor="#33455d", fontname="Arial", fontsize=9];
+  login [label="LOGIN\nВыбор роли", fillcolor="#d9e5f0"];
+  switch_role [label="LOGIN-RESUME\nСмена роли", fillcolor="#d9e5f0"];
+  subgraph cluster_teacher {
+    graph [label="Преподаватель", color="#9cb8dc", style=rounded];
+    th [label="T-HOME\nРабочий стол"];
+    control [label="T-LESSON-KEYS\nКонтроль по моделям данных"];
+    tl [label="T-RESULTS\nСписок результатов"];
+    tc [label="T-GRADE-ZVEREVA-KEYS\nКарточка результата"];
+    form [label="T-ADD-BASE / T-EDIT-BASE\nФорма оценки"];
+    error [label="T-ADD-ERROR\nОценка обязательна", fillcolor="#fdecef"];
+    saved [label="T-ADD-SAVED / T-EDIT-SAVED\nНовая или исправленная оценка", fillcolor="#e9f7ee"];
+    th -> control -> tl -> tc -> form;
+    form -> error [label="Пустое поле"];
+    error -> form [label="Выбрать оценку"];
+    form -> saved [label="Подтвердить"];
+    form -> tc [label="Отменить", style=dashed];
+  }
+  subgraph cluster_staff {
+    graph [label="Сотрудник кафедры", color="#9cb8dc", style=rounded];
+    sh [label="S-HOME\nРабочий стол"];
+    rs [label="R-ALL / R-SEARCH\nНайти ту же оценку"];
+    filtered [label="R-BOTH / R-EMPTY / R-DESC\nДва фильтра, пустой список, сортировка"];
+    sc [label="S-GRADE-ZVEREVA-KEYS\nКарточка результата"];
+    analysis [label="A-MAIN / A-ATTENTION\nСводка и детализация"];
+    doc [label="D-MAIN\nВедомость"];
+    options [label="D-MAIN-OPTIONS / NAME / FOLDER\nИмя, папка, PDF"];
+    finish [label="D-MAIN-SAVED\nПодтверждение", fillcolor="#e9f7ee"];
+    students [label="S-STUDENTS\nСписок студентов"];
+    student_form [label="S-STUDENT-BLANK / READY\nЛичные сведения + группа"];
+    student_card [label="S-STUDENT-CREATED / SAVED\nКарточка и изменение контакта"];
+    sh -> rs -> sc -> analysis -> doc -> options -> finish;
+    rs -> filtered;
+    filtered -> rs [label="Сбросить", style=dashed];
+    options -> doc [label="Отменить", style=dashed];
+    sh -> students -> student_form -> student_card;
+  }
+  login -> th;
+  login -> sh;
+  saved -> switch_role [label="Выйти с изменениями"];
+  switch_role -> sh [label="Войти"];
+  switch_role -> th [style=dashed];
+  switch_role -> login [label="Начать заново", style=dashed];
+}

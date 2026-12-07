@@ -1,0 +1,18 @@
+digraph AIS {
+  graph [rankdir=LR, bgcolor="#ffffff", margin=0.15, pad=0.2, nodesep=0.55, ranksep=0.95, fontname="Arial"];
+  node [shape=box, style="filled,rounded", fillcolor="#edf4ff", color="#adc3e2", fontname="Arial", fontsize=12, margin="0.16,0.12"];
+  edge [color="#557096", fontcolor="#33455d", fontname="Arial", fontsize=10];
+  teacher [label="Преподаватель ИУ5", fillcolor="#d9e5f0"];
+  staff [label="Сотрудник кафедры ИУ5", fillcolor="#d9e5f0"];
+  folders [label="Папки пользователя\nгде хранится PDF", fillcolor="#f4f6f9"];
+  subgraph cluster_system {
+    label="Проектируемая АИС учёта учебного процесса ИУ5";
+    color="#adc3e2"; style="rounded"; fontname="Arial"; fontcolor="#15365b";
+    app [label="Рабочее приложение\nСписки, карточки, контроль,\nуспеваемость и ведомости"];
+    db [shape=cylinder, label="Локальное учебное хранилище\nМодель и ограничения ЛР 1.2"];
+    app -> db [label="Читает данные\nи сохраняет изменения"];
+  }
+  teacher -> app [label="Вводит и исправляет оценки\nпо своим дисциплинам"];
+  staff -> app [label="Ведёт карточки, анализирует\nрезультаты, формирует ведомости"];
+  app -> folders [label="Сохраняет ведомость"];
+}
