@@ -1,0 +1,43 @@
+{
+  "academicYear": "2026/2027",
+  "groups": [
+    {"number":"ИУ5-34Б","admissionYear":2025},
+    {"number":"ИУ5-35Б","admissionYear":2025}
+  ],
+  "teachers": [
+    {"id":"gromov","name":"Громов Алексей Сергеевич","position":"Доцент"},
+    {"id":"belova","name":"Белова Ирина Викторовна","position":"Старший преподаватель"}
+  ],
+  "disciplines": [
+    {"id":"models","name":"Модели данных"},
+    {"id":"programming","name":"Основы программирования"}
+  ],
+  "assignments": [["models","gromov"],["programming","belova"]],
+  "courses": [
+    {"id":"models34","discipline":"models","teacher":"gromov","group":"ИУ5-34Б","semester":3},
+    {"id":"programming35","discipline":"programming","teacher":"belova","group":"ИУ5-35Б","semester":3}
+  ],
+  "lessons": [
+    {"id":"keys","course":"models34","topic":"Ключи и нормализация","kind":"семинар","date":"2026-12-07","room":"512л","controlType":"Контрольная работа"},
+    {"id":"functions","course":"programming35","topic":"Функции и модули","kind":"лабораторная работа","date":"2026-12-08","room":"514л","controlType":"Защита лабораторной работы"}
+  ],
+  "students": [
+    {"id":"akulov","name":"Акулов Павел Денисович","group":"ИУ5-34Б"},
+    {"id":"berezina","name":"Березина Нина Олеговна","group":"ИУ5-34Б"},
+    {"id":"zvereva","name":"Зверева Вера Андреевна","group":"ИУ5-34Б"},
+    {"id":"kazin","name":"Казин Илья Романович","group":"ИУ5-34Б"},
+    {"id":"morozova","name":"Морозова Лидия Игоревна","group":"ИУ5-34Б"},
+    {"id":"savin","name":"Савин Егор Петрович","group":"ИУ5-35Б"},
+    {"id":"titova","name":"Титова Инна Дмитриевна","group":"ИУ5-35Б"}
+  ],
+  "newStudent": {"id":"rybina","surname":"Рыбина","firstName":"Яна","patronymic":"Олеговна","name":"Рыбина Яна Олеговна","group":"ИУ5-35Б","birthDate":"2007-11-18","email":"yana.rybina@example.test","updatedEmail":"y.rybina@example.test"},
+  "results": [
+    {"student":"akulov","lesson":"keys","grade":5},
+    {"student":"berezina","lesson":"keys","grade":4},
+    {"student":"kazin","lesson":"keys","grade":3},
+    {"student":"morozova","lesson":"keys","grade":2},
+    {"student":"savin","lesson":"functions","grade":4},
+    {"student":"titova","lesson":"functions","grade":5}
+  ],
+  "target": {"student":"zvereva","lesson":"keys","defenseGrade":2,"correctedGrade":4}
+}

@@ -1,0 +1,48 @@
+figma.showUI(__html__, {width: 520, height: 410, title: 'АИС ИУ5'});
+const show = status => figma.ui.postMessage({status});
+const uploads = new Map();
+function upload(file, bytes) {
+  return new Promise((resolve, reject) => {
+    uploads.set(file, {resolve, reject});
+    figma.ui.postMessage({file, bytes});
+  });
+}
+function utf8(value) {
+  return Uint8Array.from(encodeURIComponent(value).replace(/%([a-f\d]{2})/gi, (_, code) => String.fromCharCode(parseInt(code, 16))), c => c.charCodeAt(0));
+}
+async function audit() {
+  await figma.loadAllPagesAsync();
+  const pages = figma.root.children.map(page => {
+    const nodes = page.findAll();
+    return {
+      page: page.name, count: nodes.length,
+      components: nodes.filter(n => n.type === 'COMPONENT' || n.type === 'COMPONENT_SET').slice(0, 100).map(n => [n.id, n.name, n.width, n.height]),
+      reactions: nodes.filter(n => n.reactions && n.reactions.length).length,
+      flow: page.flowStartingPoints,
+      roots: page.children.map(n => [n.name, n.type]),
+    };
+  });
+  const styles = (await figma.getLocalTextStylesAsync()).map(s => [s.name, s.fontName, s.fontSize]);
+  const text = JSON.stringify({pages, styles}, null, 2);
+  show(text);
+  try { await upload('source-inventory.json', utf8(text)); } catch (_) { show(text); }
+}
+let busy = false;
+figma.ui.onmessage = async message => {
+  if (message.ready && AUTO) message.command = AUTO;
+  if (message.ack) {
+    const call = uploads.get(message.ack);
+    uploads.delete(message.ack);
+    if (call) message.error ? call.reject(Error(message.error)) : call.resolve();
+    return;
+  }
+  if (busy) return;
+  busy = true;
+  try {
+    if (message.command === 'audit') await audit();
+    if (message.command === 'build') await buildPrototype();
+    if (message.command === 'export') await exportPrototype();
+  } catch (error) {
+    show(`${String(error)}\n${error.stack || ''}`);
+  } finally { busy = false; }
+};
