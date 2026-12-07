@@ -140,7 +140,7 @@ function staffStudentForms() {
     field(p,'Отчество',filled?ns.patronymic:'При наличии',20,170,313,{placeholder:!filled});
     field(p,'Дата рождения',filled?formatDate(ns.birthDate):'ДД.ММ.ГГГГ',350,170,313,{placeholder:!filled});
     field(p,'Электронная почта',filled?ns.email:'name@example.test',20,260,313,{placeholder:!filled});
-    field(p,'Учебная группа *',group?ns.group:'Выберите группу',350,260,313,{drop:true,placeholder:!group,to:filled?(step==='GROUP'?'S-STUDENT-SAMPLE':'S-STUDENT-GROUP'):undefined});
+    field(p,'Учебная группа *',group?ns.group:filled?'Выберите группу':'Сначала заполните ФИО',350,260,313,{drop:filled,disabled:!filled,placeholder:!group,to:filled?(step==='GROUP'?'S-STUDENT-SAMPLE':'S-STUDENT-GROUP'):undefined});
     text(p,'* Обязательные поля',20,337,{size:13,color:C.muted});
     line(p,0,394,683);
     button(p,'Отмена',410,411,'S-STUDENTS',{width:105});
@@ -166,18 +166,19 @@ function teacherResults() {
     }
   }
   for(const mode of ['ADD','EDIT']) {
-    const states=mode==='ADD'?['BASE','MENU','ERROR',...scale]:['BASE','MENU',...scale];
+    const choices=[demo.defenseGrade,demo.correctedGrade];
+    const states=mode==='ADD'?['BASE','MENU','ERROR',...choices]:['BASE','MENU',...choices];
     for(const pick of states) {
       const id=`T-${mode}-${pick}`;
       const isGrade=typeof pick==='number';
       const originalLinks=LINKS.length;
       const f=makeGradeCard(id,'t',targetStudent,mainLesson);
       LINKS.splice(originalLinks);
-      const p=modal(f,mode==='ADD'?'Внесение результата':'Исправление результата',targetStudent.name,595,455);
+      const p=modal(f,mode==='ADD'?'Внесение результата':'Исправление результата',targetStudent.name,595,455,350);
       field(p,'Вид контроля',mainLesson.controlType,24,106,276,{disabled:true});
       field(p,'Дата контроля',formatDate(mainLesson.date),319,106,252,{disabled:true});
       field(p,'Оценка *',isGrade?String(pick):mode==='EDIT'?bind('grade'):'Выберите оценку',24,198,276,{drop:true,to:`T-${mode}-${pick==='MENU'?'BASE':'MENU'}`,placeholder:!isGrade&&mode==='ADD',error:pick==='ERROR'?'Выберите оценку от 2 до 5.':null});
-      if(pick==='MENU')menu(p,'Оценки',24,263,276,scale.map(g=>[String(g),`T-${mode}-${g}`,false]));
+      if(pick==='MENU')menu(p,'Оценки',24,263,276,choices.map(g=>[String(g),`T-${mode}-${g}`,false]));
       const close=resultCard('t',targetStudent,mainLesson);
       if(pick!=='MENU') {
         button(p,'Отмена',318,370,close,{width:95});
@@ -205,8 +206,8 @@ function makeGradeCard(id,role,s,l,success) {
   if(role==='t'&&dynamic) {
     const add=button(box,'Внести оценку',18,129,'T-ADD-BASE',{kind:'primary',width:172});
     const edit=button(box,'Исправить оценку',18,129,'T-EDIT-BASE',{kind:'primary',width:190});
-    add.setBoundVariable('visible',state.showAddGrade);
-    edit.setBoundVariable('visible',state.hasGrade);
+    bindLayer(add,'visible','showAddGrade');
+    bindLayer(edit,'visible','hasGrade');
   }
   if(role==='s')button(box,'Смотреть успеваемость',18,129,l.id===demo.lesson?'A-MAIN':'A-OTHER',{width:230});
   return f;
@@ -271,7 +272,7 @@ function analytics() {
         const studentsToShow=[targetStudent,students.morozova];
         studentsToShow.forEach((s,i)=>{
           const box=panel(f,s.name,'Оценка 2 · неудовлетворительно',X,303+i*113,CW,96,resultCard('s',s,l));
-          if(s.id===demo.student)box.setBoundVariable('visible',state.showTargetFailed);
+          if(s.id===demo.student)bindLayer(box,'visible','showTargetFailed');
         });
         text(p,bind('failed'),CW-192,29,{size:24,weight:'semibold',color:C.red});
         text(p,'оценки «2»',CW-192,59,{size:13,color:C.muted});
@@ -385,20 +386,24 @@ async function loadTypography() {
   catch (_) { await Promise.all(Object.values(inter).map(f=>figma.loadFontAsync(f))); font=inter; }
   await Promise.all(Object.values(inter).map(f=>figma.loadFontAsync(f)));
 }
-function compile(route) {
-  if(typeof route==='string')return compile(go(route));
-  if(route.key) {
-    const alias={type:'VARIABLE_ALIAS',resolvedType:'BOOLEAN',value:{type:'VARIABLE_ALIAS',id:state[route.key].id}};
-    const condition={type:'EXPRESSION',resolvedType:'BOOLEAN',value:{expressionFunction:'EQUALS',expressionArguments:[alias,{type:'BOOLEAN',resolvedType:'BOOLEAN',value:true}]}};
-    return [{type:'CONDITIONAL',conditionalBlocks:[{condition,actions:compile(route.yes)},{actions:compile(route.no)}]}];
+function resolve(route, values) {
+  if(typeof route==='string')return go(route);
+  return route.key ? resolve(values[route.key]?route.yes:route.no,values) : route;
+}
+function snapshot(values) {
+  return `${values.grade==='—'?'0':values.grade}${values.studentAdded?(values.email===DATA.newStudent.updatedEmail?'2':'1'):'0'}`;
+}
+function layerOwner(node) {
+  const path=[];
+  let current=node;
+  let x=0,y=0;
+  while(!current.getPluginData('screen')) {
+    x+=current.x; y+=current.y;
+    const parent=current.parent;
+    path.unshift(parent.children.findIndex(child=>child.id===current.id));
+    current=parent;
   }
-  const target=SCREENS.get(route.to);
-  if(!target)throw Error(`Экран назначения не найден: ${route.to}`);
-  const assignments=Object.entries(route.set||{}).map(([key,value])=>{
-    const type=typeof value==='boolean'?'BOOLEAN':'STRING';
-    return {type:'SET_VARIABLE',variableId:state[key].id,variableValue:{type,resolvedType:type,value}};
-  });
-  return [...assignments,{type:'NODE',destinationId:target.id,navigation:'NAVIGATE',transition:null,resetScrollPosition:true}];
+  return {id:screenId(current),path,x,y};
 }
 async function buildPrototype() {
   if(!/^АИС ИУ5/.test(figma.root.name))throw Error('Для сборки откройте отдельную копию АИС ИУ5.');
@@ -412,34 +417,90 @@ async function buildPrototype() {
     COMPONENTS.set(name,component);
   }
   const previous=figma.root.children.find(p=>p.name===PAGE);
-  const oldCollections=await figma.variables.getLocalVariableCollectionsAsync();
-  collection=figma.variables.createVariableCollection('Демонстрационные данные');
-  state={}; SCREENS.clear(); LINKS.length=0;
-  for(const [key,value] of Object.entries(DEFAULT)) {
-    const variable=figma.variables.createVariable(key,collection,typeof value==='boolean'?'BOOLEAN':'STRING');
-    variable.setValueForMode(collection.defaultModeId,value);
-    state[key]=variable;
-  }
+  const previousMasters=figma.root.children.find(p=>p.name==='Редактируемые экраны');
+  SCREENS.clear(); LINKS.length=0; BINDINGS.length=0;
   screenPage=figma.createPage(); screenPage.name='Сборка прототипа';
+  const masters=figma.createPage(); masters.name='Сборка компонентов';
   await figma.setCurrentPageAsync(screenPage);
+  let total=0;
   try {
     loginScreens(); homeScreens(); directories('t'); directories('s'); staffStudentForms(); teacherResults(); staffFilters(); analytics(); documents();
-    show(`Создано ${SCREENS.size} редактируемых экранов. Настраиваются переходы…`);
-    const owner=node=>{let p=node; while(!p.getPluginData('screen'))p=p.parent; return p;};
-    const links=LINKS.map(({node,label,route})=>({node,label,route,from:screenId(owner(node)),actions:compile(route)}));
-    for(let i=0;i<links.length;i+=40) {
-      await Promise.all(links.slice(i,i+40).map(async ({node,label,actions,from,route})=>{
-        if(route.to===from&&!route.set)return;
-        try { await node.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions}]); }
-        catch (error) { throw Error(`${from} / ${label}: ${String(error)}`); }
-      }));
+    const linksByScreen=new Map([...SCREENS.keys()].map(id=>[id,[]]));
+    const bindingsByScreen=new Map([...SCREENS.keys()].map(id=>[id,[]]));
+    const visibility=new Map(BINDINGS.filter(binding=>binding.property==='visible').map(({node,key})=>[node.id,key]));
+    for(const entry of LINKS) {
+      const bounds=layerOwner(entry.node);
+      let layer=entry.node, visibleWhen;
+      while(!layer.getPluginData('screen')) {
+        if(visibility.has(layer.id))visibleWhen=visibility.get(layer.id);
+        layer=layer.parent;
+      }
+      linksByScreen.get(bounds.id).push({...entry,...bounds,visibleWhen,w:entry.node.width,h:entry.node.height});
     }
-    const screenshotsMeta=links.map(({node,label,route,from})=>({node:node.id,label,from,route})).filter(l=>l.route.to!==l.from||l.route.set);
-    for(const [id,node] of SCREENS)node.setPluginData('links',JSON.stringify(screenshotsMeta.filter(link=>link.from===id)));
-    screenPage.setPluginData('collection',collection.id);
+    for(const binding of BINDINGS) {
+      const {id,path}=layerOwner(binding.node);
+      bindingsByScreen.get(id).push({...binding,path});
+    }
+    const variants=new Map(), visuals=new Map(), queue=[];
+    function obtain(id, values) {
+      const suffix=snapshot(values), ref=`${id}/${suffix}`;
+      if(variants.has(ref))return variants.get(ref);
+      const index=variants.size;
+      const base=SCREENS.get(id);
+      if(!base)throw Error(`Не найден переход к ${id}`);
+      const metadata=JSON.parse(base.getPluginData('screen'));
+      const bindings=bindingsByScreen.get(id);
+      const visualKey=JSON.stringify(bindings.map(({key})=>values[key]));
+      const visualRef=`${id}/${visualKey}`;
+      if(!visuals.has(visualRef)) {
+        const root=base.clone();
+        for(const {path,property,key} of bindings) {
+          const layer=path.reduce((parent,i)=>parent.children[i],root);
+          layer[property]=values[key];
+        }
+        const component=figma.createComponentFromNode(root);
+        const masterIndex=visuals.size;
+        masters.appendChild(component);
+        component.x=(masterIndex%5)*1512;
+        component.y=Math.floor(masterIndex/5)*880;
+        component.name=`${id} · ${metadata.title} · ${suffix}`;
+        visuals.set(visualRef,component);
+      }
+      const scene=frame(screenPage,`${id} · ${metadata.title}${suffix==='00'?'':` · ${suffix}`}`,(index%9)*1512,Math.floor(index/9)*880,W,H,C.bg);
+      scene.clipsContent=true;
+      const master=visuals.get(visualRef);
+      const instance=master.createInstance(); scene.appendChild(instance);
+      instance.x=0; instance.y=0;
+      scene.setPluginData('screen',JSON.stringify({...metadata,context:suffix,ref,visual:master.id}));
+      variants.set(ref,scene);
+      queue.push({id,ref,scene,values});
+      return scene;
+    }
+    obtain('LOGIN',DEFAULT);
+    const reactions=[];
+    for(const {id,ref,scene,values} of queue) {
+      const entries=[];
+      for(const {label,route,visibleWhen,x,y,w,h} of linksByScreen.get(id)) {
+        if(visibleWhen&&!values[visibleWhen])continue;
+        const selected=resolve(route,values);
+        const target=obtain(selected.to,{...values,...selected.set});
+        if(target.id===scene.id)continue;
+        const hot=frame(scene,`Переход: ${label}`,x,y,w,h);
+        hot.fills=[{type:'SOLID',color:rgb(C.white),opacity:0.001}];
+        entries.push({node:hot.id,label,bounds:[x,y,w,h],from:ref,to:JSON.parse(target.getPluginData('screen')).ref,change:selected.set ? Object.keys(selected.set) : []});
+        reactions.push({hot,target});
+      }
+      scene.setPluginData('links',JSON.stringify(entries));
+    }
+    show(`Создано ${visuals.size} редактируемых макетов и ${variants.size} состояний прототипа. Настраиваются переходы…`);
+    for(let i=0;i<reactions.length;i+=160) {
+      await Promise.all(reactions.slice(i,i+160).map(({hot,target})=>hot.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'NODE',destinationId:target.id,navigation:'NAVIGATE',transition:null}]}])));
+    }
+    for(const base of SCREENS.values())base.remove();
+    total=variants.size;
   } catch(error) {
     await figma.setCurrentPageAsync(library);
-    screenPage.remove(); collection.remove();
+    screenPage.remove(); masters.remove();
     throw error;
   }
   if(library.name!==LIBRARY) {
@@ -454,47 +515,83 @@ async function buildPrototype() {
     library.name=LIBRARY;
   }
   if(previous)previous.remove();
-  for(const p of Array.from(figma.root.children))if(p!==screenPage&&p!==library&&['Wireframes','Mockups и прототип'].includes(p.name))p.remove();
-  for(const old of oldCollections)if(old.name==='Демонстрационные данные')old.remove();
+  if(previousMasters)previousMasters.remove();
+  for(const p of Array.from(figma.root.children))if(![screenPage,masters,library].includes(p)&&['Wireframes','Mockups и прототип'].includes(p.name))p.remove();
+  for(const old of await figma.variables.getLocalVariableCollectionsAsync())if(old.name==='Демонстрационные данные')old.remove();
   screenPage.name=PAGE;
+  masters.name='Редактируемые экраны';
+  screenPage.setPluginData('font',font.regular.family);
   figma.root.insertChild(0,screenPage);
-  const start=SCREENS.get('LOGIN');
+  figma.root.insertChild(1,masters);
+  const start=screenPage.children[0];
   figma.currentPage.selection=[start];
   figma.viewport.scrollAndZoomIntoView([start]);
-  show(`Готово: ${SCREENS.size} экранов, ${LINKS.length} назначений. На выбранном фрейме «Вход» добавьте Flow starting point в редакторе.`);
+  show(`Готово: ${SCREENS.size} экранов, ${total} связанных состояний. На выбранном фрейме «Вход» добавьте Flow starting point.`);
+  figma.notify(`Готово: ${SCREENS.size} экранов, ${total} состояний`, {timeout:14000});
 }
-function exportState(id) {
-  if(id.startsWith('S-STUDENT-SAVED'))return {studentAdded:true,email:DATA.newStudent.updatedEmail,...afterGrade(2)};
-  if(id.startsWith('T-EDIT')||id.endsWith('CORRECTION'))return afterGrade(id==='T-EDIT-SAVED'||id.endsWith('CORRECTION')?4:2);
-  if(id.endsWith('BEFORE')||id==='LOGIN'||id==='T-RESULTS'||id.startsWith('T-ADD-')&&id!=='T-ADD-SAVED'||id.startsWith('T-GRADE'))return {};
-  if(id==='S-PERSON-RYBINA'||id==='S-STUDENT-CREATED')return {studentAdded:true,...afterGrade(2)};
-  return afterGrade(2);
+async function polishAndExport() {
+  const masters=figma.root.children.find(p=>p.name==='Редактируемые экраны');
+  const page=figma.root.children.find(p=>p.name===PAGE);
+  if(!page||!masters)throw Error('Сначала соберите прототип.');
+  await masters.loadAsync();
+  for(const component of masters.children) {
+    const gradeDialog=component.children.find(n=>n.name==='Внесение результата'||n.name==='Исправление результата');
+    if(gradeDialog)gradeDialog.children.find(n=>n.name==='Разделитель').y=350;
+    if(/^S-STUDENT-(BLANK|ERROR) ·/.test(component.name)) {
+      const field=component.findOne(n=>n.type==='FRAME'&&n.name==='Учебная группа *');
+      field.fills=paint(C.subtle);
+      field.children.filter(n=>n.type==='INSTANCE').forEach(n=>{n.visible=false;});
+      const label=field.findOne(n=>n.type==='TEXT');
+      await figma.loadFontAsync(label.fontName);
+      label.characters='Сначала заполните ФИО';
+    }
+  }
+  const forbidden=/SQL|SQLite|внешн(?:ий|его) ключ|первичн(?:ый|ого) ключ|\bNULL\b|таблиц[ауы] БД|Корнеев|student1@example.com/i;
+  const labels=masters.findAll(n=>n.type==='TEXT');
+  const matches=labels.filter(n=>forbidden.test(n.characters));
+  if(matches.length)throw Error(`В пользовательских слоях найдено ${matches.length} нежелательных подписей.`);
+  page.setPluginData('textAudit',JSON.stringify({labels:labels.length,forbidden:matches.length}));
+  await exportPrototype();
+}
+async function selectStart() {
+  const page=figma.root.children.find(p=>p.name===PAGE);
+  if(!page)throw Error('Сначала соберите прототип.');
+  await figma.setCurrentPageAsync(page);
+  const start=page.children.find(n=>n.getPluginData('screen')&&JSON.parse(n.getPluginData('screen')).ref==='LOGIN/00');
+  page.selection=[start];
+  figma.viewport.scrollAndZoomIntoView([start]);
+  figma.closePlugin(`Вход: ${start.id}`);
+}
+function representativeContext(id) {
+  if(id==='S-STUDENT-SAVED')return '22';
+  if(id==='S-PERSON-RYBINA'||id==='S-STUDENT-CREATED'||id.endsWith('NEW'))return '21';
+  if(id==='T-EDIT-SAVED')return '40';
+  if(id==='LOGIN'||id==='T-RESULTS'||id.startsWith('T-ADD-')&&id!=='T-ADD-SAVED'||id.startsWith('T-GRADE'))return '00';
+  return '20';
 }
 async function exportPrototype() {
   const page=figma.root.children.find(p=>p.name===PAGE);
   if(!page)throw Error('Сначала соберите прототип.');
   await page.loadAsync();
-  const id=page.getPluginData('collection');
-  const col=await figma.variables.getVariableCollectionByIdAsync(id);
-  const vars=await Promise.all(col.variableIds.map(v=>figma.variables.getVariableByIdAsync(v)));
-  const initial=Object.fromEntries(vars.map(v=>[v.name,v.valuesByMode[col.defaultModeId]]));
-  const nodes=page.children.filter(n=>n.getPluginData('screen'));
-  const extras=[['A-MAIN-BEFORE','A-MAIN'],['A-MAIN-AFTER-CORRECTION','A-MAIN'],['D-MAIN-BEFORE','D-MAIN'],['T-RESULTS-AFTER','T-RESULTS']];
-  const queue=[...nodes.map(n=>[screenId(n),n]),...extras.map(([name,id])=>[name,nodes.find(n=>screenId(n)===id)])];
-  const registry={page:page.id,flow:page.flowStartingPoints,font:font.regular?.family||'SF Pro / Inter',screens:nodes.map(n=>({...JSON.parse(n.getPluginData('screen')),node:n.id})),links:nodes.flatMap(n=>JSON.parse(n.getPluginData('links'))),extraScreenshots:Object.fromEntries(extras)};
+  const records=page.children.filter(n=>n.getPluginData('screen')).map(n=>({node:n,...JSON.parse(n.getPluginData('screen'))}));
+  const preferred=new Map(), already=new Map(), queue=[];
+  for(const entry of records) {
+    if(!preferred.has(entry.id)||entry.context===representativeContext(entry.id))preferred.set(entry.id,entry);
+  }
+  for(const [id,entry] of preferred) {
+    queue.push([id,entry]); already.set(entry.visual,id);
+  }
+  for(const entry of records) {
+    if(already.has(entry.visual))continue;
+    const name=`${entry.id}-STATE-${entry.context}`;
+    queue.push([name,entry]); already.set(entry.visual,name);
+  }
+  const registry={page:page.id,flow:page.flowStartingPoints,font:page.getPluginData('font'),textAudit:JSON.parse(page.getPluginData('textAudit')||'null'),screens:records.map(({node,...screen})=>({...screen,node:node.id,screenshot:already.get(screen.visual)})),links:records.flatMap(({node})=>JSON.parse(node.getPluginData('links')))};
   await upload('registry.json',utf8(JSON.stringify(registry,null,2)));
-  let current=initial;
-  try {
-    for(const [i,[name,node]] of queue.entries()) {
-      show(`Экспорт PNG ${i+1} из ${queue.length}: ${name}`);
-      const sample={...initial,...exportState(name)};
-      for(const v of vars)if(sample[v.name]!==current[v.name])v.setValueForMode(col.defaultModeId,sample[v.name]);
-      current=sample;
-      const png=await node.exportAsync({format:'PNG',constraint:{type:'SCALE',value:1.5}});
-      await upload(`${name}.png`,png);
-    }
-  } finally {
-    for(const v of vars)if(initial[v.name]!==current[v.name])v.setValueForMode(col.defaultModeId,initial[v.name]);
+  for(const [i,[name,{node}]] of queue.entries()) {
+    show(`Экспорт PNG ${i+1} из ${queue.length}: ${name}`);
+    const png=await node.exportAsync({format:'PNG',constraint:{type:'SCALE',value:1.5}});
+    await upload(`${name}.png`,png);
   }
   show(`Экспорт завершён. PNG: ${queue.length}. Реестр: registry.json.`);
 }

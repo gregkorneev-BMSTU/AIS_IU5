@@ -1,5 +1,6 @@
-figma.showUI(__html__, {width: 520, height: 410, title: 'АИС ИУ5'});
-const show = status => figma.ui.postMessage({status});
+if (!['build','select'].includes(AUTO)) figma.showUI(__html__, {width: 520, height: 410, title: 'АИС ИУ5'});
+const show = status => { if (!['build','select'].includes(AUTO)) figma.ui.postMessage({status}); };
+
 const uploads = new Map();
 function upload(file, bytes) {
   return new Promise((resolve, reject) => {
@@ -29,20 +30,30 @@ async function audit() {
 }
 let busy = false;
 figma.ui.onmessage = async message => {
-  if (message.ready && AUTO) message.command = AUTO;
+  if (message.ready && ['export','polish'].includes(AUTO)) message.command = AUTO;
   if (message.ack) {
     const call = uploads.get(message.ack);
     uploads.delete(message.ack);
     if (call) message.error ? call.reject(Error(message.error)) : call.resolve();
     return;
   }
+  if (message.command) await run(message.command);
+};
+async function run(command) {
   if (busy) return;
   busy = true;
   try {
-    if (message.command === 'audit') await audit();
-    if (message.command === 'build') await buildPrototype();
-    if (message.command === 'export') await exportPrototype();
+    if (command === 'audit') await audit();
+    if (command === 'select') await selectStart();
+    if (command === 'build') {
+      await buildPrototype();
+      if (AUTO === 'build') figma.closePlugin('Прототип собран.');
+    }
+    if (command === 'export') await exportPrototype();
+    if (command === 'polish') await polishAndExport();
   } catch (error) {
     show(`${String(error)}\n${error.stack || ''}`);
+    if (AUTO === 'build') figma.closePlugin(String(error));
+    else figma.notify(String(error), {error:true,timeout:14000});
   } finally { busy = false; }
-};
+}

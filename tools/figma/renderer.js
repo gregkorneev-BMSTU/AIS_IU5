@@ -5,7 +5,7 @@ const C = {
   red:'#A6222A', lightRed:'#FDEDEF', amber:'#7A4B04', lightAmber:'#FFF3DC',
 };
 const W = 1440, H = 800, SX = 240, X = 272, CW = 1136;
-const SCREENS = new Map(), LINKS = [], COMPONENTS = new Map();
+const SCREENS = new Map(), LINKS = [], COMPONENTS = new Map(), BINDINGS = [];
 const byId = list => Object.fromEntries(list.map(item => [item.id, item]));
 const teachers = byId(DATA.teachers), disciplines = byId(DATA.disciplines), courses = byId(DATA.courses);
 const lessons = byId(DATA.lessons), students = byId([...DATA.students, DATA.newStudent]);
@@ -34,7 +34,7 @@ function metricSummary(lesson, grade) {
   stats.sheetTotals = `С оценкой ${stats.graded}    Средний балл ${stats.average}    Положительные ${stats.pass}`;
   return stats;
 }
-let font = {}, state = {}, collection;
+let font = {};
 const DEFAULT = {
   hasGrade:false, hasChanges:false, showAddGrade:true, grade:'—', gradeStatus:'Ожидает оценки', showTargetFailed:false,
   studentAdded:false, email:DATA.newStudent.email, ...metricSummary(mainLesson),
@@ -71,8 +71,11 @@ function text(parent, value, x, y, options = {}) {
   }
   node.textAlignHorizontal = align;
   node.x=x; node.y=y;
-  if (typeof value !== 'string') node.setBoundVariable('characters',state[value.key]);
+  if (typeof value !== 'string') bindLayer(node,'characters',value.key);
   return node;
+}
+function bindLayer(node, property, key) {
+  BINDINGS.push({node,property,key});
 }
 function layout(node, mode, gap=0, pad=0) {
   node.layoutMode = mode; node.itemSpacing = gap;
@@ -242,13 +245,13 @@ function brand(p,x,y) {
   text(p,'Кафедра ИУ5',x+52,y+1,{size:17,weight:'semibold'});
   text(p,'Учёт учебного процесса',x+52,y+24,{size:12,color:C.muted});
 }
-function modal(f,title,description,w=570,h=450) {
+function modal(f,title,description,w=570,h=450,footerStart=h-67) {
   const veil=frame(f,'Подложка диалога',0,0,W,H,'#192840'); veil.opacity=.42;
   const p=frame(f,title,(W-w)/2,(H-h)/2,w,h,C.white,{radius:15,border:C.border});
   p.effects=[{type:'DROP_SHADOW',color:{r:.07,g:.12,b:.24,a:.24},offset:{x:0,y:15},radius:30,spread:0,visible:true,blendMode:'NORMAL'}];
   text(p,title,24,21,{size:23,weight:'semibold',width:w-48});
   text(p,description,24,58,{size:14,color:C.muted,width:w-48});
-  line(p,0,h-67,w);
+  line(p,0,footerStart,w);
   return p;
 }
 function detail(f, rows, {x=X,y=191,w=725,title='Сведения'}={}) {
