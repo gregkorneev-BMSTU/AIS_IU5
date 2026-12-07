@@ -140,7 +140,7 @@ function staffStudentForms() {
     field(p,'Отчество',filled?ns.patronymic:'При наличии',20,170,313,{placeholder:!filled});
     field(p,'Дата рождения',filled?formatDate(ns.birthDate):'ДД.ММ.ГГГГ',350,170,313,{placeholder:!filled});
     field(p,'Электронная почта',filled?ns.email:'name@example.test',20,260,313,{placeholder:!filled});
-    field(p,'Учебная группа *',group?ns.group:filled?'Выберите группу':'Сначала заполните ФИО',350,260,313,{drop:filled,disabled:!filled,placeholder:!group,to:filled?(step==='GROUP'?'S-STUDENT-SAMPLE':'S-STUDENT-GROUP'):undefined});
+    field(p,'Учебная группа *',group?ns.group:'Выберите группу',350,260,313,{drop:true,placeholder:!group,to:filled?(step==='GROUP'?'S-STUDENT-SAMPLE':'S-STUDENT-GROUP'):undefined});
     text(p,'* Обязательные поля',20,337,{size:13,color:C.muted});
     line(p,0,394,683);
     button(p,'Отмена',410,411,'S-STUDENTS',{width:105});
@@ -174,7 +174,7 @@ function teacherResults() {
       const originalLinks=LINKS.length;
       const f=makeGradeCard(id,'t',targetStudent,mainLesson);
       LINKS.splice(originalLinks);
-      const p=modal(f,mode==='ADD'?'Внесение результата':'Исправление результата',targetStudent.name,595,455,350);
+      const p=modal(f,mode==='ADD'?'Внесение результата':'Исправление результата',targetStudent.name,595,455);
       field(p,'Вид контроля',mainLesson.controlType,24,106,276,{disabled:true});
       field(p,'Дата контроля',formatDate(mainLesson.date),319,106,252,{disabled:true});
       field(p,'Оценка *',isGrade?String(pick):mode==='EDIT'?bind('grade'):'Выберите оценку',24,198,276,{drop:true,to:`T-${mode}-${pick==='MENU'?'BASE':'MENU'}`,placeholder:!isGrade&&mode==='ADD',error:pick==='ERROR'?'Выберите оценку от 2 до 5.':null});
@@ -487,7 +487,7 @@ async function buildPrototype() {
         if(target.id===scene.id)continue;
         const hot=frame(scene,`Переход: ${label}`,x,y,w,h);
         hot.fills=[{type:'SOLID',color:rgb(C.white),opacity:0.001}];
-        entries.push({node:hot.id,label,bounds:[x,y,w,h],from:ref,to:JSON.parse(target.getPluginData('screen')).ref,change:selected.set ? Object.keys(selected.set) : []});
+        entries.push({node:hot.id,label,from:ref,to:JSON.parse(target.getPluginData('screen')).ref,change:selected.set ? Object.keys(selected.set) : []});
         reactions.push({hot,target});
       }
       scene.setPluginData('links',JSON.stringify(entries));
@@ -529,39 +529,6 @@ async function buildPrototype() {
   show(`Готово: ${SCREENS.size} экранов, ${total} связанных состояний. На выбранном фрейме «Вход» добавьте Flow starting point.`);
   figma.notify(`Готово: ${SCREENS.size} экранов, ${total} состояний`, {timeout:14000});
 }
-async function polishAndExport() {
-  const masters=figma.root.children.find(p=>p.name==='Редактируемые экраны');
-  const page=figma.root.children.find(p=>p.name===PAGE);
-  if(!page||!masters)throw Error('Сначала соберите прототип.');
-  await masters.loadAsync();
-  for(const component of masters.children) {
-    const gradeDialog=component.children.find(n=>n.name==='Внесение результата'||n.name==='Исправление результата');
-    if(gradeDialog)gradeDialog.children.find(n=>n.name==='Разделитель').y=350;
-    if(/^S-STUDENT-(BLANK|ERROR) ·/.test(component.name)) {
-      const field=component.findOne(n=>n.type==='FRAME'&&n.name==='Учебная группа *');
-      field.fills=paint(C.subtle);
-      field.children.filter(n=>n.type==='INSTANCE').forEach(n=>{n.visible=false;});
-      const label=field.findOne(n=>n.type==='TEXT');
-      await figma.loadFontAsync(label.fontName);
-      label.characters='Сначала заполните ФИО';
-    }
-  }
-  const forbidden=/SQL|SQLite|внешн(?:ий|его) ключ|первичн(?:ый|ого) ключ|\bNULL\b|таблиц[ауы] БД|Корнеев|student1@example.com/i;
-  const labels=masters.findAll(n=>n.type==='TEXT');
-  const matches=labels.filter(n=>forbidden.test(n.characters));
-  if(matches.length)throw Error(`В пользовательских слоях найдено ${matches.length} нежелательных подписей.`);
-  page.setPluginData('textAudit',JSON.stringify({labels:labels.length,forbidden:matches.length}));
-  await exportPrototype();
-}
-async function selectStart() {
-  const page=figma.root.children.find(p=>p.name===PAGE);
-  if(!page)throw Error('Сначала соберите прототип.');
-  await figma.setCurrentPageAsync(page);
-  const start=page.children.find(n=>n.getPluginData('screen')&&JSON.parse(n.getPluginData('screen')).ref==='LOGIN/00');
-  page.selection=[start];
-  figma.viewport.scrollAndZoomIntoView([start]);
-  figma.closePlugin(`Вход: ${start.id}`);
-}
 function representativeContext(id) {
   if(id==='S-STUDENT-SAVED')return '22';
   if(id==='S-PERSON-RYBINA'||id==='S-STUDENT-CREATED'||id.endsWith('NEW'))return '21';
@@ -586,7 +553,7 @@ async function exportPrototype() {
     const name=`${entry.id}-STATE-${entry.context}`;
     queue.push([name,entry]); already.set(entry.visual,name);
   }
-  const registry={page:page.id,flow:page.flowStartingPoints,font:page.getPluginData('font'),textAudit:JSON.parse(page.getPluginData('textAudit')||'null'),screens:records.map(({node,...screen})=>({...screen,node:node.id,screenshot:already.get(screen.visual)})),links:records.flatMap(({node})=>JSON.parse(node.getPluginData('links')))};
+  const registry={page:page.id,flow:page.flowStartingPoints,font:page.getPluginData('font'),screens:records.map(({node,...screen})=>({...screen,node:node.id,screenshot:already.get(screen.visual)})),links:records.flatMap(({node})=>JSON.parse(node.getPluginData('links')))};
   await upload('registry.json',utf8(JSON.stringify(registry,null,2)));
   for(const [i,[name,{node}]] of queue.entries()) {
     show(`Экспорт PNG ${i+1} из ${queue.length}: ${name}`);

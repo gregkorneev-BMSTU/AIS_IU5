@@ -245,13 +245,13 @@ function brand(p,x,y) {
   text(p,'Кафедра ИУ5',x+52,y+1,{size:17,weight:'semibold'});
   text(p,'Учёт учебного процесса',x+52,y+24,{size:12,color:C.muted});
 }
-function modal(f,title,description,w=570,h=450,footerStart=h-67) {
+function modal(f,title,description,w=570,h=450) {
   const veil=frame(f,'Подложка диалога',0,0,W,H,'#192840'); veil.opacity=.42;
   const p=frame(f,title,(W-w)/2,(H-h)/2,w,h,C.white,{radius:15,border:C.border});
   p.effects=[{type:'DROP_SHADOW',color:{r:.07,g:.12,b:.24,a:.24},offset:{x:0,y:15},radius:30,spread:0,visible:true,blendMode:'NORMAL'}];
   text(p,title,24,21,{size:23,weight:'semibold',width:w-48});
   text(p,description,24,58,{size:14,color:C.muted,width:w-48});
-  line(p,0,footerStart,w);
+  line(p,0,h-67,w);
   return p;
 }
 function detail(f, rows, {x=X,y=191,w=725,title='Сведения'}={}) {
