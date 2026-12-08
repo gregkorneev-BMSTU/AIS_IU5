@@ -72,8 +72,8 @@ function directories(role) {
     detail(sd,[['Учебная группа',c.group,groupRoute(role,c.group)],['Преподаватель',teachers[c.teacher].name,own?null:`S-TEACHER-${c.teacher.toUpperCase()}`],['Семестр',String(c.semester)],['Занятие',l.topic,lessonCard(role,l)]]);
     const lst=make(lessonCard(role,l),l.topic,role,'Занятия',`${labelCourse(c)} / ${c.group}`,['Занятия',`${pre}-LESSONS`]);
     detail(lst,[['Дата',formatDate(l.date)],['Вид занятия',l.kind.charAt(0).toUpperCase()+l.kind.slice(1)],['Аудитория',l.room],['Дисциплина',labelCourse(c),disciplineCard(role,c)],['Учебная группа',c.group,groupRoute(role,c.group)],['Вид контроля',l.controlType]]);
-    const side=panel(lst,'Результаты контроля',own?'Откройте список студентов, чтобы внести оценку.':'Откройте список студентов с результатами этого контроля.',X+750,191,386,152);
-    button(side,'Открыть результаты',18,96,own?'T-RESULTS':'R-ALL',{kind:'primary',width:203});
+    const side=panel(lst,'Результаты контроля',own?'Откройте список студентов, чтобы внести оценку.':'В общем списке выберите группу и дисциплину.',X+750,191,386,152);
+    button(side,own?'Открыть результаты':'Все результаты контроля',18,96,own?'T-RESULTS':'R-ALL',{kind:'primary',width:own?203:226});
   }
   for(const g of visibleGroups) {
     const c=visibleCourses.find(c=>c.group===g.number);
@@ -163,11 +163,11 @@ function analytics() {
     button(filters,'Декабрь 2026',17,35,isEmpty?'A-MAIN':null,{kind:isEmpty?'secondary':'primary',width:134});
     button(filters,'Ноябрь 2026',162,35,isEmpty?null:'A-EMPTY',{kind:isEmpty?'primary':'secondary',width:134});
     text(filters,'Группа и дисциплина',327,12,{size:13,weight:'semibold',color:C.body});
-    button(filters,`${mainCourse.group} / ${labelCourse(mainCourse)}`,327,35,isOther||isEmpty?'A-MAIN':null,{kind:!isOther&&!isEmpty?'primary':'secondary',width:260});
+    button(filters,`${mainCourse.group} / ${labelCourse(mainCourse)}`,327,35,isOther?'A-MAIN':null,{kind:isEmpty?'disabled':isOther?'secondary':'primary',width:260});
     const other=courses[lessons.functions.course];
-    button(filters,`${other.group} / ${labelCourse(other)}`,599,35,isOther?null:'A-OTHER',{kind:isOther?'primary':'secondary',width:340});
+    button(filters,`${other.group} / ${labelCourse(other)}`,599,35,isOther||isEmpty?null:'A-OTHER',{kind:isEmpty?'disabled':isOther?'primary':'secondary',width:340});
     if(isEmpty) {
-      note(f,'За выбранный период результатов нет','В ноябре в выборке нет контрольных работ. Выберите декабрь 2026.',X,300,CW);
+      note(f,'За выбранный период результатов нет','В ноябре нет контрольных работ в обеих группах. Выберите декабрь 2026.',X,300,CW);
     } else {
       const metric=[['С оценкой','graded',C.blueDark],['Средний балл','average',C.ink],['Положительные','pass',C.green],['Оценки «2»','failed',C.red]];
       metric.forEach(([label,key,color],i)=>{
@@ -261,7 +261,7 @@ function gradeEditor(tile,{grade,mode,selection,success}) {
   const shown=selection||grade;
   field(p,'Оценка *',shown?String(shown):'Выберите оценку',24,198,276,{
     drop:true,to:change(gradeState(grade,mode==='menu'?'form':'menu')),placeholder:!shown,
-    error:mode==='error'?'Выберите оценку от 2 до 5.':null,
+    error:mode==='error'?`Для демонстрации выберите ${demo.defenseGrade} или ${demo.correctedGrade}.`:null,
   });
   const result=!shown?gradeState(0,'error'):shown===grade?saved:gradeState(shown,edit?'corrected':'entered');
   button(p,'Сохранить',424,399,change(result),{kind:'primary',width:147});
@@ -289,7 +289,7 @@ const person = DATA.newStudent;
 const studentState=(stage,mode='view')=>`U-${stage}-${mode}`.toUpperCase();
 const studentModels=[
   {stage:0, modes:['view','blank','sample','group','ready','error','group-error']},
-  {stage:1, modes:['view','created','edit','change']}, {stage:2, modes:['view','updated','edit','change']},
+  {stage:1, modes:['view','created','edit','change']}, {stage:2, modes:['view','updated']},
 ].flatMap(({stage,modes})=>modes.map(mode=>({id:studentState(stage,mode),stage,mode,added:stage>0,
   values:{email:stage===2?person.updatedEmail:person.email}})));
 function staffStudents() {
@@ -315,12 +315,12 @@ function staffStudents() {
   registerStudentProjection(id,(parent,{stage,mode,values})=>{
     if(!stage)return;
     const close=change(studentState(stage));
-    button(parent,'Редактировать',X+517,385,change(studentState(stage,'edit')),{kind:'primary',width:192});
+    if(stage===1)button(parent,'Редактировать',X+517,385,change(studentState(stage,'edit')),{kind:'primary',width:192});
     if(mode==='updated')note(parent,'Контактные данные сохранены','В карточке студента указан новый адрес.',X,454,CW,'green');
     if(!['edit','change'].includes(mode))return;
     const p=modal(parent,'Редактирование студента',person.name,570,300,close);
     field(p,'Электронная почта',mode==='change'?person.updatedEmail:values.email,24,103,522);
-    if(stage===1&&mode==='edit')button(p,'Подставить новый адрес',24,179,change(studentState(stage,'change')),{width:224});
+    if(mode==='edit')button(p,'Подставить новый адрес',24,179,change(studentState(stage,'change')),{width:224});
     button(p,'Сохранить',398,244,mode==='change'?change(studentState(2,'updated')):close,{kind:'primary',width:148});
   });
 }
@@ -334,7 +334,8 @@ function studentAddForm(parent,mode) {
   field(p,'Отчество',filled?person.patronymic:'При наличии',24,208,323,{placeholder:!filled});
   field(p,'Дата рождения',filled?formatDate(person.birthDate):'ДД.ММ.ГГГГ',371,208,335,{placeholder:!filled});
   field(p,'Электронная почта',filled?person.email:'name@example.test',24,310,323,{placeholder:!filled});
-  field(p,'Учебная группа *',ready?person.group:'Выберите группу',371,310,335,{drop:true,placeholder:!ready,
+  const groupValue=ready?person.group:filled?'Выберите группу':'Сначала подставьте пример';
+  field(p,'Учебная группа *',groupValue,371,310,335,{drop:filled,disabled:!filled,placeholder:!ready,
     to:filled?to(mode==='group'?'sample':'group'):null,error:mode==='group-error'?'Выберите учебную группу.':null});
   text(p,'* Обязательные поля',24,415,{size:13,color:C.muted});
   button(p,'Добавить',573,468,ready?change(studentState(1,'created')):to(filled?'group-error':'error'),{kind:'primary',width:133});
@@ -380,7 +381,8 @@ function staffFilters() {
       button(control,value,subjectX,37,i===subject&&mode==='list'?null:view(group,i),{width,kind:i===subject?'primary':'secondary'});
       subjectX+=width+8;
     });
-    button(control,'Сбросить',1013,79,group||subject||mode!=='list'?change(defaultId):null,{width:107});
+    const hasConditions=Boolean(group||subject||mode!=='list');
+    button(control,'Сбросить',1013,79,hasConditions?change(defaultId):null,{kind:hasConditions?'secondary':'disabled',width:107});
     if(selectedSearch)text(control,'Поиск по фамилии «Зверева»',17,89,{size:13,color:C.muted});
     const relevant=resultRecords.filter(({s,c})=>(!group||groupNames[group]===c.group)&&(!subject||subjects[subject]===labelCourse(c))&&(!selectedSearch||s.id===demo.student))
       .sort((a,b)=>nameOrder(a.s,b.s)*(mode==='desc'?-1:1));

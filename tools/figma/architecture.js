@@ -36,6 +36,16 @@ function buildSet(name,models,w,h,draw) {
   bankY+=set.height+96;
   return variants;
 }
+function buildModalShield() {
+  const states=[{id:'SHIELD-A',next:'SHIELD-B'},{id:'SHIELD-B',next:'SHIELD-A'}];
+  const variants=buildSet('Подложка диалога',states,W,H,(root,{next})=>{
+    const veil=frame(root,'Затемнение',0,0,W,H,'#192840');
+    veil.opacity=.42;
+    // Present hit-tests reactions through decorative layers. Identical shield states consume clicks under the form.
+    action(veil,'Оставить диалог открытым',change(next));
+  });
+  return variants.get(states[0].id);
+}
 function parentPosition(node) {
   let x=0,y=0;
   let root=node;
@@ -165,6 +175,7 @@ async function buildPrototype() {
   try {
     loginScreens(); homeScreens(); directories('t'); directories('s'); staffStudents();
     teacherResults(); staffFilters(); analytics(); documents(); pdfDialog();
+    modalShield=buildModalShield();
     bindProjections();
     buildBridge('grade',gradeModels());
     buildBridge('student',studentModels);
@@ -218,10 +229,7 @@ const sampleStates=[
   ['D-PDF-SAVED','D-MAIN',{grade:'G-4-VIEW-0',pdf:'PDF-11-SAVED'}],
 ];
 function exportSpec(screens) {
-  const preferred=screens.filter(({id})=>
-    !/^(?:[TS]-GRADE-|[TS]-PERSON-)/.test(id)||
-    /(?:ZVEREVA|MOROZOVA|RYBINA|SAVIN)/.test(id));
-  return [...preferred.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates];
+  return [...screens.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates];
 }
 async function exportPrototype(page=figma.root.children.filter(p=>p.name===PAGE).at(-1)) {
   if(!page)throw Error('Сначала соберите компактную страницу прототипа.');

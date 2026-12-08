@@ -110,8 +110,9 @@ function button(p, label, x, y, to, {kind='secondary', width, symbol}={}) {
     labelNode.fontName=font.medium;
     labelNode.characters=label;
   } else {
-    const shape=frame(box,'Фон',0,0,w,h,kind==='primary'?C.blue:C.white,{radius:7,border:kind==='primary'?C.blue:C.border});
-    const t=text(shape,label,0,9,{weight:'medium'});
+    const fill=kind==='primary'?C.blue:kind==='disabled'?C.subtle:C.white;
+    const shape=frame(box,'Фон',0,0,w,h,fill,{radius:7,border:kind==='primary'?C.blue:C.border});
+    const t=text(shape,label,0,9,{weight:'medium',color:kind==='disabled'?C.muted:C.ink});
     t.x=(w-t.width-(symbol?22:0))/2+(symbol?22:0);
     if (symbol) icon(shape,symbol,t.x-23,11);
   }
@@ -288,8 +289,9 @@ function brand(p,x,y) {
   text(p,'Кафедра ИУ5',x+52,y+1,{size:17,weight:'semibold'});
   text(p,'Учёт учебного процесса',x+52,y+24,{size:12,color:C.muted});
 }
+let modalShield;
 function modal(f,title,description,w=570,h=450,cancel) {
-  const veil=frame(f,'Подложка диалога',0,0,W,H,'#192840'); veil.opacity=.42;
+  placeInstance(f,modalShield,0,0);
   const p=frame(f,title,(W-w)/2,(H-h)/2,w,h,C.white,{radius:15,border:C.border});
   p.effects=[{type:'DROP_SHADOW',color:{r:.07,g:.12,b:.24,a:.24},offset:{x:0,y:15},radius:30,spread:0,visible:true,blendMode:'NORMAL'}];
   text(p,title,24,21,{size:23,weight:'semibold',width:w-48});

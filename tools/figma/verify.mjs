@@ -77,6 +77,8 @@ action('T-RESULTS','Зверева Вера Андреевна','T-GRADE-ZVEREVA
 action('G-0-FORM-0','Сохранить','G-0-ERROR-0','CHANGE_TO');
 action('G-0-PICKED-2','Сохранить','G-2-ENTERED-0','CHANGE_TO');
 action('G-2-PICKED-4','Сохранить','G-4-CORRECTED-0','CHANGE_TO');
+action('SHIELD-A','Оставить диалог открытым','SHIELD-B','CHANGE_TO');
+action('SHIELD-B','Оставить диалог открытым','SHIELD-A','CHANGE_TO');
 action('U-0-READY','Добавить','U-1-CREATED','CHANGE_TO');
 action('U-1-CHANGE','Отмена','U-1-VIEW','CHANGE_TO');
 action('U-1-CHANGE','Сохранить','U-2-UPDATED','CHANGE_TO');
@@ -93,6 +95,8 @@ action('PDF-11-OPTIONS','Сохранить','PDF-11-SAVED','CHANGE_TO');
 action('PDF-11-SAVED','Готово',null,'CLOSE');
 const screenshots = new Set(registry.screenshots.map(({name})=>name));
 assert.equal(screenshots.size,registry.totals.screenshots);
+const screenCaptures = new Set(registry.screenshots.filter(({name,screen})=>name===screen).map(({screen})=>screen));
+assert.deepEqual(screenCaptures,new Set(registry.screens.filter(({kind})=>kind==='screen').map(({id})=>id)));
 for(const {screen,states} of registry.screenshots) {
   assert.equal(index.get(screen)?.kind,'screen');
   for(const id of Object.values(states))assert.equal(index.get(id)?.kind,'variant');

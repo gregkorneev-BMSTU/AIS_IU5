@@ -6,8 +6,8 @@
     "variants": 28,
     "transitions": 0
   },
-  "page": "8377:251550",
-  "start": "8377:251551",
+  "page": "10368:7237",
+  "start": "10368:7238",
   "fileKey": null,
   "before": {
     "frames": 1164,
@@ -20,11 +20,11 @@
   "totals": {
     "frames": 58,
     "components": 52,
-    "componentSets": 10,
+    "componentSets": 11,
     "variants": 80,
-    "transitions": 387,
+    "transitions": 380,
     "overlays": 1,
-    "screenshots": 66
+    "screenshots": 80
   },
   "screens": [
     {
@@ -33,7 +33,7 @@
       "role": "Вход",
       "section": "Вход",
       "kind": "screen",
-      "node": "8377:251551"
+      "node": "10368:7238"
     },
     {
       "id": "RESTART",
@@ -41,7 +41,7 @@
       "role": "Вход",
       "section": "Вход",
       "kind": "screen",
-      "node": "8377:251578"
+      "node": "10368:7265"
     },
     {
       "id": "T-HOME",
@@ -49,7 +49,7 @@
       "role": "Преподаватель",
       "section": "Главная",
       "kind": "screen",
-      "node": "8377:251608"
+      "node": "10368:7295"
     },
     {
       "id": "NAV-T",
@@ -57,7 +57,7 @@
       "role": "Преподаватель",
       "section": "Боковая панель",
       "kind": "component",
-      "node": "8377:251609"
+      "node": "10368:7296"
     },
     {
       "id": "NAV-EXIT",
@@ -65,7 +65,7 @@
       "role": "Общий",
       "section": "Шапка",
       "kind": "component",
-      "node": "8377:251704"
+      "node": "10368:7391"
     },
     {
       "id": "S-HOME",
@@ -73,7 +73,7 @@
       "role": "Сотрудник кафедры",
       "section": "Главная",
       "kind": "screen",
-      "node": "8377:251738"
+      "node": "10368:7425"
     },
     {
       "id": "NAV-S",
@@ -81,7 +81,7 @@
       "role": "Сотрудник кафедры",
       "section": "Боковая панель",
       "kind": "component",
-      "node": "8377:251739"
+      "node": "10368:7426"
     },
     {
       "id": "T-DISC",
@@ -89,7 +89,7 @@
       "role": "Преподаватель",
       "section": "Мои дисциплины",
       "kind": "screen",
-      "node": "8377:251927"
+      "node": "10368:7614"
     },
     {
       "id": "T-GROUPS",
@@ -97,7 +97,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252004"
+      "node": "10368:7691"
     },
     {
       "id": "T-LESSONS",
@@ -105,7 +105,7 @@
       "role": "Преподаватель",
       "section": "Занятия",
       "kind": "screen",
-      "node": "8377:252078"
+      "node": "10368:7765"
     },
     {
       "id": "T-SUBJECT-MODELS",
@@ -113,7 +113,7 @@
       "role": "Преподаватель",
       "section": "Мои дисциплины",
       "kind": "screen",
-      "node": "8377:252155"
+      "node": "10368:7842"
     },
     {
       "id": "DETAIL-1",
@@ -121,7 +121,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:252220"
+      "node": "10368:7907"
     },
     {
       "id": "DETAIL-2",
@@ -129,7 +129,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:252238"
+      "node": "10368:7925"
     },
     {
       "id": "T-LESSON-KEYS",
@@ -137,7 +137,7 @@
       "role": "Преподаватель",
       "section": "Занятия",
       "kind": "screen",
-      "node": "8377:252246"
+      "node": "10368:7933"
     },
     {
       "id": "DETAIL-3",
@@ -145,7 +145,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:252323"
+      "node": "10368:8010"
     },
     {
       "id": "T-GROUP-34",
@@ -153,7 +153,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252347"
+      "node": "10368:8034"
     },
     {
       "id": "T-PERSON-AKULOV",
@@ -161,7 +161,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252452"
+      "node": "10368:8139"
     },
     {
       "id": "T-PERSON-BEREZINA",
@@ -169,7 +169,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252533"
+      "node": "10368:8220"
     },
     {
       "id": "T-PERSON-ZVEREVA",
@@ -177,7 +177,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252614"
+      "node": "10368:8301"
     },
     {
       "id": "T-PERSON-KAZIN",
@@ -185,7 +185,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252695"
+      "node": "10368:8382"
     },
     {
       "id": "T-PERSON-MOROZOVA",
@@ -193,7 +193,7 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "8377:252776"
+      "node": "10368:8463"
     },
     {
       "id": "S-DISC",
@@ -201,7 +201,7 @@
       "role": "Сотрудник кафедры",
       "section": "Дисциплины",
       "kind": "screen",
-      "node": "8377:252857"
+      "node": "10368:8544"
     },
     {
       "id": "S-GROUPS",
@@ -209,7 +209,7 @@
       "role": "Сотрудник кафедры",
       "section": "Учебные группы",
       "kind": "screen",
-      "node": "8377:252972"
+      "node": "10368:8659"
     },
     {
       "id": "S-LESSONS",
@@ -217,7 +217,7 @@
       "role": "Сотрудник кафедры",
       "section": "Занятия",
       "kind": "screen",
-      "node": "8377:253083"
+      "node": "10368:8770"
     },
     {
       "id": "S-SUBJECT-MODELS",
@@ -225,7 +225,7 @@
       "role": "Сотрудник кафедры",
       "section": "Дисциплины",
       "kind": "screen",
-      "node": "8377:253198"
+      "node": "10368:8885"
     },
     {
       "id": "DETAIL-4",
@@ -233,7 +233,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253293"
+      "node": "10368:8980"
     },
     {
       "id": "DETAIL-5",
@@ -241,7 +241,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253303"
+      "node": "10368:8990"
     },
     {
       "id": "DETAIL-6",
@@ -249,7 +249,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253317"
+      "node": "10368:9004"
     },
     {
       "id": "S-LESSON-KEYS",
@@ -257,7 +257,7 @@
       "role": "Сотрудник кафедры",
       "section": "Занятия",
       "kind": "screen",
-      "node": "8377:253325"
+      "node": "10368:9012"
     },
     {
       "id": "DETAIL-7",
@@ -265,7 +265,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253432"
+      "node": "10368:9119"
     },
     {
       "id": "S-SUBJECT-PROGRAMMING",
@@ -273,7 +273,7 @@
       "role": "Сотрудник кафедры",
       "section": "Дисциплины",
       "kind": "screen",
-      "node": "8377:253456"
+      "node": "10368:9143"
     },
     {
       "id": "DETAIL-8",
@@ -281,7 +281,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253551"
+      "node": "10368:9238"
     },
     {
       "id": "DETAIL-9",
@@ -289,7 +289,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253561"
+      "node": "10368:9248"
     },
     {
       "id": "DETAIL-10",
@@ -297,7 +297,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253575"
+      "node": "10368:9262"
     },
     {
       "id": "S-LESSON-FUNCTIONS",
@@ -305,7 +305,7 @@
       "role": "Сотрудник кафедры",
       "section": "Занятия",
       "kind": "screen",
-      "node": "8377:253583"
+      "node": "10368:9270"
     },
     {
       "id": "DETAIL-11",
@@ -313,7 +313,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253690"
+      "node": "10368:9377"
     },
     {
       "id": "S-GROUP-34",
@@ -321,7 +321,7 @@
       "role": "Сотрудник кафедры",
       "section": "Учебные группы",
       "kind": "screen",
-      "node": "8377:253714"
+      "node": "10368:9401"
     },
     {
       "id": "S-GROUP-35",
@@ -329,7 +329,7 @@
       "role": "Сотрудник кафедры",
       "section": "Учебные группы",
       "kind": "screen",
-      "node": "8377:253854"
+      "node": "10368:9541"
     },
     {
       "id": "TABLE-GROUP-0",
@@ -337,7 +337,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253945"
+      "node": "10368:9632"
     },
     {
       "id": "TABLE-GROUP-1",
@@ -345,7 +345,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:253966"
+      "node": "10368:9653"
     },
     {
       "id": "S-PERSON-AKULOV",
@@ -353,7 +353,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254004"
+      "node": "10368:9691"
     },
     {
       "id": "S-PERSON-BEREZINA",
@@ -361,7 +361,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254115"
+      "node": "10368:9802"
     },
     {
       "id": "S-PERSON-ZVEREVA",
@@ -369,7 +369,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254226"
+      "node": "10368:9913"
     },
     {
       "id": "S-PERSON-KAZIN",
@@ -377,7 +377,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254337"
+      "node": "10368:10024"
     },
     {
       "id": "S-PERSON-MOROZOVA",
@@ -385,7 +385,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254448"
+      "node": "10368:10135"
     },
     {
       "id": "S-PERSON-SAVIN",
@@ -393,7 +393,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254559"
+      "node": "10368:10246"
     },
     {
       "id": "S-PERSON-TITOVA",
@@ -401,7 +401,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254670"
+      "node": "10368:10357"
     },
     {
       "id": "S-PERSON-RYBINA",
@@ -409,7 +409,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:254781"
+      "node": "10368:10468"
     },
     {
       "id": "S-TEACHERS",
@@ -417,7 +417,7 @@
       "role": "Сотрудник кафедры",
       "section": "Преподаватели",
       "kind": "screen",
-      "node": "8377:254897"
+      "node": "10368:10584"
     },
     {
       "id": "S-TEACHER-GROMOV",
@@ -425,7 +425,7 @@
       "role": "Сотрудник кафедры",
       "section": "Преподаватели",
       "kind": "screen",
-      "node": "8377:255008"
+      "node": "10368:10695"
     },
     {
       "id": "S-TEACHER-BELOVA",
@@ -433,7 +433,7 @@
       "role": "Сотрудник кафедры",
       "section": "Преподаватели",
       "kind": "screen",
-      "node": "8377:255123"
+      "node": "10368:10810"
     },
     {
       "id": "S-STUDENTS",
@@ -441,7 +441,7 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "8377:255238"
+      "node": "10368:10925"
     },
     {
       "id": "TABLE-STUDENTS-0",
@@ -449,7 +449,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:255325"
+      "node": "10368:11012"
     },
     {
       "id": "TABLE-STUDENTS-1",
@@ -457,7 +457,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:255385"
+      "node": "10368:11072"
     },
     {
       "id": "T-RESULTS",
@@ -465,7 +465,7 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:255452"
+      "node": "10368:11139"
     },
     {
       "id": "T-GRADE-AKULOV-KEYS",
@@ -473,7 +473,7 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:255565"
+      "node": "10368:11252"
     },
     {
       "id": "DETAIL-12",
@@ -481,7 +481,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:255630"
+      "node": "10368:11317"
     },
     {
       "id": "T-GRADE-BEREZINA-KEYS",
@@ -489,7 +489,7 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:255664"
+      "node": "10368:11351"
     },
     {
       "id": "DETAIL-13",
@@ -497,7 +497,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:255729"
+      "node": "10368:11416"
     },
     {
       "id": "T-GRADE-ZVEREVA-KEYS",
@@ -505,7 +505,7 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:255763"
+      "node": "10368:11450"
     },
     {
       "id": "DETAIL-14",
@@ -513,7 +513,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:255828"
+      "node": "10368:11515"
     },
     {
       "id": "T-GRADE-KAZIN-KEYS",
@@ -521,7 +521,7 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:255862"
+      "node": "10368:11549"
     },
     {
       "id": "DETAIL-15",
@@ -529,7 +529,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:255927"
+      "node": "10368:11614"
     },
     {
       "id": "T-GRADE-MOROZOVA-KEYS",
@@ -537,7 +537,7 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:255961"
+      "node": "10368:11648"
     },
     {
       "id": "DETAIL-16",
@@ -545,7 +545,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256026"
+      "node": "10368:11713"
     },
     {
       "id": "S-GRADE-AKULOV-KEYS",
@@ -553,7 +553,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256060"
+      "node": "10368:11747"
     },
     {
       "id": "DETAIL-17",
@@ -561,7 +561,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256155"
+      "node": "10368:11842"
     },
     {
       "id": "S-GRADE-BEREZINA-KEYS",
@@ -569,7 +569,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256192"
+      "node": "10368:11879"
     },
     {
       "id": "DETAIL-18",
@@ -577,7 +577,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256287"
+      "node": "10368:11974"
     },
     {
       "id": "S-GRADE-ZVEREVA-KEYS",
@@ -585,7 +585,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256324"
+      "node": "10368:12011"
     },
     {
       "id": "DETAIL-19",
@@ -593,7 +593,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256419"
+      "node": "10368:12106"
     },
     {
       "id": "S-GRADE-KAZIN-KEYS",
@@ -601,7 +601,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256456"
+      "node": "10368:12143"
     },
     {
       "id": "DETAIL-20",
@@ -609,7 +609,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256551"
+      "node": "10368:12238"
     },
     {
       "id": "S-GRADE-MOROZOVA-KEYS",
@@ -617,7 +617,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256588"
+      "node": "10368:12275"
     },
     {
       "id": "DETAIL-21",
@@ -625,7 +625,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256683"
+      "node": "10368:12370"
     },
     {
       "id": "S-GRADE-SAVIN-FUNCTIONS",
@@ -633,7 +633,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256720"
+      "node": "10368:12407"
     },
     {
       "id": "DETAIL-22",
@@ -641,7 +641,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256815"
+      "node": "10368:12502"
     },
     {
       "id": "S-GRADE-TITOVA-FUNCTIONS",
@@ -649,7 +649,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256852"
+      "node": "10368:12539"
     },
     {
       "id": "DETAIL-23",
@@ -657,7 +657,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:256947"
+      "node": "10368:12634"
     },
     {
       "id": "R-ALL",
@@ -665,7 +665,7 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "8377:256984"
+      "node": "10368:12671"
     },
     {
       "id": "TABLE-R-1",
@@ -673,7 +673,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:257103"
+      "node": "10368:12790"
     },
     {
       "id": "TABLE-R-2",
@@ -681,7 +681,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:257190"
+      "node": "10368:12877"
     },
     {
       "id": "TABLE-R-3",
@@ -689,7 +689,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:257404"
+      "node": "10368:13091"
     },
     {
       "id": "TABLE-R-4",
@@ -697,7 +697,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:257618"
+      "node": "10368:13305"
     },
     {
       "id": "TABLE-R-5",
@@ -705,7 +705,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:257785"
+      "node": "10368:13472"
     },
     {
       "id": "TABLE-R-6",
@@ -713,7 +713,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:258092"
+      "node": "10368:13779"
     },
     {
       "id": "F-00-SEARCH",
@@ -721,7 +721,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257071"
+      "node": "10368:12758"
     },
     {
       "id": "F-00-DESC",
@@ -729,7 +729,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257159"
+      "node": "10368:12846"
     },
     {
       "id": "F-00-LIST",
@@ -737,7 +737,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257373"
+      "node": "10368:13060"
     },
     {
       "id": "F-01-LIST",
@@ -745,7 +745,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257587"
+      "node": "10368:13274"
     },
     {
       "id": "F-02-LIST",
@@ -753,7 +753,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257754"
+      "node": "10368:13441"
     },
     {
       "id": "F-10-LIST",
@@ -761,7 +761,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257863"
+      "node": "10368:13550"
     },
     {
       "id": "F-11-LIST",
@@ -769,7 +769,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:257962"
+      "node": "10368:13649"
     },
     {
       "id": "F-12-LIST",
@@ -777,7 +777,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:258061"
+      "node": "10368:13748"
     },
     {
       "id": "F-20-LIST",
@@ -785,7 +785,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:258136"
+      "node": "10368:13823"
     },
     {
       "id": "F-21-LIST",
@@ -793,7 +793,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:258206"
+      "node": "10368:13893"
     },
     {
       "id": "F-22-LIST",
@@ -801,7 +801,7 @@
       "role": "Система",
       "section": "Выборка результатов",
       "kind": "variant",
-      "node": "8377:258259"
+      "node": "10368:13946"
     },
     {
       "id": "A-MAIN",
@@ -809,7 +809,7 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "8377:258453"
+      "node": "10368:14140"
     },
     {
       "id": "A-OTHER",
@@ -817,7 +817,7 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "8377:258593"
+      "node": "10368:14280"
     },
     {
       "id": "A-EMPTY",
@@ -825,7 +825,7 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "8377:258733"
+      "node": "10368:14420"
     },
     {
       "id": "A-ATTENTION",
@@ -833,7 +833,7 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "8377:258842"
+      "node": "10368:14529"
     },
     {
       "id": "ATTENTION-ZVEREVA",
@@ -841,7 +841,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:258936"
+      "node": "10368:14623"
     },
     {
       "id": "ATTENTION-MOROZOVA",
@@ -849,7 +849,7 @@
       "role": "Система",
       "section": "Компоненты",
       "kind": "component",
-      "node": "8377:258942"
+      "node": "10368:14629"
     },
     {
       "id": "A-ATTENTION-OTHER",
@@ -857,7 +857,7 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "8377:258950"
+      "node": "10368:14637"
     },
     {
       "id": "D-LIST",
@@ -865,7 +865,7 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "screen",
-      "node": "8377:259050"
+      "node": "10368:14737"
     },
     {
       "id": "D-MAIN",
@@ -873,7 +873,7 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "screen",
-      "node": "8377:259165"
+      "node": "10368:14852"
     },
     {
       "id": "D-OTHER",
@@ -881,7 +881,7 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "screen",
-      "node": "8377:259305"
+      "node": "10368:14992"
     },
     {
       "id": "O-PDF",
@@ -889,7 +889,7 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "overlay",
-      "node": "8377:259430"
+      "node": "10368:15117"
     },
     {
       "id": "PDF-00-OPTIONS",
@@ -897,7 +897,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259431"
+      "node": "10368:15118"
     },
     {
       "id": "PDF-00-SAVED",
@@ -905,7 +905,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259458"
+      "node": "10368:15145"
     },
     {
       "id": "PDF-01-OPTIONS",
@@ -913,7 +913,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259471"
+      "node": "10368:15158"
     },
     {
       "id": "PDF-01-SAVED",
@@ -921,7 +921,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259498"
+      "node": "10368:15185"
     },
     {
       "id": "PDF-10-OPTIONS",
@@ -929,7 +929,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259511"
+      "node": "10368:15198"
     },
     {
       "id": "PDF-10-SAVED",
@@ -937,7 +937,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259538"
+      "node": "10368:15225"
     },
     {
       "id": "PDF-11-OPTIONS",
@@ -945,7 +945,7 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259551"
+      "node": "10368:15238"
     },
     {
       "id": "PDF-11-SAVED",
@@ -953,7 +953,23 @@
       "role": "Система",
       "section": "Сохранение PDF",
       "kind": "variant",
-      "node": "8377:259578"
+      "node": "10368:15265"
+    },
+    {
+      "id": "SHIELD-A",
+      "title": "SHIELD-A",
+      "role": "Система",
+      "section": "Подложка диалога",
+      "kind": "variant",
+      "node": "10368:15306"
+    },
+    {
+      "id": "SHIELD-B",
+      "title": "SHIELD-B",
+      "role": "Система",
+      "section": "Подложка диалога",
+      "kind": "variant",
+      "node": "10368:15308"
     },
     {
       "id": "G-0-VIEW-0",
@@ -961,7 +977,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:259619"
+      "node": "10368:15311"
     },
     {
       "id": "G-0-FORM-0",
@@ -969,7 +985,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:259665"
+      "node": "10368:15357"
     },
     {
       "id": "G-0-MENU-0",
@@ -977,7 +993,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:259733"
+      "node": "10368:15426"
     },
     {
       "id": "G-0-ERROR-0",
@@ -985,7 +1001,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:259806"
+      "node": "10368:15500"
     },
     {
       "id": "G-0-PICKED-2",
@@ -993,7 +1009,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:259875"
+      "node": "10368:15570"
     },
     {
       "id": "G-0-PICKED-4",
@@ -1001,7 +1017,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:259943"
+      "node": "10368:15639"
     },
     {
       "id": "G-2-VIEW-0",
@@ -1009,7 +1025,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260011"
+      "node": "10368:15708"
     },
     {
       "id": "G-2-FORM-0",
@@ -1017,7 +1033,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260063"
+      "node": "10368:15760"
     },
     {
       "id": "G-2-MENU-0",
@@ -1025,7 +1041,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260137"
+      "node": "10368:15835"
     },
     {
       "id": "G-2-PICKED-4",
@@ -1033,7 +1049,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260219"
+      "node": "10368:15918"
     },
     {
       "id": "G-2-ENTERED-0",
@@ -1041,7 +1057,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260293"
+      "node": "10368:15993"
     },
     {
       "id": "G-2-CORRECTED-0",
@@ -1049,7 +1065,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260351"
+      "node": "10368:16051"
     },
     {
       "id": "G-4-VIEW-0",
@@ -1057,7 +1073,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260409"
+      "node": "10368:16109"
     },
     {
       "id": "G-4-FORM-0",
@@ -1065,7 +1081,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260455"
+      "node": "10368:16155"
     },
     {
       "id": "G-4-MENU-0",
@@ -1073,7 +1089,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260523"
+      "node": "10368:16224"
     },
     {
       "id": "G-4-PICKED-2",
@@ -1081,7 +1097,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260599"
+      "node": "10368:16301"
     },
     {
       "id": "G-4-ENTERED-0",
@@ -1089,7 +1105,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260667"
+      "node": "10368:16370"
     },
     {
       "id": "G-4-CORRECTED-0",
@@ -1097,7 +1113,7 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "8377:260719"
+      "node": "10368:16422"
     },
     {
       "id": "U-0-VIEW",
@@ -1105,7 +1121,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:263498"
+      "node": "10368:19201"
     },
     {
       "id": "U-0-BLANK",
@@ -1113,7 +1129,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:263587"
+      "node": "10368:19290"
     },
     {
       "id": "U-0-SAMPLE",
@@ -1121,7 +1137,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:263711"
+      "node": "10368:19413"
     },
     {
       "id": "U-0-GROUP",
@@ -1129,7 +1145,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:263832"
+      "node": "10368:19535"
     },
     {
       "id": "U-0-READY",
@@ -1137,7 +1153,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:263956"
+      "node": "10368:19660"
     },
     {
       "id": "U-0-ERROR",
@@ -1145,7 +1161,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264077"
+      "node": "10368:19782"
     },
     {
       "id": "U-0-GROUP-ERROR",
@@ -1153,7 +1169,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264202"
+      "node": "10368:19906"
     },
     {
       "id": "U-1-VIEW",
@@ -1161,7 +1177,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264324"
+      "node": "10368:20029"
     },
     {
       "id": "U-1-CREATED",
@@ -1169,7 +1185,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264426"
+      "node": "10368:20131"
     },
     {
       "id": "U-1-EDIT",
@@ -1177,7 +1193,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264534"
+      "node": "10368:20239"
     },
     {
       "id": "U-1-CHANGE",
@@ -1185,7 +1201,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264653"
+      "node": "10368:20359"
     },
     {
       "id": "U-2-VIEW",
@@ -1193,7 +1209,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264769"
+      "node": "10368:20476"
     },
     {
       "id": "U-2-UPDATED",
@@ -1201,23 +1217,7 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "8377:264871"
-    },
-    {
-      "id": "U-2-EDIT",
-      "title": "U-2-EDIT",
-      "role": "Система",
-      "section": "Карточка студента · общее состояние",
-      "kind": "variant",
-      "node": "8377:264979"
-    },
-    {
-      "id": "U-2-CHANGE",
-      "title": "U-2-CHANGE",
-      "role": "Система",
-      "section": "Карточка студента · общее состояние",
-      "kind": "variant",
-      "node": "8377:265095"
+      "node": "10368:20575"
     }
   ],
   "transitions": [
@@ -1226,2709 +1226,2660 @@
       "label": "Преподаватель",
       "target": "T-HOME",
       "type": "NAVIGATE",
-      "node": "8377:251563"
+      "node": "10368:7250"
     },
     {
       "from": "LOGIN",
       "label": "Сотрудник кафедры",
       "target": "S-HOME",
       "type": "NAVIGATE",
-      "node": "8377:251569"
+      "node": "10368:7256"
     },
     {
       "from": "LOGIN",
       "label": "Начать заново",
       "target": "RESTART",
       "type": "NAVIGATE",
-      "node": "8377:251575"
+      "node": "10368:7262"
     },
     {
       "from": "RESTART",
       "label": "Преподаватель",
       "target": "T-HOME",
       "type": "NAVIGATE",
-      "node": "8377:251590"
+      "node": "10368:7277"
     },
     {
       "from": "RESTART",
       "label": "Сотрудник кафедры",
       "target": "S-HOME",
       "type": "NAVIGATE",
-      "node": "8377:251596"
+      "node": "10368:7283"
     },
     {
       "from": "T-HOME",
       "label": "Открыть контроль",
       "target": "T-LESSON-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:251720"
+      "node": "10368:7407"
     },
     {
       "from": "T-HOME",
       "label": "Мои дисциплины",
       "target": "T-DISC",
       "type": "NAVIGATE",
-      "node": "8377:251723"
+      "node": "10368:7410"
     },
     {
       "from": "T-HOME",
       "label": "Мои группы",
       "target": "T-GROUPS",
       "type": "NAVIGATE",
-      "node": "8377:251728"
+      "node": "10368:7415"
     },
     {
       "from": "T-HOME",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:251733"
+      "node": "10368:7420"
     },
     {
       "from": "NAV-T",
       "label": "Главная",
       "target": "T-HOME",
       "type": "NAVIGATE",
-      "node": "8377:251616"
+      "node": "10368:7303"
     },
     {
       "from": "NAV-T",
       "label": "Мои дисциплины",
       "target": "T-DISC",
       "type": "NAVIGATE",
-      "node": "8377:251622"
+      "node": "10368:7309"
     },
     {
       "from": "NAV-T",
       "label": "Мои группы",
       "target": "T-GROUPS",
       "type": "NAVIGATE",
-      "node": "8377:251631"
+      "node": "10368:7318"
     },
     {
       "from": "NAV-T",
       "label": "Занятия",
       "target": "T-LESSONS",
       "type": "NAVIGATE",
-      "node": "8377:251639"
+      "node": "10368:7326"
     },
     {
       "from": "NAV-T",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:251645"
+      "node": "10368:7332"
     },
     {
       "from": "NAV-EXIT",
       "label": "Выйти",
       "target": "LOGIN",
       "type": "NAVIGATE",
-      "node": "8377:251705"
+      "node": "10368:7392"
     },
     {
       "from": "S-HOME",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:251900"
+      "node": "10368:7587"
     },
     {
       "from": "S-HOME",
       "label": "Успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:251905"
+      "node": "10368:7592"
     },
     {
       "from": "S-HOME",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:251910"
+      "node": "10368:7597"
     },
     {
       "from": "S-HOME",
       "label": "Ведомости",
       "target": "D-LIST",
       "type": "NAVIGATE",
-      "node": "8377:251915"
+      "node": "10368:7602"
     },
     {
       "from": "S-HOME",
       "label": "Контрольная работа по моделям данных",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:251920"
+      "node": "10368:7607"
     },
     {
       "from": "NAV-S",
       "label": "Главная",
       "target": "S-HOME",
       "type": "NAVIGATE",
-      "node": "8377:251746"
+      "node": "10368:7433"
     },
     {
       "from": "NAV-S",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:251752"
+      "node": "10368:7439"
     },
     {
       "from": "NAV-S",
       "label": "Учебные группы",
       "target": "S-GROUPS",
       "type": "NAVIGATE",
-      "node": "8377:251760"
+      "node": "10368:7447"
     },
     {
       "from": "NAV-S",
       "label": "Преподаватели",
       "target": "S-TEACHERS",
       "type": "NAVIGATE",
-      "node": "8377:251768"
+      "node": "10368:7455"
     },
     {
       "from": "NAV-S",
       "label": "Дисциплины",
       "target": "S-DISC",
       "type": "NAVIGATE",
-      "node": "8377:251775"
+      "node": "10368:7462"
     },
     {
       "from": "NAV-S",
       "label": "Занятия",
       "target": "S-LESSONS",
       "type": "NAVIGATE",
-      "node": "8377:251784"
+      "node": "10368:7471"
     },
     {
       "from": "NAV-S",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:251790"
+      "node": "10368:7477"
     },
     {
       "from": "NAV-S",
       "label": "Успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:251796"
+      "node": "10368:7483"
     },
     {
       "from": "NAV-S",
       "label": "Ведомости",
       "target": "D-LIST",
       "type": "NAVIGATE",
-      "node": "8377:251802"
+      "node": "10368:7489"
     },
     {
       "from": "T-DISC",
       "label": "Модели данных",
       "target": "T-SUBJECT-MODELS",
       "type": "NAVIGATE",
-      "node": "8377:251994"
+      "node": "10368:7681"
     },
     {
       "from": "T-GROUPS",
       "label": "ИУ5-34Б",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252069"
+      "node": "10368:7756"
     },
     {
       "from": "T-LESSONS",
       "label": "Ключи и нормализация",
       "target": "T-LESSON-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252145"
+      "node": "10368:7832"
     },
     {
       "from": "T-SUBJECT-MODELS",
       "label": "Мои дисциплины",
       "target": "T-DISC",
       "type": "NAVIGATE",
-      "node": "8377:252210"
+      "node": "10368:7897"
     },
     {
       "from": "DETAIL-1",
       "label": "ИУ5-34Б",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252220"
+      "node": "10368:7907"
     },
     {
       "from": "DETAIL-2",
       "label": "Ключи и нормализация",
       "target": "T-LESSON-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252238"
+      "node": "10368:7925"
     },
     {
       "from": "T-LESSON-KEYS",
       "label": "Занятия",
       "target": "T-LESSONS",
       "type": "NAVIGATE",
-      "node": "8377:252301"
+      "node": "10368:7988"
     },
     {
       "from": "T-LESSON-KEYS",
       "label": "Открыть результаты",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:252344"
+      "node": "10368:8031"
     },
     {
       "from": "DETAIL-3",
       "label": "Модели данных",
       "target": "T-SUBJECT-MODELS",
       "type": "NAVIGATE",
-      "node": "8377:252323"
+      "node": "10368:8010"
     },
     {
       "from": "T-GROUP-34",
       "label": "Мои группы",
       "target": "T-GROUPS",
       "type": "NAVIGATE",
-      "node": "8377:252402"
+      "node": "10368:8089"
     },
     {
       "from": "T-GROUP-34",
       "label": "Акулов Павел Денисович",
       "target": "T-PERSON-AKULOV",
       "type": "NAVIGATE",
-      "node": "8377:252414"
+      "node": "10368:8101"
     },
     {
       "from": "T-GROUP-34",
       "label": "Березина Нина Олеговна",
       "target": "T-PERSON-BEREZINA",
       "type": "NAVIGATE",
-      "node": "8377:252420"
+      "node": "10368:8107"
     },
     {
       "from": "T-GROUP-34",
       "label": "Зверева Вера Андреевна",
       "target": "T-PERSON-ZVEREVA",
       "type": "NAVIGATE",
-      "node": "8377:252426"
+      "node": "10368:8113"
     },
     {
       "from": "T-GROUP-34",
       "label": "Казин Илья Романович",
       "target": "T-PERSON-KAZIN",
       "type": "NAVIGATE",
-      "node": "8377:252432"
+      "node": "10368:8119"
     },
     {
       "from": "T-GROUP-34",
       "label": "Морозова Лидия Игоревна",
       "target": "T-PERSON-MOROZOVA",
       "type": "NAVIGATE",
-      "node": "8377:252438"
+      "node": "10368:8125"
     },
     {
       "from": "T-GROUP-34",
       "label": "Модели данных",
       "target": "T-SUBJECT-MODELS",
       "type": "NAVIGATE",
-      "node": "8377:252447"
+      "node": "10368:8134"
     },
     {
       "from": "T-PERSON-AKULOV",
       "label": "Состав группы",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252507"
+      "node": "10368:8194"
     },
     {
       "from": "T-PERSON-AKULOV",
       "label": "Открыть результат",
       "target": "T-GRADE-AKULOV-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252530"
+      "node": "10368:8217"
     },
     {
       "from": "T-PERSON-BEREZINA",
       "label": "Состав группы",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252588"
+      "node": "10368:8275"
     },
     {
       "from": "T-PERSON-BEREZINA",
       "label": "Открыть результат",
       "target": "T-GRADE-BEREZINA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252611"
+      "node": "10368:8298"
     },
     {
       "from": "T-PERSON-ZVEREVA",
       "label": "Состав группы",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252669"
+      "node": "10368:8356"
     },
     {
       "from": "T-PERSON-ZVEREVA",
       "label": "Открыть результат",
       "target": "T-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252692"
+      "node": "10368:8379"
     },
     {
       "from": "T-PERSON-KAZIN",
       "label": "Состав группы",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252750"
+      "node": "10368:8437"
     },
     {
       "from": "T-PERSON-KAZIN",
       "label": "Открыть результат",
       "target": "T-GRADE-KAZIN-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252773"
+      "node": "10368:8460"
     },
     {
       "from": "T-PERSON-MOROZOVA",
       "label": "Состав группы",
       "target": "T-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:252831"
+      "node": "10368:8518"
     },
     {
       "from": "T-PERSON-MOROZOVA",
       "label": "Открыть результат",
       "target": "T-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:252854"
+      "node": "10368:8541"
     },
     {
       "from": "S-DISC",
       "label": "Модели данных",
       "target": "S-SUBJECT-MODELS",
       "type": "NAVIGATE",
-      "node": "8377:252954"
+      "node": "10368:8641"
     },
     {
       "from": "S-DISC",
       "label": "Основы программирования",
       "target": "S-SUBJECT-PROGRAMMING",
       "type": "NAVIGATE",
-      "node": "8377:252962"
+      "node": "10368:8649"
     },
     {
       "from": "S-GROUPS",
       "label": "ИУ5-34Б",
       "target": "S-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:253067"
+      "node": "10368:8754"
     },
     {
       "from": "S-GROUPS",
       "label": "ИУ5-35Б",
       "target": "S-GROUP-35",
       "type": "NAVIGATE",
-      "node": "8377:253074"
+      "node": "10368:8761"
     },
     {
       "from": "S-LESSONS",
       "label": "Ключи и нормализация",
       "target": "S-LESSON-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:253180"
+      "node": "10368:8867"
     },
     {
       "from": "S-LESSONS",
       "label": "Функции и модули",
       "target": "S-LESSON-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:253188"
+      "node": "10368:8875"
     },
     {
       "from": "S-SUBJECT-MODELS",
       "label": "Дисциплины",
       "target": "S-DISC",
       "type": "NAVIGATE",
-      "node": "8377:253283"
+      "node": "10368:8970"
     },
     {
       "from": "DETAIL-4",
       "label": "ИУ5-34Б",
       "target": "S-GROUP-34",
       "type": "NAVIGATE",
-      "node": "8377:253293"
+      "node": "10368:8980"
     },
     {
       "from": "DETAIL-5",
       "label": "Громов Алексей Сергеевич",
       "target": "S-TEACHER-GROMOV",
       "type": "NAVIGATE",
-      "node": "8377:253303"
+      "node": "10368:8990"
     },
     {
       "from": "DETAIL-6",
       "label": "Ключи и нормализация",
       "target": "S-LESSON-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:253317"
+      "node": "10368:9004"
     },
     {
       "from": "S-LESSON-KEYS",
       "label": "Занятия",
       "target": "S-LESSONS",
       "type": "NAVIGATE",
-      "node": "8377:253410"
+      "node": "10368:9097"
     },
     {
       "from": "S-LESSON-KEYS",
-      "label": "Открыть результаты",
+      "label": "Все результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:253453"
+      "node": "10368:9140"
     },
     {
       "from": "DETAIL-7",
       "label": "Модели данных",
       "target": "S-SUBJECT-MODELS",
       "type": "NAVIGATE",
-      "node": "8377:253432"
+      "node": "10368:9119"
     },
     {
       "from": "S-SUBJECT-PROGRAMMING",
       "label": "Дисциплины",
       "target": "S-DISC",
       "type": "NAVIGATE",
-      "node": "8377:253541"
+      "node": "10368:9228"
     },
     {
       "from": "DETAIL-8",
       "label": "ИУ5-35Б",
       "target": "S-GROUP-35",
       "type": "NAVIGATE",
-      "node": "8377:253551"
+      "node": "10368:9238"
     },
     {
       "from": "DETAIL-9",
       "label": "Белова Ирина Викторовна",
       "target": "S-TEACHER-BELOVA",
       "type": "NAVIGATE",
-      "node": "8377:253561"
+      "node": "10368:9248"
     },
     {
       "from": "DETAIL-10",
       "label": "Функции и модули",
       "target": "S-LESSON-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:253575"
+      "node": "10368:9262"
     },
     {
       "from": "S-LESSON-FUNCTIONS",
       "label": "Занятия",
       "target": "S-LESSONS",
       "type": "NAVIGATE",
-      "node": "8377:253668"
+      "node": "10368:9355"
     },
     {
       "from": "S-LESSON-FUNCTIONS",
-      "label": "Открыть результаты",
+      "label": "Все результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:253711"
+      "node": "10368:9398"
     },
     {
       "from": "DETAIL-11",
       "label": "Основы программирования",
       "target": "S-SUBJECT-PROGRAMMING",
       "type": "NAVIGATE",
-      "node": "8377:253690"
+      "node": "10368:9377"
     },
     {
       "from": "S-GROUP-34",
       "label": "Учебные группы",
       "target": "S-GROUPS",
       "type": "NAVIGATE",
-      "node": "8377:253799"
+      "node": "10368:9486"
     },
     {
       "from": "S-GROUP-34",
       "label": "Акулов Павел Денисович",
       "target": "S-PERSON-AKULOV",
       "type": "NAVIGATE",
-      "node": "8377:253811"
+      "node": "10368:9498"
     },
     {
       "from": "S-GROUP-34",
       "label": "Березина Нина Олеговна",
       "target": "S-PERSON-BEREZINA",
       "type": "NAVIGATE",
-      "node": "8377:253817"
+      "node": "10368:9504"
     },
     {
       "from": "S-GROUP-34",
       "label": "Зверева Вера Андреевна",
       "target": "S-PERSON-ZVEREVA",
       "type": "NAVIGATE",
-      "node": "8377:253823"
+      "node": "10368:9510"
     },
     {
       "from": "S-GROUP-34",
       "label": "Казин Илья Романович",
       "target": "S-PERSON-KAZIN",
       "type": "NAVIGATE",
-      "node": "8377:253829"
+      "node": "10368:9516"
     },
     {
       "from": "S-GROUP-34",
       "label": "Морозова Лидия Игоревна",
       "target": "S-PERSON-MOROZOVA",
       "type": "NAVIGATE",
-      "node": "8377:253835"
+      "node": "10368:9522"
     },
     {
       "from": "S-GROUP-34",
       "label": "Модели данных",
       "target": "S-SUBJECT-MODELS",
       "type": "NAVIGATE",
-      "node": "8377:253844"
+      "node": "10368:9531"
     },
     {
       "from": "S-GROUP-34",
       "label": "Успеваемость группы",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:253849"
+      "node": "10368:9536"
     },
     {
       "from": "S-GROUP-35",
       "label": "Учебные группы",
       "target": "S-GROUPS",
       "type": "NAVIGATE",
-      "node": "8377:253939"
+      "node": "10368:9626"
     },
     {
       "from": "S-GROUP-35",
       "label": "Основы программирования",
       "target": "S-SUBJECT-PROGRAMMING",
       "type": "NAVIGATE",
-      "node": "8377:253994"
+      "node": "10368:9681"
     },
     {
       "from": "S-GROUP-35",
       "label": "Успеваемость группы",
       "target": "A-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:253999"
+      "node": "10368:9686"
     },
     {
       "from": "TABLE-GROUP-0",
       "label": "Савин Егор Петрович",
       "target": "S-PERSON-SAVIN",
       "type": "NAVIGATE",
-      "node": "8377:253952"
+      "node": "10368:9639"
     },
     {
       "from": "TABLE-GROUP-0",
       "label": "Титова Инна Дмитриевна",
       "target": "S-PERSON-TITOVA",
       "type": "NAVIGATE",
-      "node": "8377:253958"
+      "node": "10368:9645"
     },
     {
       "from": "TABLE-GROUP-1",
       "label": "Рыбина Яна Олеговна",
       "target": "S-PERSON-RYBINA",
       "type": "NAVIGATE",
-      "node": "8377:253973"
+      "node": "10368:9660"
     },
     {
       "from": "TABLE-GROUP-1",
       "label": "Савин Егор Петрович",
       "target": "S-PERSON-SAVIN",
       "type": "NAVIGATE",
-      "node": "8377:253979"
+      "node": "10368:9666"
     },
     {
       "from": "TABLE-GROUP-1",
       "label": "Титова Инна Дмитриевна",
       "target": "S-PERSON-TITOVA",
       "type": "NAVIGATE",
-      "node": "8377:253985"
+      "node": "10368:9672"
     },
     {
       "from": "S-PERSON-AKULOV",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254089"
+      "node": "10368:9776"
     },
     {
       "from": "S-PERSON-AKULOV",
       "label": "Открыть результат",
       "target": "S-GRADE-AKULOV-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:254112"
+      "node": "10368:9799"
     },
     {
       "from": "S-PERSON-BEREZINA",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254200"
+      "node": "10368:9887"
     },
     {
       "from": "S-PERSON-BEREZINA",
       "label": "Открыть результат",
       "target": "S-GRADE-BEREZINA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:254223"
+      "node": "10368:9910"
     },
     {
       "from": "S-PERSON-ZVEREVA",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254311"
+      "node": "10368:9998"
     },
     {
       "from": "S-PERSON-ZVEREVA",
       "label": "Открыть результат",
       "target": "S-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:254334"
+      "node": "10368:10021"
     },
     {
       "from": "S-PERSON-KAZIN",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254422"
+      "node": "10368:10109"
     },
     {
       "from": "S-PERSON-KAZIN",
       "label": "Открыть результат",
       "target": "S-GRADE-KAZIN-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:254445"
+      "node": "10368:10132"
     },
     {
       "from": "S-PERSON-MOROZOVA",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254533"
+      "node": "10368:10220"
     },
     {
       "from": "S-PERSON-MOROZOVA",
       "label": "Открыть результат",
       "target": "S-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:254556"
+      "node": "10368:10243"
     },
     {
       "from": "S-PERSON-SAVIN",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254644"
+      "node": "10368:10331"
     },
     {
       "from": "S-PERSON-SAVIN",
       "label": "Открыть результат",
       "target": "S-GRADE-SAVIN-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:254667"
+      "node": "10368:10354"
     },
     {
       "from": "S-PERSON-TITOVA",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254755"
+      "node": "10368:10442"
     },
     {
       "from": "S-PERSON-TITOVA",
       "label": "Открыть результат",
       "target": "S-GRADE-TITOVA-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:254778"
+      "node": "10368:10465"
     },
     {
       "from": "S-PERSON-RYBINA",
       "label": "Студенты",
       "target": "S-STUDENTS",
       "type": "NAVIGATE",
-      "node": "8377:254866"
+      "node": "10368:10553"
     },
     {
       "from": "S-TEACHERS",
       "label": "Громов Алексей Сергеевич",
       "target": "S-TEACHER-GROMOV",
       "type": "NAVIGATE",
-      "node": "8377:254992"
+      "node": "10368:10679"
     },
     {
       "from": "S-TEACHERS",
       "label": "Белова Ирина Викторовна",
       "target": "S-TEACHER-BELOVA",
       "type": "NAVIGATE",
-      "node": "8377:254999"
+      "node": "10368:10686"
     },
     {
       "from": "S-TEACHER-GROMOV",
       "label": "Преподаватели",
       "target": "S-TEACHERS",
       "type": "NAVIGATE",
-      "node": "8377:255093"
+      "node": "10368:10780"
     },
     {
       "from": "S-TEACHER-BELOVA",
       "label": "Преподаватели",
       "target": "S-TEACHERS",
       "type": "NAVIGATE",
-      "node": "8377:255208"
+      "node": "10368:10895"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Акулов Павел Денисович",
       "target": "S-PERSON-AKULOV",
       "type": "NAVIGATE",
-      "node": "8377:255334"
+      "node": "10368:11021"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Березина Нина Олеговна",
       "target": "S-PERSON-BEREZINA",
       "type": "NAVIGATE",
-      "node": "8377:255341"
+      "node": "10368:11028"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Зверева Вера Андреевна",
       "target": "S-PERSON-ZVEREVA",
       "type": "NAVIGATE",
-      "node": "8377:255348"
+      "node": "10368:11035"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Казин Илья Романович",
       "target": "S-PERSON-KAZIN",
       "type": "NAVIGATE",
-      "node": "8377:255355"
+      "node": "10368:11042"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Морозова Лидия Игоревна",
       "target": "S-PERSON-MOROZOVA",
       "type": "NAVIGATE",
-      "node": "8377:255362"
+      "node": "10368:11049"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Савин Егор Петрович",
       "target": "S-PERSON-SAVIN",
       "type": "NAVIGATE",
-      "node": "8377:255369"
+      "node": "10368:11056"
     },
     {
       "from": "TABLE-STUDENTS-0",
       "label": "Титова Инна Дмитриевна",
       "target": "S-PERSON-TITOVA",
       "type": "NAVIGATE",
-      "node": "8377:255376"
+      "node": "10368:11063"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Акулов Павел Денисович",
       "target": "S-PERSON-AKULOV",
       "type": "NAVIGATE",
-      "node": "8377:255394"
+      "node": "10368:11081"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Березина Нина Олеговна",
       "target": "S-PERSON-BEREZINA",
       "type": "NAVIGATE",
-      "node": "8377:255401"
+      "node": "10368:11088"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Зверева Вера Андреевна",
       "target": "S-PERSON-ZVEREVA",
       "type": "NAVIGATE",
-      "node": "8377:255408"
+      "node": "10368:11095"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Казин Илья Романович",
       "target": "S-PERSON-KAZIN",
       "type": "NAVIGATE",
-      "node": "8377:255415"
+      "node": "10368:11102"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Морозова Лидия Игоревна",
       "target": "S-PERSON-MOROZOVA",
       "type": "NAVIGATE",
-      "node": "8377:255422"
+      "node": "10368:11109"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Рыбина Яна Олеговна",
       "target": "S-PERSON-RYBINA",
       "type": "NAVIGATE",
-      "node": "8377:255429"
+      "node": "10368:11116"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Савин Егор Петрович",
       "target": "S-PERSON-SAVIN",
       "type": "NAVIGATE",
-      "node": "8377:255436"
+      "node": "10368:11123"
     },
     {
       "from": "TABLE-STUDENTS-1",
       "label": "Титова Инна Дмитриевна",
       "target": "S-PERSON-TITOVA",
       "type": "NAVIGATE",
-      "node": "8377:255443"
+      "node": "10368:11130"
     },
     {
       "from": "T-RESULTS",
       "label": "Занятие",
       "target": "T-LESSON-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:255507"
+      "node": "10368:11194"
     },
     {
       "from": "T-RESULTS",
       "label": "Акулов Павел Денисович",
       "target": "T-GRADE-AKULOV-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:255523"
+      "node": "10368:11210"
     },
     {
       "from": "T-RESULTS",
       "label": "Березина Нина Олеговна",
       "target": "T-GRADE-BEREZINA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:255531"
+      "node": "10368:11218"
     },
     {
       "from": "T-RESULTS",
       "label": "Зверева Вера Андреевна",
       "target": "T-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:255539"
+      "node": "10368:11226"
     },
     {
       "from": "T-RESULTS",
       "label": "Казин Илья Романович",
       "target": "T-GRADE-KAZIN-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:255547"
+      "node": "10368:11234"
     },
     {
       "from": "T-RESULTS",
       "label": "Морозова Лидия Игоревна",
       "target": "T-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:255555"
+      "node": "10368:11242"
     },
     {
       "from": "T-GRADE-AKULOV-KEYS",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:255620"
+      "node": "10368:11307"
     },
     {
       "from": "DETAIL-12",
       "label": "Акулов Павел Денисович",
       "target": "T-PERSON-AKULOV",
       "type": "NAVIGATE",
-      "node": "8377:255630"
+      "node": "10368:11317"
     },
     {
       "from": "T-GRADE-BEREZINA-KEYS",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:255719"
+      "node": "10368:11406"
     },
     {
       "from": "DETAIL-13",
       "label": "Березина Нина Олеговна",
       "target": "T-PERSON-BEREZINA",
       "type": "NAVIGATE",
-      "node": "8377:255729"
+      "node": "10368:11416"
     },
     {
       "from": "T-GRADE-ZVEREVA-KEYS",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:255818"
+      "node": "10368:11505"
     },
     {
       "from": "DETAIL-14",
       "label": "Зверева Вера Андреевна",
       "target": "T-PERSON-ZVEREVA",
       "type": "NAVIGATE",
-      "node": "8377:255828"
+      "node": "10368:11515"
     },
     {
       "from": "T-GRADE-KAZIN-KEYS",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:255917"
+      "node": "10368:11604"
     },
     {
       "from": "DETAIL-15",
       "label": "Казин Илья Романович",
       "target": "T-PERSON-KAZIN",
       "type": "NAVIGATE",
-      "node": "8377:255927"
+      "node": "10368:11614"
     },
     {
       "from": "T-GRADE-MOROZOVA-KEYS",
       "label": "Результаты контроля",
       "target": "T-RESULTS",
       "type": "NAVIGATE",
-      "node": "8377:256016"
+      "node": "10368:11703"
     },
     {
       "from": "DETAIL-16",
       "label": "Морозова Лидия Игоревна",
       "target": "T-PERSON-MOROZOVA",
       "type": "NAVIGATE",
-      "node": "8377:256026"
+      "node": "10368:11713"
     },
     {
       "from": "S-GRADE-AKULOV-KEYS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256145"
+      "node": "10368:11832"
     },
     {
       "from": "S-GRADE-AKULOV-KEYS",
       "label": "Смотреть успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:256189"
+      "node": "10368:11876"
     },
     {
       "from": "DETAIL-17",
       "label": "Акулов Павел Денисович",
       "target": "S-PERSON-AKULOV",
       "type": "NAVIGATE",
-      "node": "8377:256155"
+      "node": "10368:11842"
     },
     {
       "from": "S-GRADE-BEREZINA-KEYS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256277"
+      "node": "10368:11964"
     },
     {
       "from": "S-GRADE-BEREZINA-KEYS",
       "label": "Смотреть успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:256321"
+      "node": "10368:12008"
     },
     {
       "from": "DETAIL-18",
       "label": "Березина Нина Олеговна",
       "target": "S-PERSON-BEREZINA",
       "type": "NAVIGATE",
-      "node": "8377:256287"
+      "node": "10368:11974"
     },
     {
       "from": "S-GRADE-ZVEREVA-KEYS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256409"
+      "node": "10368:12096"
     },
     {
       "from": "S-GRADE-ZVEREVA-KEYS",
       "label": "Смотреть успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:256453"
+      "node": "10368:12140"
     },
     {
       "from": "DETAIL-19",
       "label": "Зверева Вера Андреевна",
       "target": "S-PERSON-ZVEREVA",
       "type": "NAVIGATE",
-      "node": "8377:256419"
+      "node": "10368:12106"
     },
     {
       "from": "S-GRADE-KAZIN-KEYS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256541"
+      "node": "10368:12228"
     },
     {
       "from": "S-GRADE-KAZIN-KEYS",
       "label": "Смотреть успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:256585"
+      "node": "10368:12272"
     },
     {
       "from": "DETAIL-20",
       "label": "Казин Илья Романович",
       "target": "S-PERSON-KAZIN",
       "type": "NAVIGATE",
-      "node": "8377:256551"
+      "node": "10368:12238"
     },
     {
       "from": "S-GRADE-MOROZOVA-KEYS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256673"
+      "node": "10368:12360"
     },
     {
       "from": "S-GRADE-MOROZOVA-KEYS",
       "label": "Смотреть успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:256717"
+      "node": "10368:12404"
     },
     {
       "from": "DETAIL-21",
       "label": "Морозова Лидия Игоревна",
       "target": "S-PERSON-MOROZOVA",
       "type": "NAVIGATE",
-      "node": "8377:256683"
+      "node": "10368:12370"
     },
     {
       "from": "S-GRADE-SAVIN-FUNCTIONS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256805"
+      "node": "10368:12492"
     },
     {
       "from": "S-GRADE-SAVIN-FUNCTIONS",
       "label": "Смотреть успеваемость",
       "target": "A-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:256849"
+      "node": "10368:12536"
     },
     {
       "from": "DETAIL-22",
       "label": "Савин Егор Петрович",
       "target": "S-PERSON-SAVIN",
       "type": "NAVIGATE",
-      "node": "8377:256815"
+      "node": "10368:12502"
     },
     {
       "from": "S-GRADE-TITOVA-FUNCTIONS",
       "label": "Результаты контроля",
       "target": "R-ALL",
       "type": "NAVIGATE",
-      "node": "8377:256937"
+      "node": "10368:12624"
     },
     {
       "from": "S-GRADE-TITOVA-FUNCTIONS",
       "label": "Смотреть успеваемость",
       "target": "A-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:256981"
+      "node": "10368:12668"
     },
     {
       "from": "DETAIL-23",
       "label": "Титова Инна Дмитриевна",
       "target": "S-PERSON-TITOVA",
       "type": "NAVIGATE",
-      "node": "8377:256947"
+      "node": "10368:12634"
     },
     {
       "from": "TABLE-R-1",
       "label": "Зверева Вера Андреевна",
       "target": "S-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257118"
+      "node": "10368:12805"
     },
     {
       "from": "TABLE-R-2",
       "label": "Титова Инна Дмитриевна",
       "target": "S-GRADE-TITOVA-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:257208"
+      "node": "10368:12895"
     },
     {
       "from": "TABLE-R-2",
       "label": "Савин Егор Петрович",
       "target": "S-GRADE-SAVIN-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:257218"
+      "node": "10368:12905"
     },
     {
       "from": "TABLE-R-2",
       "label": "Морозова Лидия Игоревна",
       "target": "S-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257228"
+      "node": "10368:12915"
     },
     {
       "from": "TABLE-R-2",
       "label": "Казин Илья Романович",
       "target": "S-GRADE-KAZIN-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257238"
+      "node": "10368:12925"
     },
     {
       "from": "TABLE-R-2",
       "label": "Зверева Вера Андреевна",
       "target": "S-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257248"
+      "node": "10368:12935"
     },
     {
       "from": "TABLE-R-2",
       "label": "Березина Нина Олеговна",
       "target": "S-GRADE-BEREZINA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257257"
+      "node": "10368:12944"
     },
     {
       "from": "TABLE-R-2",
       "label": "Акулов Павел Денисович",
       "target": "S-GRADE-AKULOV-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257267"
+      "node": "10368:12954"
     },
     {
       "from": "TABLE-R-3",
       "label": "Акулов Павел Денисович",
       "target": "S-GRADE-AKULOV-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257422"
+      "node": "10368:13109"
     },
     {
       "from": "TABLE-R-3",
       "label": "Березина Нина Олеговна",
       "target": "S-GRADE-BEREZINA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257432"
+      "node": "10368:13119"
     },
     {
       "from": "TABLE-R-3",
       "label": "Зверева Вера Андреевна",
       "target": "S-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257442"
+      "node": "10368:13129"
     },
     {
       "from": "TABLE-R-3",
       "label": "Казин Илья Романович",
       "target": "S-GRADE-KAZIN-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257451"
+      "node": "10368:13138"
     },
     {
       "from": "TABLE-R-3",
       "label": "Морозова Лидия Игоревна",
       "target": "S-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257461"
+      "node": "10368:13148"
     },
     {
       "from": "TABLE-R-3",
       "label": "Савин Егор Петрович",
       "target": "S-GRADE-SAVIN-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:257471"
+      "node": "10368:13158"
     },
     {
       "from": "TABLE-R-3",
       "label": "Титова Инна Дмитриевна",
       "target": "S-GRADE-TITOVA-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:257481"
+      "node": "10368:13168"
     },
     {
       "from": "TABLE-R-4",
       "label": "Акулов Павел Денисович",
       "target": "S-GRADE-AKULOV-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257633"
+      "node": "10368:13320"
     },
     {
       "from": "TABLE-R-4",
       "label": "Березина Нина Олеговна",
       "target": "S-GRADE-BEREZINA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257643"
+      "node": "10368:13330"
     },
     {
       "from": "TABLE-R-4",
       "label": "Зверева Вера Андреевна",
       "target": "S-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257653"
+      "node": "10368:13340"
     },
     {
       "from": "TABLE-R-4",
       "label": "Казин Илья Романович",
       "target": "S-GRADE-KAZIN-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257662"
+      "node": "10368:13349"
     },
     {
       "from": "TABLE-R-4",
       "label": "Морозова Лидия Игоревна",
       "target": "S-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:257672"
+      "node": "10368:13359"
     },
     {
       "from": "TABLE-R-5",
       "label": "Савин Егор Петрович",
       "target": "S-GRADE-SAVIN-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:257800"
+      "node": "10368:13487"
     },
     {
       "from": "TABLE-R-5",
       "label": "Титова Инна Дмитриевна",
       "target": "S-GRADE-TITOVA-FUNCTIONS",
       "type": "NAVIGATE",
-      "node": "8377:257810"
+      "node": "10368:13497"
     },
     {
       "from": "F-00-SEARCH",
       "label": "Поиск по фамилии",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257074"
+      "node": "10368:12761"
     },
     {
       "from": "F-00-SEARCH",
       "label": "Все группы",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257080"
+      "node": "10368:12767"
     },
     {
       "from": "F-00-SEARCH",
       "label": "ИУ5-34Б",
       "target": "F-10-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257083"
+      "node": "10368:12770"
     },
     {
       "from": "F-00-SEARCH",
       "label": "ИУ5-35Б",
       "target": "F-20-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257086"
+      "node": "10368:12773"
     },
     {
       "from": "F-00-SEARCH",
       "label": "Все дисциплины",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257090"
+      "node": "10368:12777"
     },
     {
       "from": "F-00-SEARCH",
       "label": "Модели данных",
       "target": "F-01-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257093"
+      "node": "10368:12780"
     },
     {
       "from": "F-00-SEARCH",
       "label": "Основы программирования",
       "target": "F-02-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257096"
+      "node": "10368:12783"
     },
     {
       "from": "F-00-SEARCH",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257099"
+      "node": "10368:12786"
     },
     {
       "from": "F-00-DESC",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:257162"
+      "node": "10368:12849"
     },
     {
       "from": "F-00-DESC",
       "label": "Все группы",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257168"
+      "node": "10368:12855"
     },
     {
       "from": "F-00-DESC",
       "label": "ИУ5-34Б",
       "target": "F-10-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257171"
+      "node": "10368:12858"
     },
     {
       "from": "F-00-DESC",
       "label": "ИУ5-35Б",
       "target": "F-20-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257174"
+      "node": "10368:12861"
     },
     {
       "from": "F-00-DESC",
       "label": "Все дисциплины",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257178"
+      "node": "10368:12865"
     },
     {
       "from": "F-00-DESC",
       "label": "Модели данных",
       "target": "F-01-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257181"
+      "node": "10368:12868"
     },
     {
       "from": "F-00-DESC",
       "label": "Основы программирования",
       "target": "F-02-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257184"
+      "node": "10368:12871"
     },
     {
       "from": "F-00-DESC",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257187"
+      "node": "10368:12874"
     },
     {
       "from": "F-00-DESC",
       "label": "Поменять сортировку",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257372"
+      "node": "10368:13059"
     },
     {
       "from": "F-00-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:257376"
+      "node": "10368:13063"
     },
     {
       "from": "F-00-LIST",
       "label": "ИУ5-34Б",
       "target": "F-10-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257385"
+      "node": "10368:13072"
     },
     {
       "from": "F-00-LIST",
       "label": "ИУ5-35Б",
       "target": "F-20-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257388"
+      "node": "10368:13075"
     },
     {
       "from": "F-00-LIST",
       "label": "Модели данных",
       "target": "F-01-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257395"
+      "node": "10368:13082"
     },
     {
       "from": "F-00-LIST",
       "label": "Основы программирования",
       "target": "F-02-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257398"
+      "node": "10368:13085"
     },
     {
       "from": "F-00-LIST",
       "label": "Поменять сортировку",
       "target": "F-00-DESC",
       "type": "CHANGE_TO",
-      "node": "8377:257586"
+      "node": "10368:13273"
     },
     {
       "from": "F-01-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:257590"
+      "node": "10368:13277"
     },
     {
       "from": "F-01-LIST",
       "label": "ИУ5-34Б",
       "target": "F-11-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257599"
+      "node": "10368:13286"
     },
     {
       "from": "F-01-LIST",
       "label": "ИУ5-35Б",
       "target": "F-21-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257602"
+      "node": "10368:13289"
     },
     {
       "from": "F-01-LIST",
       "label": "Все дисциплины",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257606"
+      "node": "10368:13293"
     },
     {
       "from": "F-01-LIST",
       "label": "Основы программирования",
       "target": "F-02-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257612"
+      "node": "10368:13299"
     },
     {
       "from": "F-01-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257615"
+      "node": "10368:13302"
     },
     {
       "from": "F-02-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:257757"
+      "node": "10368:13444"
     },
     {
       "from": "F-02-LIST",
       "label": "ИУ5-34Б",
       "target": "F-12-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257766"
+      "node": "10368:13453"
     },
     {
       "from": "F-02-LIST",
       "label": "ИУ5-35Б",
       "target": "F-22-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257769"
+      "node": "10368:13456"
     },
     {
       "from": "F-02-LIST",
       "label": "Все дисциплины",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257773"
+      "node": "10368:13460"
     },
     {
       "from": "F-02-LIST",
       "label": "Модели данных",
       "target": "F-01-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257776"
+      "node": "10368:13463"
     },
     {
       "from": "F-02-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257782"
+      "node": "10368:13469"
     },
     {
       "from": "F-10-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:257866"
+      "node": "10368:13553"
     },
     {
       "from": "F-10-LIST",
       "label": "Все группы",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257872"
+      "node": "10368:13559"
     },
     {
       "from": "F-10-LIST",
       "label": "ИУ5-35Б",
       "target": "F-20-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257878"
+      "node": "10368:13565"
     },
     {
       "from": "F-10-LIST",
       "label": "Модели данных",
       "target": "F-11-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257885"
+      "node": "10368:13572"
     },
     {
       "from": "F-10-LIST",
       "label": "Основы программирования",
       "target": "F-12-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257888"
+      "node": "10368:13575"
     },
     {
       "from": "F-10-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257891"
+      "node": "10368:13578"
     },
     {
       "from": "F-11-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:257965"
+      "node": "10368:13652"
     },
     {
       "from": "F-11-LIST",
       "label": "Все группы",
       "target": "F-01-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257971"
+      "node": "10368:13658"
     },
     {
       "from": "F-11-LIST",
       "label": "ИУ5-35Б",
       "target": "F-21-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257977"
+      "node": "10368:13664"
     },
     {
       "from": "F-11-LIST",
       "label": "Все дисциплины",
       "target": "F-10-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257981"
+      "node": "10368:13668"
     },
     {
       "from": "F-11-LIST",
       "label": "Основы программирования",
       "target": "F-12-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257987"
+      "node": "10368:13674"
     },
     {
       "from": "F-11-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:257990"
+      "node": "10368:13677"
     },
     {
       "from": "F-12-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:258064"
+      "node": "10368:13751"
     },
     {
       "from": "F-12-LIST",
       "label": "Все группы",
       "target": "F-02-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258070"
+      "node": "10368:13757"
     },
     {
       "from": "F-12-LIST",
       "label": "ИУ5-35Б",
       "target": "F-22-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258076"
+      "node": "10368:13763"
     },
     {
       "from": "F-12-LIST",
       "label": "Все дисциплины",
       "target": "F-10-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258080"
+      "node": "10368:13767"
     },
     {
       "from": "F-12-LIST",
       "label": "Модели данных",
       "target": "F-11-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258083"
+      "node": "10368:13770"
     },
     {
       "from": "F-12-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258089"
+      "node": "10368:13776"
     },
     {
       "from": "F-20-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:258139"
+      "node": "10368:13826"
     },
     {
       "from": "F-20-LIST",
       "label": "Все группы",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258145"
+      "node": "10368:13832"
     },
     {
       "from": "F-20-LIST",
       "label": "ИУ5-34Б",
       "target": "F-10-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258148"
+      "node": "10368:13835"
     },
     {
       "from": "F-20-LIST",
       "label": "Модели данных",
       "target": "F-21-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258158"
+      "node": "10368:13845"
     },
     {
       "from": "F-20-LIST",
       "label": "Основы программирования",
       "target": "F-22-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258161"
+      "node": "10368:13848"
     },
     {
       "from": "F-20-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258164"
+      "node": "10368:13851"
     },
     {
       "from": "F-21-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:258209"
+      "node": "10368:13896"
     },
     {
       "from": "F-21-LIST",
       "label": "Все группы",
       "target": "F-01-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258215"
+      "node": "10368:13902"
     },
     {
       "from": "F-21-LIST",
       "label": "ИУ5-34Б",
       "target": "F-11-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258218"
+      "node": "10368:13905"
     },
     {
       "from": "F-21-LIST",
       "label": "Все дисциплины",
       "target": "F-20-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258225"
+      "node": "10368:13912"
     },
     {
       "from": "F-21-LIST",
       "label": "Основы программирования",
       "target": "F-22-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258231"
+      "node": "10368:13918"
     },
     {
       "from": "F-21-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258234"
+      "node": "10368:13921"
     },
     {
       "from": "F-22-LIST",
       "label": "Поиск по фамилии",
       "target": "F-00-SEARCH",
       "type": "CHANGE_TO",
-      "node": "8377:258262"
+      "node": "10368:13949"
     },
     {
       "from": "F-22-LIST",
       "label": "Все группы",
       "target": "F-02-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258268"
+      "node": "10368:13955"
     },
     {
       "from": "F-22-LIST",
       "label": "ИУ5-34Б",
       "target": "F-12-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258271"
+      "node": "10368:13958"
     },
     {
       "from": "F-22-LIST",
       "label": "Все дисциплины",
       "target": "F-20-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258278"
+      "node": "10368:13965"
     },
     {
       "from": "F-22-LIST",
       "label": "Модели данных",
       "target": "F-21-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258281"
+      "node": "10368:13968"
     },
     {
       "from": "F-22-LIST",
       "label": "Сбросить",
       "target": "F-00-LIST",
       "type": "CHANGE_TO",
-      "node": "8377:258287"
+      "node": "10368:13974"
     },
     {
       "from": "A-MAIN",
       "label": "Ноябрь 2026",
       "target": "A-EMPTY",
       "type": "NAVIGATE",
-      "node": "8377:258545"
+      "node": "10368:14232"
     },
     {
       "from": "A-MAIN",
       "label": "ИУ5-35Б / Основы программирования",
       "target": "A-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:258552"
+      "node": "10368:14239"
     },
     {
       "from": "A-MAIN",
       "label": "Открыть список",
       "target": "A-ATTENTION",
       "type": "NAVIGATE",
-      "node": "8377:258587"
+      "node": "10368:14274"
     },
     {
       "from": "A-MAIN",
       "label": "Открыть ведомость",
       "target": "D-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:258590"
+      "node": "10368:14277"
     },
     {
       "from": "A-OTHER",
       "label": "Ноябрь 2026",
       "target": "A-EMPTY",
       "type": "NAVIGATE",
-      "node": "8377:258685"
+      "node": "10368:14372"
     },
     {
       "from": "A-OTHER",
       "label": "ИУ5-34Б / Модели данных",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:258689"
+      "node": "10368:14376"
     },
     {
       "from": "A-OTHER",
       "label": "Открыть список",
       "target": "A-ATTENTION-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:258727"
+      "node": "10368:14414"
     },
     {
       "from": "A-OTHER",
       "label": "Открыть ведомость",
       "target": "D-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:258730"
+      "node": "10368:14417"
     },
     {
       "from": "A-EMPTY",
       "label": "Декабрь 2026",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:258822"
-    },
-    {
-      "from": "A-EMPTY",
-      "label": "ИУ5-34Б / Модели данных",
-      "target": "A-MAIN",
-      "type": "NAVIGATE",
-      "node": "8377:258829"
-    },
-    {
-      "from": "A-EMPTY",
-      "label": "ИУ5-35Б / Основы программирования",
-      "target": "A-OTHER",
-      "type": "NAVIGATE",
-      "node": "8377:258832"
+      "node": "10368:14509"
     },
     {
       "from": "A-ATTENTION",
       "label": "Успеваемость",
       "target": "A-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:258927"
+      "node": "10368:14614"
     },
     {
       "from": "ATTENTION-ZVEREVA",
       "label": "Зверева Вера Андреевна",
       "target": "S-GRADE-ZVEREVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:258937"
+      "node": "10368:14624"
     },
     {
       "from": "ATTENTION-MOROZOVA",
       "label": "Морозова Лидия Игоревна",
       "target": "S-GRADE-MOROZOVA-KEYS",
       "type": "NAVIGATE",
-      "node": "8377:258943"
+      "node": "10368:14630"
     },
     {
       "from": "A-ATTENTION-OTHER",
       "label": "Успеваемость",
       "target": "A-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:259035"
+      "node": "10368:14722"
     },
     {
       "from": "D-LIST",
       "label": "Модели данных",
       "target": "D-MAIN",
       "type": "NAVIGATE",
-      "node": "8377:259147"
+      "node": "10368:14834"
     },
     {
       "from": "D-LIST",
       "label": "Основы программирования",
       "target": "D-OTHER",
       "type": "NAVIGATE",
-      "node": "8377:259155"
+      "node": "10368:14842"
     },
     {
       "from": "D-MAIN",
       "label": "Все ведомости",
       "target": "D-LIST",
       "type": "NAVIGATE",
-      "node": "8377:259250"
+      "node": "10368:14937"
     },
     {
       "from": "D-MAIN",
       "label": "Сохранить",
       "target": "O-PDF",
       "type": "OVERLAY",
-      "node": "8377:259302"
+      "node": "10368:14989"
     },
     {
       "from": "D-OTHER",
       "label": "Все ведомости",
       "target": "D-LIST",
       "type": "NAVIGATE",
-      "node": "8377:259390"
+      "node": "10368:15077"
     },
     {
       "from": "D-OTHER",
       "label": "Сохранить",
       "target": "O-PDF",
       "type": "OVERLAY",
-      "node": "8377:259427"
+      "node": "10368:15114"
     },
     {
       "from": "PDF-00-OPTIONS",
       "label": "Ведомость_декабрь.pdf",
       "target": "PDF-10-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259440"
+      "node": "10368:15127"
     },
     {
       "from": "PDF-00-OPTIONS",
       "label": "Загрузки",
       "target": "PDF-01-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259447"
+      "node": "10368:15134"
     },
     {
       "from": "PDF-00-OPTIONS",
       "label": "Отмена",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259452"
+      "node": "10368:15139"
     },
     {
       "from": "PDF-00-OPTIONS",
       "label": "Сохранить",
       "target": "PDF-00-SAVED",
       "type": "CHANGE_TO",
-      "node": "8377:259455"
+      "node": "10368:15142"
     },
     {
       "from": "PDF-00-SAVED",
       "label": "Готово",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259468"
+      "node": "10368:15155"
     },
     {
       "from": "PDF-01-OPTIONS",
       "label": "Ведомость_декабрь.pdf",
       "target": "PDF-11-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259480"
+      "node": "10368:15167"
     },
     {
       "from": "PDF-01-OPTIONS",
       "label": "Документы / Ведомости",
       "target": "PDF-00-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259484"
+      "node": "10368:15171"
     },
     {
       "from": "PDF-01-OPTIONS",
       "label": "Отмена",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259492"
+      "node": "10368:15179"
     },
     {
       "from": "PDF-01-OPTIONS",
       "label": "Сохранить",
       "target": "PDF-01-SAVED",
       "type": "CHANGE_TO",
-      "node": "8377:259495"
+      "node": "10368:15182"
     },
     {
       "from": "PDF-01-SAVED",
       "label": "Готово",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259508"
+      "node": "10368:15195"
     },
     {
       "from": "PDF-10-OPTIONS",
       "label": "Ведомость.pdf",
       "target": "PDF-00-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259517"
+      "node": "10368:15204"
     },
     {
       "from": "PDF-10-OPTIONS",
       "label": "Загрузки",
       "target": "PDF-11-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259527"
+      "node": "10368:15214"
     },
     {
       "from": "PDF-10-OPTIONS",
       "label": "Отмена",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259532"
+      "node": "10368:15219"
     },
     {
       "from": "PDF-10-OPTIONS",
       "label": "Сохранить",
       "target": "PDF-10-SAVED",
       "type": "CHANGE_TO",
-      "node": "8377:259535"
+      "node": "10368:15222"
     },
     {
       "from": "PDF-10-SAVED",
       "label": "Готово",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259548"
+      "node": "10368:15235"
     },
     {
       "from": "PDF-11-OPTIONS",
       "label": "Ведомость.pdf",
       "target": "PDF-01-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259557"
+      "node": "10368:15244"
     },
     {
       "from": "PDF-11-OPTIONS",
       "label": "Документы / Ведомости",
       "target": "PDF-10-OPTIONS",
       "type": "CHANGE_TO",
-      "node": "8377:259564"
+      "node": "10368:15251"
     },
     {
       "from": "PDF-11-OPTIONS",
       "label": "Отмена",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259572"
+      "node": "10368:15259"
     },
     {
       "from": "PDF-11-OPTIONS",
       "label": "Сохранить",
       "target": "PDF-11-SAVED",
       "type": "CHANGE_TO",
-      "node": "8377:259575"
+      "node": "10368:15262"
     },
     {
       "from": "PDF-11-SAVED",
       "label": "Готово",
       "target": null,
       "type": "CLOSE",
-      "node": "8377:259588"
+      "node": "10368:15275"
+    },
+    {
+      "from": "SHIELD-A",
+      "label": "Оставить диалог открытым",
+      "target": "SHIELD-B",
+      "type": "CHANGE_TO",
+      "node": "10368:15307"
+    },
+    {
+      "from": "SHIELD-B",
+      "label": "Оставить диалог открытым",
+      "target": "SHIELD-A",
+      "type": "CHANGE_TO",
+      "node": "10368:15309"
     },
     {
       "from": "G-0-VIEW-0",
       "label": "Внести оценку",
       "target": "G-0-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:259623"
+      "node": "10368:15315"
     },
     {
       "from": "G-0-FORM-0",
       "label": "Отмена",
       "target": "G-0-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:259677"
+      "node": "10368:15370"
     },
     {
       "from": "G-0-FORM-0",
       "label": "Оценка *",
       "target": "G-0-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:259687"
+      "node": "10368:15380"
     },
     {
       "from": "G-0-FORM-0",
       "label": "Сохранить",
       "target": "G-0-ERROR-0",
       "type": "CHANGE_TO",
-      "node": "8377:259691"
+      "node": "10368:15384"
     },
     {
       "from": "G-0-MENU-0",
       "label": "Внести оценку",
       "target": "G-0-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:259737"
+      "node": "10368:15430"
     },
     {
       "from": "G-0-MENU-0",
       "label": "Отмена",
       "target": "G-0-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:259745"
+      "node": "10368:15439"
     },
     {
       "from": "G-0-MENU-0",
       "label": "Оценка *",
       "target": "G-0-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:259755"
+      "node": "10368:15449"
     },
     {
       "from": "G-0-MENU-0",
       "label": "Сохранить",
       "target": "G-0-ERROR-0",
       "type": "CHANGE_TO",
-      "node": "8377:259759"
+      "node": "10368:15453"
     },
     {
       "from": "G-0-MENU-0",
       "label": "2",
       "target": "G-0-PICKED-2",
       "type": "CHANGE_TO",
-      "node": "8377:259763"
+      "node": "10368:15457"
     },
     {
       "from": "G-0-MENU-0",
       "label": "4",
       "target": "G-0-PICKED-4",
       "type": "CHANGE_TO",
-      "node": "8377:259765"
+      "node": "10368:15459"
     },
     {
       "from": "G-0-ERROR-0",
       "label": "Внести оценку",
       "target": "G-0-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:259810"
+      "node": "10368:15504"
     },
     {
       "from": "G-0-ERROR-0",
       "label": "Отмена",
       "target": "G-0-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:259818"
+      "node": "10368:15513"
     },
     {
       "from": "G-0-ERROR-0",
       "label": "Оценка *",
       "target": "G-0-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:259828"
+      "node": "10368:15523"
     },
     {
       "from": "G-0-PICKED-2",
       "label": "Внести оценку",
       "target": "G-0-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:259879"
+      "node": "10368:15574"
     },
     {
       "from": "G-0-PICKED-2",
       "label": "Отмена",
       "target": "G-0-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:259887"
+      "node": "10368:15583"
     },
     {
       "from": "G-0-PICKED-2",
       "label": "Оценка *",
       "target": "G-0-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:259897"
+      "node": "10368:15593"
     },
     {
       "from": "G-0-PICKED-2",
       "label": "Сохранить",
       "target": "G-2-ENTERED-0",
       "type": "CHANGE_TO",
-      "node": "8377:259901"
+      "node": "10368:15597"
     },
     {
       "from": "G-0-PICKED-4",
       "label": "Внести оценку",
       "target": "G-0-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:259947"
+      "node": "10368:15643"
     },
     {
       "from": "G-0-PICKED-4",
       "label": "Отмена",
       "target": "G-0-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:259955"
+      "node": "10368:15652"
     },
     {
       "from": "G-0-PICKED-4",
       "label": "Оценка *",
       "target": "G-0-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:259965"
+      "node": "10368:15662"
     },
     {
       "from": "G-0-PICKED-4",
       "label": "Сохранить",
       "target": "G-4-ENTERED-0",
       "type": "CHANGE_TO",
-      "node": "8377:259969"
+      "node": "10368:15666"
     },
     {
       "from": "G-2-VIEW-0",
       "label": "Исправить оценку",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260015"
+      "node": "10368:15712"
     },
     {
       "from": "G-2-FORM-0",
       "label": "Отмена",
       "target": "G-2-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260075"
+      "node": "10368:15773"
     },
     {
       "from": "G-2-FORM-0",
       "label": "Оценка *",
       "target": "G-2-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:260085"
+      "node": "10368:15783"
     },
     {
       "from": "G-2-FORM-0",
       "label": "Сохранить",
       "target": "G-2-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260089"
+      "node": "10368:15787"
     },
     {
       "from": "G-2-MENU-0",
       "label": "Исправить оценку",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260141"
+      "node": "10368:15839"
     },
     {
       "from": "G-2-MENU-0",
       "label": "Отмена",
       "target": "G-2-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260149"
+      "node": "10368:15848"
     },
     {
       "from": "G-2-MENU-0",
       "label": "Оценка *",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260159"
+      "node": "10368:15858"
     },
     {
       "from": "G-2-MENU-0",
       "label": "Сохранить",
       "target": "G-2-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260163"
+      "node": "10368:15862"
     },
     {
       "from": "G-2-MENU-0",
       "label": "2",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260167"
+      "node": "10368:15866"
     },
     {
       "from": "G-2-MENU-0",
       "label": "4",
       "target": "G-2-PICKED-4",
       "type": "CHANGE_TO",
-      "node": "8377:260172"
+      "node": "10368:15871"
     },
     {
       "from": "G-2-PICKED-4",
       "label": "Исправить оценку",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260223"
+      "node": "10368:15922"
     },
     {
       "from": "G-2-PICKED-4",
       "label": "Отмена",
       "target": "G-2-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260231"
+      "node": "10368:15931"
     },
     {
       "from": "G-2-PICKED-4",
       "label": "Оценка *",
       "target": "G-2-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:260241"
+      "node": "10368:15941"
     },
     {
       "from": "G-2-PICKED-4",
       "label": "Сохранить",
       "target": "G-4-CORRECTED-0",
       "type": "CHANGE_TO",
-      "node": "8377:260245"
+      "node": "10368:15945"
     },
     {
       "from": "G-2-ENTERED-0",
       "label": "Исправить оценку",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260297"
+      "node": "10368:15997"
     },
     {
       "from": "G-2-CORRECTED-0",
       "label": "Исправить оценку",
       "target": "G-2-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260355"
+      "node": "10368:16055"
     },
     {
       "from": "G-4-VIEW-0",
       "label": "Исправить оценку",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260413"
+      "node": "10368:16113"
     },
     {
       "from": "G-4-FORM-0",
       "label": "Отмена",
       "target": "G-4-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260467"
+      "node": "10368:16168"
     },
     {
       "from": "G-4-FORM-0",
       "label": "Оценка *",
       "target": "G-4-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:260477"
+      "node": "10368:16178"
     },
     {
       "from": "G-4-FORM-0",
       "label": "Сохранить",
       "target": "G-4-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260481"
+      "node": "10368:16182"
     },
     {
       "from": "G-4-MENU-0",
       "label": "Исправить оценку",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260527"
+      "node": "10368:16228"
     },
     {
       "from": "G-4-MENU-0",
       "label": "Отмена",
       "target": "G-4-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260535"
+      "node": "10368:16237"
     },
     {
       "from": "G-4-MENU-0",
       "label": "Оценка *",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260545"
+      "node": "10368:16247"
     },
     {
       "from": "G-4-MENU-0",
       "label": "Сохранить",
       "target": "G-4-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260549"
+      "node": "10368:16251"
     },
     {
       "from": "G-4-MENU-0",
       "label": "2",
       "target": "G-4-PICKED-2",
       "type": "CHANGE_TO",
-      "node": "8377:260553"
+      "node": "10368:16255"
     },
     {
       "from": "G-4-MENU-0",
       "label": "4",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260555"
+      "node": "10368:16257"
     },
     {
       "from": "G-4-PICKED-2",
       "label": "Исправить оценку",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260603"
+      "node": "10368:16305"
     },
     {
       "from": "G-4-PICKED-2",
       "label": "Отмена",
       "target": "G-4-VIEW-0",
       "type": "CHANGE_TO",
-      "node": "8377:260611"
+      "node": "10368:16314"
     },
     {
       "from": "G-4-PICKED-2",
       "label": "Оценка *",
       "target": "G-4-MENU-0",
       "type": "CHANGE_TO",
-      "node": "8377:260621"
+      "node": "10368:16324"
     },
     {
       "from": "G-4-PICKED-2",
       "label": "Сохранить",
       "target": "G-2-CORRECTED-0",
       "type": "CHANGE_TO",
-      "node": "8377:260625"
+      "node": "10368:16328"
     },
     {
       "from": "G-4-ENTERED-0",
       "label": "Исправить оценку",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260671"
+      "node": "10368:16374"
     },
     {
       "from": "G-4-CORRECTED-0",
       "label": "Исправить оценку",
       "target": "G-4-FORM-0",
       "type": "CHANGE_TO",
-      "node": "8377:260723"
+      "node": "10368:16426"
     },
     {
       "from": "U-0-VIEW",
       "label": "Добавить студента",
       "target": "U-0-BLANK",
       "type": "CHANGE_TO",
-      "node": "8377:263582"
+      "node": "10368:19285"
     },
     {
       "from": "U-0-BLANK",
       "label": "Отмена",
       "target": "U-0-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:263679"
+      "node": "10368:19383"
     },
     {
       "from": "U-0-BLANK",
       "label": "Подставить пример",
       "target": "U-0-SAMPLE",
       "type": "CHANGE_TO",
-      "node": "8377:263682"
+      "node": "10368:19386"
     },
     {
       "from": "U-0-BLANK",
       "label": "Добавить",
       "target": "U-0-ERROR",
       "type": "CHANGE_TO",
-      "node": "8377:263706"
+      "node": "10368:19408"
     },
     {
       "from": "U-0-SAMPLE",
       "label": "Добавить студента",
       "target": "U-0-BLANK",
       "type": "CHANGE_TO",
-      "node": "8377:263795"
+      "node": "10368:19497"
     },
     {
       "from": "U-0-SAMPLE",
       "label": "Отмена",
       "target": "U-0-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:263803"
+      "node": "10368:19506"
     },
     {
       "from": "U-0-SAMPLE",
       "label": "Учебная группа *",
       "target": "U-0-GROUP",
       "type": "CHANGE_TO",
-      "node": "8377:263822"
+      "node": "10368:19525"
     },
     {
       "from": "U-0-SAMPLE",
       "label": "Добавить",
       "target": "U-0-GROUP-ERROR",
       "type": "CHANGE_TO",
-      "node": "8377:263827"
+      "node": "10368:19530"
     },
     {
       "from": "U-0-GROUP",
       "label": "Добавить студента",
       "target": "U-0-BLANK",
       "type": "CHANGE_TO",
-      "node": "8377:263916"
+      "node": "10368:19619"
     },
     {
       "from": "U-0-GROUP",
       "label": "Отмена",
       "target": "U-0-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:263924"
+      "node": "10368:19628"
     },
     {
       "from": "U-0-GROUP",
       "label": "Учебная группа *",
       "target": "U-0-SAMPLE",
       "type": "CHANGE_TO",
-      "node": "8377:263943"
+      "node": "10368:19647"
     },
     {
       "from": "U-0-GROUP",
       "label": "Добавить",
       "target": "U-0-GROUP-ERROR",
       "type": "CHANGE_TO",
-      "node": "8377:263948"
+      "node": "10368:19652"
     },
     {
       "from": "U-0-GROUP",
       "label": "ИУ5-35Б",
       "target": "U-0-READY",
       "type": "CHANGE_TO",
-      "node": "8377:263952"
+      "node": "10368:19656"
     },
     {
       "from": "U-0-READY",
       "label": "Добавить студента",
       "target": "U-0-BLANK",
       "type": "CHANGE_TO",
-      "node": "8377:264040"
+      "node": "10368:19744"
     },
     {
       "from": "U-0-READY",
       "label": "Отмена",
       "target": "U-0-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:264048"
+      "node": "10368:19753"
     },
     {
       "from": "U-0-READY",
       "label": "Учебная группа *",
       "target": "U-0-GROUP",
       "type": "CHANGE_TO",
-      "node": "8377:264067"
+      "node": "10368:19772"
     },
     {
       "from": "U-0-READY",
       "label": "Добавить",
       "target": "U-1-CREATED",
       "type": "CHANGE_TO",
-      "node": "8377:264072"
+      "node": "10368:19777"
     },
     {
       "from": "U-0-ERROR",
       "label": "Добавить студента",
       "target": "U-0-BLANK",
       "type": "CHANGE_TO",
-      "node": "8377:264161"
+      "node": "10368:19866"
     },
     {
       "from": "U-0-ERROR",
       "label": "Отмена",
       "target": "U-0-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:264169"
+      "node": "10368:19875"
     },
     {
       "from": "U-0-ERROR",
       "label": "Подставить пример",
       "target": "U-0-SAMPLE",
       "type": "CHANGE_TO",
-      "node": "8377:264172"
+      "node": "10368:19878"
     },
     {
       "from": "U-0-GROUP-ERROR",
       "label": "Добавить студента",
       "target": "U-0-BLANK",
       "type": "CHANGE_TO",
-      "node": "8377:264286"
+      "node": "10368:19990"
     },
     {
       "from": "U-0-GROUP-ERROR",
       "label": "Отмена",
       "target": "U-0-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:264294"
+      "node": "10368:19999"
     },
     {
       "from": "U-0-GROUP-ERROR",
       "label": "Учебная группа *",
       "target": "U-0-GROUP",
       "type": "CHANGE_TO",
-      "node": "8377:264313"
+      "node": "10368:20018"
     },
     {
       "from": "U-1-VIEW",
       "label": "Редактировать",
       "target": "U-1-EDIT",
       "type": "CHANGE_TO",
-      "node": "8377:264423"
+      "node": "10368:20128"
     },
     {
       "from": "U-1-CREATED",
       "label": "Редактировать",
       "target": "U-1-EDIT",
       "type": "CHANGE_TO",
-      "node": "8377:264531"
+      "node": "10368:20236"
     },
     {
       "from": "U-1-EDIT",
       "label": "Отмена",
       "target": "U-1-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:264641"
+      "node": "10368:20347"
     },
     {
       "from": "U-1-EDIT",
       "label": "Подставить новый адрес",
       "target": "U-1-CHANGE",
       "type": "CHANGE_TO",
-      "node": "8377:264647"
+      "node": "10368:20353"
     },
     {
       "from": "U-1-EDIT",
       "label": "Сохранить",
       "target": "U-1-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:264650"
+      "node": "10368:20356"
     },
     {
       "from": "U-1-CHANGE",
       "label": "Редактировать",
       "target": "U-1-EDIT",
       "type": "CHANGE_TO",
-      "node": "8377:264752"
+      "node": "10368:20458"
     },
     {
       "from": "U-1-CHANGE",
       "label": "Отмена",
       "target": "U-1-VIEW",
       "type": "CHANGE_TO",
-      "node": "8377:264760"
+      "node": "10368:20467"
     },
     {
       "from": "U-1-CHANGE",
       "label": "Сохранить",
       "target": "U-2-UPDATED",
       "type": "CHANGE_TO",
-      "node": "8377:264766"
-    },
-    {
-      "from": "U-2-VIEW",
-      "label": "Редактировать",
-      "target": "U-2-EDIT",
-      "type": "CHANGE_TO",
-      "node": "8377:264868"
-    },
-    {
-      "from": "U-2-UPDATED",
-      "label": "Редактировать",
-      "target": "U-2-EDIT",
-      "type": "CHANGE_TO",
-      "node": "8377:264970"
-    },
-    {
-      "from": "U-2-EDIT",
-      "label": "Отмена",
-      "target": "U-2-VIEW",
-      "type": "CHANGE_TO",
-      "node": "8377:265086"
-    },
-    {
-      "from": "U-2-EDIT",
-      "label": "Сохранить",
-      "target": "U-2-VIEW",
-      "type": "CHANGE_TO",
-      "node": "8377:265092"
-    },
-    {
-      "from": "U-2-CHANGE",
-      "label": "Редактировать",
-      "target": "U-2-EDIT",
-      "type": "CHANGE_TO",
-      "node": "8377:265194"
-    },
-    {
-      "from": "U-2-CHANGE",
-      "label": "Отмена",
-      "target": "U-2-VIEW",
-      "type": "CHANGE_TO",
-      "node": "8377:265202"
-    },
-    {
-      "from": "U-2-CHANGE",
-      "label": "Сохранить",
-      "target": "U-2-UPDATED",
-      "type": "CHANGE_TO",
-      "node": "8377:265208"
+      "node": "10368:20473"
     }
   ],
   "screenshots": [
@@ -3983,8 +3934,23 @@
       "states": {}
     },
     {
+      "name": "T-PERSON-AKULOV",
+      "screen": "T-PERSON-AKULOV",
+      "states": {}
+    },
+    {
+      "name": "T-PERSON-BEREZINA",
+      "screen": "T-PERSON-BEREZINA",
+      "states": {}
+    },
+    {
       "name": "T-PERSON-ZVEREVA",
       "screen": "T-PERSON-ZVEREVA",
+      "states": {}
+    },
+    {
+      "name": "T-PERSON-KAZIN",
+      "screen": "T-PERSON-KAZIN",
       "states": {}
     },
     {
@@ -4038,8 +4004,23 @@
       "states": {}
     },
     {
+      "name": "S-PERSON-AKULOV",
+      "screen": "S-PERSON-AKULOV",
+      "states": {}
+    },
+    {
+      "name": "S-PERSON-BEREZINA",
+      "screen": "S-PERSON-BEREZINA",
+      "states": {}
+    },
+    {
       "name": "S-PERSON-ZVEREVA",
       "screen": "S-PERSON-ZVEREVA",
+      "states": {}
+    },
+    {
+      "name": "S-PERSON-KAZIN",
+      "screen": "S-PERSON-KAZIN",
       "states": {}
     },
     {
@@ -4050,6 +4031,11 @@
     {
       "name": "S-PERSON-SAVIN",
       "screen": "S-PERSON-SAVIN",
+      "states": {}
+    },
+    {
+      "name": "S-PERSON-TITOVA",
+      "screen": "S-PERSON-TITOVA",
       "states": {}
     },
     {
@@ -4085,8 +4071,23 @@
       "states": {}
     },
     {
+      "name": "T-GRADE-AKULOV-KEYS",
+      "screen": "T-GRADE-AKULOV-KEYS",
+      "states": {}
+    },
+    {
+      "name": "T-GRADE-BEREZINA-KEYS",
+      "screen": "T-GRADE-BEREZINA-KEYS",
+      "states": {}
+    },
+    {
       "name": "T-GRADE-ZVEREVA-KEYS",
       "screen": "T-GRADE-ZVEREVA-KEYS",
+      "states": {}
+    },
+    {
+      "name": "T-GRADE-KAZIN-KEYS",
+      "screen": "T-GRADE-KAZIN-KEYS",
       "states": {}
     },
     {
@@ -4095,8 +4096,23 @@
       "states": {}
     },
     {
+      "name": "S-GRADE-AKULOV-KEYS",
+      "screen": "S-GRADE-AKULOV-KEYS",
+      "states": {}
+    },
+    {
+      "name": "S-GRADE-BEREZINA-KEYS",
+      "screen": "S-GRADE-BEREZINA-KEYS",
+      "states": {}
+    },
+    {
       "name": "S-GRADE-ZVEREVA-KEYS",
       "screen": "S-GRADE-ZVEREVA-KEYS",
+      "states": {}
+    },
+    {
+      "name": "S-GRADE-KAZIN-KEYS",
+      "screen": "S-GRADE-KAZIN-KEYS",
       "states": {}
     },
     {
@@ -4107,6 +4123,11 @@
     {
       "name": "S-GRADE-SAVIN-FUNCTIONS",
       "screen": "S-GRADE-SAVIN-FUNCTIONS",
+      "states": {}
+    },
+    {
+      "name": "S-GRADE-TITOVA-FUNCTIONS",
+      "screen": "S-GRADE-TITOVA-FUNCTIONS",
       "states": {}
     },
     {

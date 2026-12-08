@@ -17,6 +17,7 @@ async function audit() {
   await upload('source-inventory.json',utf8(result));
 }
 let busy=false;
+let buildStarted=false;
 if(!AUTO)figma.ui.onmessage=message=>{ if(message.command)run(message.command); };
 async function run(command) {
   if(busy)return;
@@ -27,6 +28,8 @@ async function run(command) {
     if(command==='probe')await probePlan();
     let built;
     if(command==='build'||command==='build-export') {
+      if(buildStarted)throw Error('Для повторной сборки закройте и снова запустите плагин. Экспорт доступен в текущем сеансе.');
+      buildStarted=true;
       built=await buildPrototype();
       show('Прототип собран.');
     }
