@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" agent="ChatGPT" pages="3">
+  <diagram id="c1" name="C1 — Контекст">
+    <mxGraphModel dx="1548" dy="1015" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1-head" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#F8FAFC;fontColor=#172634;fontFamily=DejaVu Sans;fontSize=34;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Уровень C1 · System Context&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#53687A&quot; style=&quot;font-size: 19px;&quot;&gt;Информационная система кафедры ИУ5&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="1420" x="76" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B424C;strokeColor=#3B424C;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=25;align=center;verticalAlign=middle;spacing=9;" value="&lt;font style=&quot;font-size:29px&quot;&gt;&lt;b&gt;Сотрудник кафедры&lt;/b&gt;&lt;br&gt;[Пользователь]&lt;br&gt;Учебный учёт, анализ успеваемости&lt;br&gt;и формирование ведомостей&lt;/font&gt;" vertex="1">
+          <mxGeometry height="190" width="514" x="76" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B424C;strokeColor=#3B424C;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=25;align=center;verticalAlign=middle;spacing=9;" value="&lt;font style=&quot;font-size:29px&quot;&gt;&lt;b&gt;Преподаватель&lt;/b&gt;&lt;br&gt;[Пользователь]&lt;br&gt;Учёт результатов своего контроля&lt;/font&gt;" vertex="1">
+          <mxGeometry height="220" width="514" x="76" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E73B8;strokeColor=#2E73B8;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=31;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;ИС кафедры ИУ5&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:20px&quot;&gt;[Программная система]&lt;br&gt;Настольный учёт учебного процесса&lt;br&gt;и результатов контроля, анализ&lt;br&gt;успеваемости и формирование ведомостей&lt;/font&gt;" vertex="1">
+          <mxGeometry height="250" width="550" x="958" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="staff-system" edge="1" parent="1" source="staff" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=3;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#172634;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="system" value="&lt;font style=&quot;font-size:21px&quot;&gt;Ведёт учебный учёт,&lt;br&gt;анализирует успеваемость&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.144" y="40" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1221" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lecturer-system" edge="1" parent="1" source="lecturer" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=3;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#172634;edgeStyle=orthogonalEdgeStyle;" target="system" value="&lt;font style=&quot;font-size:21px&quot;&gt;Вносит и исправляет оценки,&lt;br&gt;просматривает свои курсы&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.1316" y="-35" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1255" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="c2" name="C2 — Контейнеры">
+    <mxGraphModel dx="1863" dy="1222" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2-head" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#F8FAFC;fontColor=#172634;fontFamily=DejaVu Sans;fontSize=34;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Уровень C2 · Container&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#53687A&quot; style=&quot;font-size: 19px;&quot;&gt;Контейнеры информационной системы кафедры ИУ5&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="1420" x="76" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="c2-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fillOpacity=5;strokeColor=#2E73B8;strokeWidth=2;dashed=1;dashPattern=10 8;fontFamily=DejaVu Sans;fontSize=19;" value="" vertex="1">
+          <mxGeometry height="580" width="1200" x="200" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="c2-boundary-label" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontColor=#2E73B8;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fillColor=#FFFFFF;fontSize=20;strokeColor=none;" value="&lt;b&gt;ИС кафедры ИУ5&lt;/b&gt;&lt;br&gt;[граница системы]" vertex="1">
+          <mxGeometry height="60" width="300" x="650" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B424C;strokeColor=#3B424C;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=23;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Сотрудник кафедры&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:18px&quot;&gt;[Пользователь]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="380" x="280" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B424C;strokeColor=#3B424C;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=23;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Преподаватель&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:18px&quot;&gt;[Пользователь]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="380" x="940" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="desktop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E73B8;strokeColor=#2E73B8;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=23;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Настольное приложение&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:19px&quot;&gt;[Контейнер: приложение]&lt;br&gt;&lt;b&gt;Python / Tkinter&lt;/b&gt;&lt;br&gt;Учёт учебного процесса и результатов,&lt;br&gt;аналитика успеваемости и ведомости&lt;/font&gt;" vertex="1">
+          <mxGeometry height="170" width="620" x="490" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E73B8;strokeColor=#2E73B8;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=19;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;База данных&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:19px&quot;&gt;[Контейнер: хранилище данных]&lt;br&gt;SQLite · локальный файл базы данных&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="460" x="570" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="staff-desktop" edge="1" parent="1" source="staff" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="desktop" value="Ведёт учёт и формирует ведомости">
+          <mxGeometry relative="1" x="0.026" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="470" y="320" />
+              <mxPoint x="626" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lect-desktop" edge="1" parent="1" source="lecturer" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.78;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="desktop" value="Просматривает курсы и ведёт оценки">
+          <mxGeometry relative="1" x="0.026" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1130" y="320" />
+              <mxPoint x="974" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="desktop-db" edge="1" parent="1" source="desktop" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="db" value="SQLite через sqlite3 · чтение и запись">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="c3" name="C3 — Компоненты">
+    <mxGraphModel dx="2515" dy="1648" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1510" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3-head" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#F8FAFC;fontColor=#172634;fontFamily=DejaVu Sans;fontSize=34;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Уровень C3 · Component&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#53687A&quot; style=&quot;font-size: 19px;&quot;&gt;Внутренние компоненты настольного приложения&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="1648" x="76" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="c3-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#2E73B8;fontFamily=DejaVu Sans;fontSize=22;align=left;verticalAlign=middle;spacing=9;dashed=1;dashPattern=10 8;fillOpacity=58;" value="" vertex="1">
+          <mxGeometry height="1270" width="1390" x="55" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c3-boundary-label" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#F8FAFC;fontColor=#2E73B8;fontFamily=DejaVu Sans;fontSize=21;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;Настольное приложение&lt;/b&gt; &amp;nbsp;[граница контейнера]" vertex="1">
+          <mxGeometry height="49" width="1340" x="80" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="gui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Графический интерфейс&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:17px&quot;&gt;[Компонент · Tkinter]&lt;br&gt;Окна, формы и таблицы;&lt;br&gt;обработка действий&lt;br&gt;пользователя&lt;/font&gt;" vertex="1">
+          <mxGeometry height="230" width="280" x="90" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="people" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Учёт участников&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Студенты, группы,&lt;br&gt;преподаватели&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Каталог дисциплин&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Дисциплины и ведущие&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="course" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Формирование курса&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Семестр, год, номер курса&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Привязка группы&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Связь группы с курсом&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Назначение преподавателя&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Закрепление за курсом&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="756" as="geometry" />
+        </mxCell>
+        <mxCell id="lesson" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Регистрация занятий&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Номер, тема, дата, аудитория&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="878" as="geometry" />
+        </mxCell>
+        <mxCell id="control" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Учёт результатов контроля&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Виды контроля, оценки, даты&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="565" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Аналитика успеваемости&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Средний балл, доля положительных,&lt;br&gt;неудовлетворительные результаты&lt;/font&gt;" vertex="1">
+          <mxGeometry height="107" width="375" x="565" y="1124" as="geometry" />
+        </mxCell>
+        <mxCell id="statement" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Формирование ведомостей&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;[Компонент]&lt;br&gt;Строки и итоги выбранного контроля;&lt;br&gt;просмотр и параметры PDF&lt;/font&gt;" vertex="1">
+          <mxGeometry height="107" width="375" x="565" y="1285" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E73B8;fontColor=#172634;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=9;fontSize=18;" value="&lt;b&gt;Репозиторий данных&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:17px&quot;&gt;[Компонент]&lt;br&gt;Единый доступ к таблицам;&lt;br&gt;выполнение SQL-запросов&lt;/font&gt;" vertex="1">
+          <mxGeometry height="230" width="275" x="1130" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E73B8;strokeColor=#2E73B8;fontColor=#FFFFFF;fontFamily=DejaVu Sans;fontSize=19;align=center;verticalAlign=middle;spacing=9;" value="&lt;b&gt;База данных&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:17px&quot;&gt;[Контейнер]&lt;br&gt;SQLite&lt;br&gt;Локальный файл БД&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="240" x="1525" y="736" as="geometry" />
+        </mxCell>
+        <mxCell id="gui-people" parent="1" edge="1" source="gui" target="people" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.06;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Участники">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="people-repo" parent="1" edge="1" source="people" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.06;entryDx=0;entryDy=0;" value="Чтение/запись">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-catalog" parent="1" edge="1" source="gui" target="catalog" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.17;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Дисциплины">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="catalog-repo" parent="1" edge="1" source="catalog" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.17;entryDx=0;entryDy=0;" value="Чтение">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-course" parent="1" edge="1" source="gui" target="course" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Курсы">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="course-repo" parent="1" edge="1" source="course" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.28;entryDx=0;entryDy=0;" value="Чтение/запись">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-group" parent="1" edge="1" source="gui" target="group" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.39;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Группы">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="group-repo" parent="1" edge="1" source="group" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.39;entryDx=0;entryDy=0;" value="Чтение/запись">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-teacher" parent="1" edge="1" source="gui" target="teacher" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.50;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Преподаватели">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="teacher-repo" parent="1" edge="1" source="teacher" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.50;entryDx=0;entryDy=0;" value="Чтение/запись">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-lesson" parent="1" edge="1" source="gui" target="lesson" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.61;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Занятия">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="lesson-repo" parent="1" edge="1" source="lesson" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.61;entryDx=0;entryDy=0;" value="Чтение/запись">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-control" parent="1" edge="1" source="gui" target="control" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.72;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Результаты">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="control-repo" parent="1" edge="1" source="control" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;" value="Чтение/запись">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="repo-db" parent="1" edge="1" source="repo" target="db" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="SQL">
+          <mxGeometry relative="1" as="geometry" x="0" y="0" />
+        </mxCell>
+        <mxCell id="gui-analytics" parent="1" edge="1" source="gui" target="analytics" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.83;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Успеваемость">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="analytics-repo" parent="1" edge="1" source="analytics" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.83;entryDx=0;entryDy=0;" value="Читает оценки">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="gui-statement" parent="1" edge="1" source="gui" target="statement" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.94;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="Ведомости">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0" />
+        </mxCell>
+        <mxCell id="statement-repo" parent="1" edge="1" source="statement" target="repo" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.94;entryDx=0;entryDy=0;" value="Читает строки">
+          <mxGeometry relative="1" as="geometry" x="-0.36" y="0" />
+        </mxCell>
+        <mxCell id="statement-analytics" parent="1" edge="1" source="statement" target="analytics" style="endArrow=block;endFill=1;strokeColor=#45697F;strokeWidth=2.5;rounded=0;html=1;fontFamily=DejaVu Sans;fontSize=16;fontColor=#223A4D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="Получает итоги">
+          <mxGeometry relative="1" as="geometry" x="0" y="0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -38,7 +38,7 @@
 | Роли и сценарии | [docs/scenarios.md](docs/scenarios.md) |
 | Источники и история переноса ЛР | [docs/sources.md](docs/sources.md) |
 | Граф диалога и реестр экранов Figma | [docs/dialog.md](docs/dialog.md) · [реестр JSON](docs/figma-registry.json) |
-| Модель данных, IDEF0 и состояние C4 | [docs/models](docs/models) |
+| Модель данных, IDEF0 и C4 настольного приложения | [docs/models](docs/models) · [C4 Draw.io](docs/models/c4-iu5.drawio) · [C4 PDF](docs/models/c4-iu5.pdf) |
 | Архитектура и ограничения Starter | [docs/architecture.md](docs/architecture.md) |
 | Расчёт показателей | [docs/analytics.md](docs/analytics.md) |
 | Демонстрационные данные | [data/demo.json](data/demo.json) |
