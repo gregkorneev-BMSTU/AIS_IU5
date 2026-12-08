@@ -1,6 +1,8 @@
 import { readFile, readdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 const root = new URL('../../', import.meta.url);
 const load = async path => readFile(new URL(path, root), 'utf8');
 const data = JSON.parse(await load('data/demo.json'));
@@ -34,36 +36,78 @@ assert(!data.courses.some(c=>c.group===data.groups[0].number&&c.discipline===dat
 console.log('PASS: связи, шкала, исходное состояние, внесение и коррекция, второй контроль, пустое пересечение.');
 if (!process.argv[2]) process.exit(0);
 const registry = JSON.parse(await readFile(process.argv[2], 'utf8'));
-const screens = new Map(registry.screens.map(s=>[s.ref,s]));
-assert.equal(screens.size,registry.screens.length);
-const allLinks = new Map(registry.screens.map(s=>[s.ref,[]]));
-for (const link of registry.links) {
-  assert(screens.has(link.from)&&screens.has(link.to));
-  allLinks.get(link.from).push(link);
-  const a=screens.get(link.from), b=screens.get(link.to);
-  if(a.role!==b.role) assert(a.role==='Вход'||b.role==='Вход');
+const index = new Map(registry.screens.map(s=>[s.id,s]));
+assert.equal(index.size,registry.screens.length);
+assert.equal(index.get('LOGIN').node,registry.start);
+assert.equal(registry.screens.filter(s=>s.kind==='screen').length,registry.totals.frames);
+assert.equal(registry.screens.filter(s=>s.kind==='variant').length+registry.library.variants,registry.totals.variants);
+assert.equal(registry.screens.filter(s=>s.kind==='overlay').length,registry.totals.overlays);
+assert.equal(registry.transitions.length,registry.totals.transitions);
+assert.equal(new Set(registry.transitions.map(t=>t.node)).size,registry.transitions.length);
+for (const link of registry.transitions) {
+  const source=index.get(link.from);
+  assert(source,link.from);
+  if(link.type==='CLOSE') {
+    assert.equal(link.target,null);
+    assert.equal(source.section,'Сохранение PDF');
+    continue;
+  }
+  const target=index.get(link.target);
+  assert(target,link.target);
+  if(link.type==='CHANGE_TO') {
+    assert.equal(source.kind,'variant');
+    assert.equal(target.kind,'variant');
+    assert.equal(target.section,source.section);
+  } else if(link.type==='OVERLAY') {
+    assert.equal(target.kind,'overlay');
+  } else {
+    assert.equal(target.kind,'screen');
+    if(source.kind==='screen'&&source.role!==target.role)assert(source.role==='Вход'||target.role==='Вход');
+  }
 }
-const reached = new Set(['LOGIN/00']);
-for (const id of reached) {
-  assert(allLinks.get(id)?.length,`Нет выхода из ${id}`);
-  for(const link of allLinks.get(id)) reached.add(link.to);
+function action(from,label,target,type='NAVIGATE') {
+  assert(registry.transitions.some(t=>t.from===from&&t.label===label&&t.target===target&&t.type===type),
+    `Нет ${type}: ${from} → ${target} («${label}»)`);
 }
-assert.equal(reached.size,screens.size);
-const route = (start,...labels) => labels.reduce((from,label)=>{
-  const targets = [...new Set(allLinks.get(from).filter(l=>l.label===label).map(l=>l.to))];
-  assert.equal(targets.length,1,`${from}: ${label}`);
-  return targets[0];
-},start);
-const teacher = route('LOGIN/00','Преподаватель','Мои дисциплины','Модели данных','Занятие','Открыть результаты','Зверева Вера Андреевна','Внести оценку','Сохранить','Оценка *','2','Сохранить');
-assert.equal(teacher,'T-ADD-SAVED/20');
-const staff = route(teacher,'Выйти','Сотрудник кафедры','Результаты контроля','Поиск по фамилии','Зверева','Зверева Вера Андреевна','Смотреть успеваемость');
-assert.equal(staff,'A-MAIN/20');
-const saved=route(staff,'Открыть ведомость','Сохранить','Имя файла','Ведомость_ИУ5-34Б_декабрь.pdf','Папка','Загрузки','Сохранить');
-assert.equal(saved,'D-MAIN-SAVED-11/20');
-assert.equal(route(saved,'Готово','Выйти','Начать заново'),'LOGIN/00');
-assert.equal(route('R-ALL/00','Группа','ИУ5-34Б','Дисциплина','Модели данных','Дисциплина','Основы программирования','Сбросить','Поменять сортировку'),'R-DESC/00');
+action('LOGIN','Преподаватель','T-HOME');
+action('LOGIN','Сотрудник кафедры','S-HOME');
+action('LOGIN','Начать заново','RESTART');
+action('NAV-EXIT','Выйти','LOGIN');
+action('T-RESULTS','Зверева Вера Андреевна','T-GRADE-ZVEREVA-KEYS');
+action('G-0-FORM-0','Сохранить','G-0-ERROR-0','CHANGE_TO');
+action('G-0-PICKED-2','Сохранить','G-2-ENTERED-0','CHANGE_TO');
+action('G-2-PICKED-4','Сохранить','G-4-CORRECTED-0','CHANGE_TO');
+action('U-0-READY','Добавить','U-1-CREATED','CHANGE_TO');
+action('U-1-CHANGE','Отмена','U-1-VIEW','CHANGE_TO');
+action('U-1-CHANGE','Сохранить','U-2-UPDATED','CHANGE_TO');
+action('F-00-LIST','ИУ5-34Б','F-10-LIST','CHANGE_TO');
+action('F-10-LIST','Модели данных','F-11-LIST','CHANGE_TO');
+action('F-11-LIST','Основы программирования','F-12-LIST','CHANGE_TO');
+action('F-12-LIST','Сбросить','F-00-LIST','CHANGE_TO');
+action('F-00-LIST','Поменять сортировку','F-00-DESC','CHANGE_TO');
+action('A-MAIN','Открыть ведомость','D-MAIN');
+action('D-MAIN','Сохранить','O-PDF','OVERLAY');
+action('D-OTHER','Сохранить','O-PDF','OVERLAY');
+action('PDF-00-OPTIONS','Отмена',null,'CLOSE');
+action('PDF-11-OPTIONS','Сохранить','PDF-11-SAVED','CHANGE_TO');
+action('PDF-11-SAVED','Готово',null,'CLOSE');
+const screenshots = new Set(registry.screenshots.map(({name})=>name));
+assert.equal(screenshots.size,registry.totals.screenshots);
+for(const {screen,states} of registry.screenshots) {
+  assert.equal(index.get(screen)?.kind,'screen');
+  for(const id of Object.values(states))assert.equal(index.get(id)?.kind,'variant');
+}
 if (process.argv[3]) {
-  const files=new Set(await readdir(process.argv[3]));
-  for(const s of screens.values()) assert(files.has(`${s.screenshot}.png`));
+  const files=(await readdir(process.argv[3])).filter(name=>name.endsWith('.png'));
+  assert.deepEqual(new Set(files),new Set([...screenshots].map(name=>name+'.png')));
+  const hashes=new Set();
+  for(const file of files) {
+    const png=await readFile(join(process.argv[3],file));
+    assert.equal(png.subarray(1,4).toString(),'PNG');
+    assert.equal(png.readUInt32BE(16),2160);
+    assert.equal(png.readUInt32BE(20),1200);
+    hashes.add(createHash('sha256').update(png).digest('hex'));
+  }
+  assert.equal(hashes.size,files.length,'Скриншоты содержат точные дубликаты');
 }
-console.log(`PASS: ${screens.size} достижимых состояний, ${registry.links.length} переходов. Общий процесс, фильтры, PDF и сброс сверены с реестром.`);
+console.log(`PASS: ${registry.totals.frames} фреймов, ${registry.totals.variants} вариантов, ${registry.totals.transitions} переходов, ${registry.totals.screenshots} PNG.`);

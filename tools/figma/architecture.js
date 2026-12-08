@@ -1,0 +1,292 @@
+const VARIANTS = new Map(), OVERLAYS = new Map(), MASTER_NODES = new Map();
+const LAYERS_ABOVE_STATE = new Map();
+const PROJECTIONS = {grade:new Map(),student:new Map()};
+const registerGradeProjection = (id,draw) => PROJECTIONS.grade.set(id,draw);
+const registerStudentProjection = (id,draw) => PROJECTIONS.student.set(id,draw);
+const DOCKS = {grade:new Map(),student:new Map()};
+const stateLabels={grade:'Оценка',student:'Карточка студента'};
+let baselineCounts;
+let bankY=0;
+
+function placeInstance(parent,master,x,y) {
+  const instance=master.createInstance(); parent.appendChild(instance); instance.x=x; instance.y=y;
+  return instance;
+}
+function makeComponent(name,w,h,id) {
+  const component=figma.createComponent(); screenPage.appendChild(component);
+  component.resize(w,h); component.name=name; component.fills=[];
+  component.x=9600; component.y=bankY; bankY+=h+24;
+  tag(component,id,name,'Система','Компоненты','component');
+  MASTER_NODES.set(id,component);
+  return component;
+}
+function buildSet(name,models,w,h,draw) {
+  const variants=new Map(), firstY=bankY;
+  for(const [index,model] of models.entries()) {
+    const component=figma.createComponent(); screenPage.appendChild(component);
+    component.resize(w,h); component.fills=[]; component.name=model.label||`Состояние=${model.id}`;
+    component.x=9600; component.y=firstY+index*(h+24);
+    tag(component,model.id,model.label||model.id,'Система',name,'variant');
+    draw(component,model);
+    variants.set(model.id,component);
+    VARIANTS.set(model.id,component);
+  }
+  const set=figma.combineAsVariants([...variants.values()],screenPage);
+  set.name=name; set.x=9600; set.y=bankY;
+  bankY+=set.height+96;
+  return variants;
+}
+function parentPosition(node) {
+  let x=0,y=0;
+  let root=node;
+  while(root && !root.getPluginData('screen')) {
+    x+=root.x; y+=root.y;
+    root=root.parent;
+  }
+  if(!root)throw Error(`У слоя «${node.name}» нет владельца`);
+  return {x,y,id:screenId(root)};
+}
+function bindProjections() {
+  const bindingsByRole={grade:new Map(),student:new Map()};
+  for(const {node,key} of BINDINGS) {
+    const {x,y,id}=parentPosition(node), type=key==='email'?'student':'grade';
+    const bindings=bindingsByRole[type].get(id)||[];
+    bindings.push({node,key,x,y}); bindingsByRole[type].set(id,bindings);
+    node.visible=false;
+  }
+  for(const [type,records] of Object.entries(bindingsByRole)) {
+    for(const [id,bindings] of records) {
+      const original=PROJECTIONS[type].get(id);
+      PROJECTIONS[type].set(id,(parent,model)=>{
+        for(const {node,key,x,y} of bindings) {
+          const clone=node.clone(); parent.appendChild(clone);
+          clone.characters=model.values[key]; clone.x=x; clone.y=y; clone.visible=true;
+        }
+        if(original)original(parent,model);
+      });
+    }
+  }
+}
+function buildBridge(type,models) {
+  const slots=[...PROJECTIONS[type]];
+  const label=stateLabels[type];
+  // Each view uses just one clipped sparse region of the same matching instance.
+  // Slot zero carries state through screens without a visible projection.
+  const variants=buildSet(`${label} · общее состояние`,models,(slots.length+1)*W,H,(root,model)=>{
+    slots.forEach(([_id,draw],i)=>{
+      const tile=frame(root,_id,(i+1)*W,0,W,H);
+      tile.clipsContent=true;
+      draw(tile,model);
+    });
+  });
+  const primary=variants.get(models[0].id);
+  const defaultTiles=type==='grade'?new Set(['T-GRADE-ZVEREVA-KEYS']):new Set(['S-STUDENTS','S-PERSON-RYBINA']);
+  const visibility=slots.map(([id],i)=>{
+    const property=primary.parent.addComponentProperty(id,'BOOLEAN',defaultTiles.has(id));
+    for(const variant of variants.values())variant.children[i].componentPropertyReferences={visible:property};
+    return property;
+  });
+  for(const [id,root] of SCREENS) {
+    const index=slots.findIndex(([key])=>key===id)+1;
+    const dock=frame(root,`Проекция / ${label}`,0,0,W,H);
+    dock.clipsContent=true;
+    const instance=primary.createInstance(); dock.appendChild(instance);
+    instance.name=`${label} — единое состояние`;
+    instance.setProperties(Object.fromEntries(visibility.map((key,i)=>[key,i+1===index])));
+    instance.x=-index*W; instance.y=0;
+    dock.setPluginData('projection',type);
+    DOCKS[type].set(id,dock);
+  }
+}
+function ownedNodes(parent) {
+  return parent.children.filter(node=>node.type!=='INSTANCE').flatMap(node=>
+    'children' in node?[node,...ownedNodes(node)]:[node]);
+}
+function inventory(pages) {
+  const nodes=pages.flatMap(ownedNodes);
+  return {
+    frames:nodes.filter(node=>node.type==='FRAME'&&node.getPluginData('screen')&&JSON.parse(node.getPluginData('screen')).kind!=='overlay').length,
+    components:nodes.filter(node=>node.type==='COMPONENT'&&node.parent.type!=='COMPONENT_SET').length,
+    componentSets:nodes.filter(node=>node.type==='COMPONENT_SET').length,
+    variants:nodes.filter(node=>node.type==='COMPONENT'&&node.parent.type==='COMPONENT_SET').length,
+    transitions:nodes.reduce((count,n)=>count+(n.reactions?.length||0),0),
+  };
+}
+async function initialize() {
+  if(!/^АИС ИУ5.*оптимизация/i.test(figma.root.name))throw Error('Для сборки откройте отдельную копию «АИС ИУ5 — Оптимизация».');
+  await figma.loadAllPagesAsync();
+  await loadTypography();
+  const library=figma.root.children.find(p=>p.name===LIBRARY);
+  if(!library)throw Error('Страница компонентов ЛР 3.1 отсутствует.');
+  for(const [name,id] of Object.entries({...icons,primary:'4:6',secondary:'4:12'})) {
+    const component=await figma.getNodeByIdAsync(id);
+    if(component?.type!=='COMPONENT')throw Error(`Исходный компонент отсутствует: ${name} (${id})`);
+    COMPONENTS.set(name,component);
+  }
+}
+async function linkNative() {
+  const targets=new Map([...SCREENS,...OVERLAYS,...VARIANTS]);
+  const entries=[];
+  for(const {node,label,route} of LINKS) {
+    const from=parentPosition(node).id;
+    if(from===route.to)continue;
+    const navigation=route.navigation||'NAVIGATE';
+    const dest=targets.get(route.to);
+    if(navigation!=='CLOSE'&&!dest)throw Error(`Не найден переход ${from} → ${route.to}`);
+    const effect=navigation==='CLOSE'?{type:'CLOSE'}:{
+      type:'NODE',destinationId:dest.id,navigation,transition:null,
+      ...(route.reset||navigation==='OVERLAY'?{resetInteractiveComponents:true}:{}),
+    };
+    node.name=`Переход: ${label}`;
+    entries.push({node,from,label,route,navigation,effect});
+  }
+  for(let i=0;i<entries.length;i+=40)await Promise.all(entries.slice(i,i+40).map(({node,effect})=>
+    node.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[effect]}])));
+  return entries.map(({node,from,label,route,navigation})=>{
+    const entry={from,label,target:route.to||null,type:navigation,node:node.id};
+    node.setPluginData('action',JSON.stringify(entry));
+    return entry;
+  });
+}
+function labelGroup(title,x,y) {
+  text(screenPage,title,x,y,{size:31,weight:'semibold',color:C.blueDark});
+}
+async function buildPrototype() {
+  await initialize();
+  const previous=figma.root.children.filter(p=>p.name===PAGE);
+  const baseline=figma.root.children.filter(p=>['Интерактивный прототип','Редактируемые экраны',LIBRARY].includes(p.name));
+  baselineCounts=inventory(baseline);
+  const old=baseline.find(p=>p.name==='Интерактивный прототип');
+  if(old)baselineCounts.frames=old.children.filter(n=>n.getPluginData('screen')).length;
+  baselineCounts.screenshots=230;
+  if(!old&&previous.at(-1)?.getPluginData('baseline'))baselineCounts=JSON.parse(previous.at(-1).getPluginData('baseline'));
+  screenPage=figma.createPage(); screenPage.name='Сборка компактного прототипа';
+  await figma.setCurrentPageAsync(screenPage);
+  try {
+    loginScreens(); homeScreens(); directories('t'); directories('s'); staffStudents();
+    teacherResults(); staffFilters(); analytics(); documents(); pdfDialog();
+    bindProjections();
+    buildBridge('grade',gradeModels());
+    buildBridge('student',studentModels);
+    for(const [id,layer] of LAYERS_ABOVE_STATE)SCREENS.get(id).appendChild(layer);
+    labelGroup('Вход и повторный запуск',0,-100);
+    labelGroup('Преподаватель',0,3900);
+    labelGroup('Сотрудник кафедры',0,7900);
+    labelGroup('Компоненты и варианты',9600,-100);
+    labelGroup('Навигация',-420,-100);
+    labelGroup('Оверлеи',-1200,2550);
+    const transitions=await linkNative();
+    const start=SCREENS.get('LOGIN');
+    screenPage.flowStartingPoints=[{nodeId:start.id,name:'АИС ИУ5 · основной сценарий'}];
+    screenPage.name=PAGE;
+    screenPage.setPluginData('baseline',JSON.stringify(baselineCounts));
+    screenPage.selection=[start]; figma.viewport.scrollAndZoomIntoView([start]);
+    await figma.setFileThumbnailNodeAsync(start);
+    for(const obsolete of previous)obsolete.remove();
+    figma.notify(`Готово: ${SCREENS.size} фреймов, ${transitions.length} связей · вход ${start.id}`,{timeout:14000});
+    return screenPage;
+  } catch(error) {
+    const library=figma.root.children.find(p=>p.name===LIBRARY);
+    await figma.setCurrentPageAsync(library);
+    screenPage.remove();
+    throw error;
+  }
+}
+
+const sampleStates=[
+  ['T-ADD-ERROR','T-GRADE-ZVEREVA-KEYS',{grade:'G-0-ERROR-0'}],
+  ['T-ADD-MENU','T-GRADE-ZVEREVA-KEYS',{grade:'G-0-MENU-0'}],
+  ['T-ADD-SAVED','T-GRADE-ZVEREVA-KEYS',{grade:'G-2-ENTERED-0'}],
+  ['T-EDIT-SAVED','T-GRADE-ZVEREVA-KEYS',{grade:'G-4-CORRECTED-0'}],
+  ['S-GRADE-ZVEREVA-KEYS-2','S-GRADE-ZVEREVA-KEYS',{grade:'G-2-VIEW-0'}],
+  ['S-STUDENT-ERROR','S-STUDENTS',{student:'U-0-ERROR'}],
+  ['S-STUDENT-GROUP-ERROR','S-STUDENTS',{student:'U-0-GROUP-ERROR'}],
+  ['S-STUDENT-READY','S-STUDENTS',{student:'U-0-READY'}],
+  ['S-STUDENT-CREATED','S-STUDENTS',{student:'U-1-CREATED'}],
+  ['S-GROUP-35-NEW','S-GROUP-35',{student:'U-1-VIEW'}],
+  ['S-STUDENT-EDIT','S-PERSON-RYBINA',{student:'U-1-CHANGE'}],
+  ['S-STUDENT-SAVED','S-PERSON-RYBINA',{student:'U-2-UPDATED'}],
+  ['R-SEARCH','R-ALL',{grade:'G-2-VIEW-0',filters:'F-00-SEARCH'}],
+  ['R-BOTH','R-ALL',{grade:'G-2-VIEW-0',filters:'F-11-LIST'}],
+  ['R-EMPTY','R-ALL',{filters:'F-12-LIST'}],
+  ['R-DESC','R-ALL',{filters:'F-00-DESC'}],
+  ['A-MAIN-2','A-MAIN',{grade:'G-2-VIEW-0'}],
+  ['A-MAIN-4','A-MAIN',{grade:'G-4-VIEW-0'}],
+  ['A-ATTENTION-2','A-ATTENTION',{grade:'G-2-VIEW-0'}],
+  ['D-MAIN-4','D-MAIN',{grade:'G-4-VIEW-0'}],
+  ['D-PDF-OPTIONS','D-MAIN',{grade:'G-4-VIEW-0',pdf:'PDF-11-OPTIONS'}],
+  ['D-PDF-SAVED','D-MAIN',{grade:'G-4-VIEW-0',pdf:'PDF-11-SAVED'}],
+];
+function exportSpec(screens) {
+  const preferred=screens.filter(({id})=>
+    !/^(?:[TS]-GRADE-|[TS]-PERSON-)/.test(id)||
+    /(?:ZVEREVA|MOROZOVA|RYBINA|SAVIN)/.test(id));
+  return [...preferred.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates];
+}
+async function exportPrototype(page=figma.root.children.filter(p=>p.name===PAGE).at(-1)) {
+  if(!page)throw Error('Сначала соберите компактную страницу прототипа.');
+  await page.loadAsync();
+  const owned=ownedNodes(page);
+  const nodes=owned.filter(node=>node.getPluginData('screen'));
+  const all=nodes.map(node=>({...JSON.parse(node.getPluginData('screen')),node:node.id}));
+  const index=new Map(all.map((record,i)=>[record.id,nodes[i]]));
+  const screens=all.filter(n=>n.kind==='screen');
+  const transitions=owned.filter(n=>n.getPluginData('action')).map(node=>JSON.parse(node.getPluginData('action')));
+  const library=figma.root.children.find(p=>p.name===LIBRARY);
+  await library.loadAsync();
+  const totals=inventory([page,library]);
+  const specs=exportSpec(screens);
+  const registry={
+    library:inventory([library]),
+    page:page.id,start:index.get('LOGIN').id,fileKey:figma.fileKey||null,
+    before:JSON.parse(page.getPluginData('baseline')),totals:{...totals,overlays:1,screenshots:specs.length},
+    screens:all,transitions,
+    screenshots:specs.map(([name,screen,states])=>({name,screen,states})),
+  };
+  await upload('registry.json',utf8(JSON.stringify(registry,null,2)+'\n'));
+  const working=figma.createPage(); working.name='Временный экспорт PNG';
+  try {
+    for(const [i,[name,id,states]] of specs.entries()) {
+      show(`PNG ${i+1} / ${specs.length} · ${name}`);
+      const base=index.get(id);
+      const hasState=Object.keys(states).length>0;
+      const scene=hasState?base.clone():base;
+      if(hasState)working.appendChild(scene);
+      try {
+        for(const [key,value] of Object.entries(states)) {
+          if(key==='pdf') {
+            const overlay=frame(scene,'Диалог поверх ведомости',(W-640)/2,(H-419)/2,640,419);
+            placeInstance(overlay,index.get(value),0,0);
+            continue;
+          }
+          const dock=key==='filters'?null:scene.children.find(n=>n.getPluginData('projection')===key);
+          const target=dock?dock.children[0]:scene.children.find(n=>n.name==='Выборка результатов');
+          if(!target)throw Error(`У ${id} отсутствует слой ${key}`);
+          const parent=target.parent;
+          const position=parent.children.indexOf(target);
+          const variant=index.get(value);
+          if(!variant)throw Error(`Не найден вариант ${value}`);
+          const replacement=placeInstance(parent,variant,target.x,target.y);
+          if(dock) {
+            const props=Object.fromEntries(Object.entries(target.componentProperties).filter(([,p])=>p.type==='BOOLEAN').map(([k,p])=>[k,p.value]));
+            replacement.setProperties(props);
+          }
+          target.remove();
+          parent.insertChild(position,replacement);
+        }
+        const bytes=await scene.exportAsync({format:'PNG',constraint:{type:'SCALE',value:1.5}});
+        await upload(`${name}.png`,bytes);
+      } finally { if(hasState)scene.remove(); }
+    }
+  } finally { working.remove(); }
+  show(`Готово: ${specs.length} PNG и реестр.`);
+}
+async function finalizePrototype() {
+  if(!/^АИС ИУ5.*оптимизация/i.test(figma.root.name))throw Error('Откройте проверенную копию «АИС ИУ5 — Оптимизация».');
+  const page=figma.root.children.filter(p=>p.name===PAGE).at(-1);
+  if(!page?.getPluginData('baseline'))throw Error('Компактная страница отсутствует.');
+  await figma.setCurrentPageAsync(page);
+  for(const other of figma.root.children.filter(n=>['Интерактивный прототип','Редактируемые экраны','Проверка Starter'].includes(n.name)))other.remove();
+  for(const collection of (await figma.variables.getLocalVariableCollectionsAsync()))if(collection.name==='Проверка Starter')collection.remove();
+  show('Проверенная страница и библиотека ЛР 3.1 готовы к экспорту FIG.');
+}

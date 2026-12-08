@@ -5,7 +5,7 @@ const lessonCard = (role, lesson) => `${teacherPrefix(role)}-LESSON-${lesson.id.
 const studentCard = (role, student) => `${teacherPrefix(role)}-PERSON-${student.id.toUpperCase()}`;
 const groupCard = (role, group) => `${teacherPrefix(role)}-GROUP-${groupCode(group)}`;
 const disciplineCard = (role, course) => `${teacherPrefix(role)}-SUBJECT-${course.discipline.toUpperCase()}`;
-const groupRoute = (role, group) => role==='s' && group===DATA.newStudent.group ? when('studentAdded','S-GROUP-35-NEW','S-GROUP-35') : groupCard(role,group);
+const groupRoute = groupCard;
 const resultCard = (role, student, lesson) => `${teacherPrefix(role)}-GRADE-${student.id.toUpperCase()}-${lesson.id.toUpperCase()}`;
 const nameOrder = (a,b) => a.name.localeCompare(b.name,'ru');
 const controlSection = 'Результаты контроля';
@@ -17,8 +17,8 @@ function resultCells(student, lesson, general=false) {
   return [student.name, ...(general?[course.group,labelCourse(course)]:[]),formatDate(lesson.date),dynamic?bind('grade'):(grade || '—'),dynamic?bind('gradeStatus'):numericStatus(grade)];
 }
 function loginScreens() {
-  for(const resumed of [false,true]) {
-    const f=make(resumed?'LOGIN-RESUME':'LOGIN','Вход','a','Вход');
+  for (const id of ['LOGIN','RESTART']) {
+    const f=make(id,'Вход','a','Вход');
     const left=frame(f,'Вход в систему',0,0,554,H,C.side);
     brand(left,63,54);
     text(left,'Учёт учебного\nпроцесса ИУ5',63,240,{size:47,weight:'semibold',width:425});
@@ -33,10 +33,8 @@ function loginScreens() {
       const p=panel(f,role,desc,647,269+i*124,654,103,id);
       text(p,name,18,68,{size:13,weight:'medium',color:C.blueDark});
     });
-    if(resumed) {
-      note(f,'Демонстрация продолжается','Изменения доступны после смены роли.',647,533,654);
-      button(f,'Начать заново',647,620,go('LOGIN',DEFAULT),{width:160});
-    }
+    if(id==='LOGIN') button(f,'Начать заново',647,535,{to:'RESTART',reset:true},{width:174});
+    else note(f,'Демонстрация начата заново','Выберите роль, чтобы открыть исходные данные.',647,535,654,'green');
   }
 }
 function homeScreens() {
@@ -50,7 +48,7 @@ function homeScreens() {
   const s=make('S-HOME','Рабочий стол','s','Главная','Осенний семестр 2026/2027 учебного года');
   panel(s,'Результаты контроля','Просмотр оценок, поиск по студентам и отборам',X,192,552,106,'R-ALL');
   panel(s,'Успеваемость','Оценки и студенты, которым нужна поддержка',X+572,192,564,106,'A-MAIN');
-  panel(s,'Студенты','Состав групп и редактирование карточек студентов',X,318,552,106,when('studentAdded','S-STUDENTS-NEW','S-STUDENTS'));
+  panel(s,'Студенты','Состав групп и редактирование карточек студентов',X,318,552,106,'S-STUDENTS');
   panel(s,'Ведомости','Просмотр и сохранение оформленного документа',X+572,318,564,106,'D-LIST');
   const current=panel(s,'Контрольная работа по моделям данных','Ключи и нормализация / ИУ5-34Б / 07.12.2026',X,449,CW,104,'A-MAIN');
   text(current,bind('graded'),CW-209,48,{size:22,weight:'semibold',color:C.blueDark});
@@ -75,41 +73,43 @@ function directories(role) {
     const lst=make(lessonCard(role,l),l.topic,role,'Занятия',`${labelCourse(c)} / ${c.group}`,['Занятия',`${pre}-LESSONS`]);
     detail(lst,[['Дата',formatDate(l.date)],['Вид занятия',l.kind.charAt(0).toUpperCase()+l.kind.slice(1)],['Аудитория',l.room],['Дисциплина',labelCourse(c),disciplineCard(role,c)],['Учебная группа',c.group,groupRoute(role,c.group)],['Вид контроля',l.controlType]]);
     const side=panel(lst,'Результаты контроля',own?'Откройте список студентов, чтобы внести оценку.':'Откройте список студентов с результатами этого контроля.',X+750,191,386,152);
-    button(side,'Открыть результаты',18,96,own?'T-RESULTS':l.id===demo.lesson?'R-BOTH':'R-OTHER',{kind:'primary',width:203});
+    button(side,'Открыть результаты',18,96,own?'T-RESULTS':'R-ALL',{kind:'primary',width:203});
   }
   for(const g of visibleGroups) {
     const c=visibleCourses.find(c=>c.group===g.number);
-    for(const added of (!own&&g.number===DATA.newStudent.group?[false,true]:[false])) {
-      const id=`${groupCard(role,g.number)}${added?'-NEW':''}`;
-      const f=make(id,g.number,role,groupsTitle,`Год поступления: ${g.admissionYear}`,[groupsTitle,`${pre}-GROUPS`]);
+    const f=make(groupCard(role,g.number),g.number,role,groupsTitle,`Год поступления: ${g.admissionYear}`,[groupsTitle,`${pre}-GROUPS`]);
+    const tableGroup=(parent,added)=>{
       const list=[...roster(g.number),...(added?[DATA.newStudent]:[])].sort(nameOrder);
-      table(f,{y:245,w:725,headers:['Студент','Группа'],widths:[507,176],rows:list.map(s=>({cells:[s.name,s.group],to:studentCard(role,s)}))});
-      text(f,'Состав группы',X,203,{size:19,weight:'semibold'});
-      panel(f,labelCourse(c),'Дисциплина этой группы',X+750,191,386,100,disciplineCard(role,c));
-      if(!own)panel(f,'Успеваемость группы','Сводные показатели по контролю',X+750,307,386,100,g.number===mainCourse.group?'A-MAIN':'A-OTHER');
-    }
+      table(parent,{y:245,w:725,headers:['Студент','Группа'],widths:[507,176],rows:list.map(s=>({cells:[s.name,s.group],to:studentCard(role,s)}))});
+    };
+    if(!own&&g.number===DATA.newStudent.group) {
+      const lists=[false,true].map(added=>{
+        const master=makeComponent(`Состав ИУ5-35Б · ${added?'после добавления':'исходный'}`,725,226,`TABLE-GROUP-${Number(added)}`);
+        const list=[...roster(g.number),...(added?[DATA.newStudent]:[])].sort(nameOrder);
+        table(master,{x:0,y:0,w:725,headers:['Студент','Группа'],widths:[507,176],rows:list.map(s=>({cells:[s.name,s.group],to:studentCard(role,s)}))});
+        return master;
+      });
+      registerStudentProjection('S-GROUP-35',(parent,model)=>{
+        placeInstance(parent,lists[Number(model.added)],X,245);
+      });
+    } else tableGroup(f,false);
+    text(f,'Состав группы',X,203,{size:19,weight:'semibold'});
+    panel(f,labelCourse(c),'Дисциплина этой группы',X+750,191,386,100,disciplineCard(role,c));
+    if(!own)panel(f,'Успеваемость группы','Сводные показатели по контролю',X+750,307,386,100,g.number===mainCourse.group?'A-MAIN':'A-OTHER');
   }
   const people=DATA.students.filter(s=>!own||visibleGroups.some(g=>s.group===g.number));
   if(!own)people.push(DATA.newStudent);
   for(const person of people) {
     const c=visibleCourses.find(c=>c.group===person.group), l=Object.values(lessons).find(l=>l.course===c.id);
     const newPerson=person.id===DATA.newStudent.id;
-    const personScreen=(id,message) => {
-      const f=make(id,person.name,role,own?groupsTitle:'Студенты',`Учебная группа ${person.group}`,own?['Состав группы',groupRoute(role,person.group)]:['Студенты',when('studentAdded','S-STUDENTS-NEW','S-STUDENTS')]);
+    {
+      const f=make(studentCard(role,person),person.name,role,own?groupsTitle:'Студенты',`Учебная группа ${person.group}`,own?['Состав группы',groupRoute(role,person.group)]:['Студенты','S-STUDENTS']);
       const info=[['Учебная группа',person.group,groupRoute(role,person.group)],['Дисциплина',labelCourse(c),disciplineCard(role,c)]];
       if(newPerson)info.push(['Дата рождения',formatDate(person.birthDate)],['Электронная почта',bind('email')]);
-      if(message)note(f,message,'Карточка студента обновлена.',X,188,CW,'green');
-      const y=message?277:191;
+      const y=191;
       detail(f,info,{y});
       const res=panel(f,'Результаты контроля',newPerson?'Результатов контроля пока нет.':`${l.controlType} / ${formatDate(l.date)}`,X+750,y,386,newPerson?96:138);
       if(!newPerson)button(res,'Открыть результат',18,81,resultCard(role,person,l),{width:184});
-      if(newPerson)button(f,'Редактировать',X,y+248,'S-STUDENT-EDIT',{width:158});
-      return f;
-    };
-    personScreen(studentCard(role,person));
-    if(newPerson) {
-      personScreen('S-STUDENT-CREATED','Студент добавлен');
-      personScreen('S-STUDENT-SAVED','Изменения сохранены');
     }
   }
   if(own)return;
@@ -122,145 +122,20 @@ function directories(role) {
     detail(f,[['Должность',t.position],['Дисциплина',labelCourse(c),disciplineCard('s',c)],['Учебная группа',c.group,groupRoute('s',c.group)],['Занятие',l.topic,lessonCard('s',l)]]);
   }
 }
-function staffStudentForms() {
-  const ns=DATA.newStudent;
-  for(const added of [false,true]) {
-    const f=make(added?'S-STUDENTS-NEW':'S-STUDENTS','Студенты','s','Студенты','Карточки студентов кафедры ИУ5');
-    const list=[...DATA.students,...(added?[ns]:[])].sort(nameOrder);
-    if(!added)button(f,'Добавить студента',X+CW-193,102,'S-STUDENT-BLANK',{kind:'primary',width:193});
-    table(f,{y:181,headers:['Студент','Учебная группа','Год поступления'],widths:[480,250,375],rows:list.map(s=>({cells:[s.name,s.group,'2025'],to:studentCard('s',s)}))});
-  }
-  const status=[['BLANK',false,false],['SAMPLE',true,false],['GROUP',true,false],['READY',true,true],['ERROR',false,false]];
-  for(const [step,filled,group] of status) {
-    const f=make(`S-STUDENT-${step}`,'Добавление студента','s','Студенты','Новая карточка студента',['Студенты','S-STUDENTS']);
-    const p=panel(f,'Личные сведения',null,X,191,683,473);
-    if(!filled)button(p,'Подставить пример',461,14,'S-STUDENT-SAMPLE',{width:194});
-    field(p,'Фамилия *',filled?ns.surname:'Введите фамилию',20,60,313,{placeholder:!filled,error:step==='ERROR'?'Укажите фамилию. Для демонстрации подставьте пример.':null});
-    field(p,'Имя *',filled?ns.firstName:'Введите имя',350,60,313,{placeholder:!filled});
-    field(p,'Отчество',filled?ns.patronymic:'При наличии',20,170,313,{placeholder:!filled});
-    field(p,'Дата рождения',filled?formatDate(ns.birthDate):'ДД.ММ.ГГГГ',350,170,313,{placeholder:!filled});
-    field(p,'Электронная почта',filled?ns.email:'name@example.test',20,260,313,{placeholder:!filled});
-    field(p,'Учебная группа *',group?ns.group:'Выберите группу',350,260,313,{drop:true,placeholder:!group,to:filled?(step==='GROUP'?'S-STUDENT-SAMPLE':'S-STUDENT-GROUP'):undefined});
-    text(p,'* Обязательные поля',20,337,{size:13,color:C.muted});
-    line(p,0,394,683);
-    button(p,'Отмена',410,411,'S-STUDENTS',{width:105});
-    button(p,'Добавить',530,411,group?go('S-STUDENT-CREATED',{studentAdded:true,hasChanges:true,email:ns.email}):filled?'S-STUDENT-GROUP':'S-STUDENT-ERROR',{kind:'primary',width:133});
-    if(step==='GROUP')menu(p,'Учебные группы',350,326,313,[[ns.group,'S-STUDENT-READY',false]]);
-  }
-  for(const [step,ready] of [['EDIT',false],['CHANGE',true]]) {
-    const f=make(`S-STUDENT-${step}`,'Редактирование студента','s','Студенты',ns.name,['Карточка студента',studentCard('s',ns)]);
-    const p=panel(f,'Контактные данные',null,X,192,690,284);
-    field(p,'Электронная почта',ready?ns.updatedEmail:bind('email'),20,71,440,{});
-    if(!ready)button(p,'Подставить новый адрес',20,142,'S-STUDENT-CHANGE',{width:224});
-    button(p,'Отмена',407,221,studentCard('s',ns),{width:96});
-    button(p,'Сохранить',516,221,go('S-STUDENT-SAVED',ready?{email:ns.updatedEmail}:undefined),{kind:'primary',width:148});
-  }
-}
-function teacherResults() {
-  const t=make('T-RESULTS','Результаты контроля','t',controlSection,`${labelCourse(mainCourse)} / ${mainCourse.group} / ${mainLesson.controlType}`,['Занятие',lessonCard('t',mainLesson)]);
-  table(t,{y:195,headers:['Студент','Дата контроля','Оценка','Состояние'],widths:[424,200,116,350],rows:roster(mainCourse.group).sort(nameOrder).map(s=>({cells:resultCells(s,mainLesson),highlight:s.id===demo.student,to:resultCard('t',s,mainLesson)}))});
-  for(const role of ['t','s']) {
-    for(const l of Object.values(lessons).filter(l=>role==='s'||l.id===demo.lesson)) {
-      const c=courses[l.course];
-      for(const s of roster(c.group)) makeGradeCard(resultCard(role,s,l),role,s,l);
-    }
-  }
-  for(const mode of ['ADD','EDIT']) {
-    const choices=[demo.defenseGrade,demo.correctedGrade];
-    const states=mode==='ADD'?['BASE','MENU','ERROR',...choices]:['BASE','MENU',...choices];
-    for(const pick of states) {
-      const id=`T-${mode}-${pick}`;
-      const isGrade=typeof pick==='number';
-      const originalLinks=LINKS.length;
-      const f=makeGradeCard(id,'t',targetStudent,mainLesson);
-      LINKS.splice(originalLinks);
-      const p=modal(f,mode==='ADD'?'Внесение результата':'Исправление результата',targetStudent.name,595,455);
-      field(p,'Вид контроля',mainLesson.controlType,24,106,276,{disabled:true});
-      field(p,'Дата контроля',formatDate(mainLesson.date),319,106,252,{disabled:true});
-      field(p,'Оценка *',isGrade?String(pick):mode==='EDIT'?bind('grade'):'Выберите оценку',24,198,276,{drop:true,to:`T-${mode}-${pick==='MENU'?'BASE':'MENU'}`,placeholder:!isGrade&&mode==='ADD',error:pick==='ERROR'?'Выберите оценку от 2 до 5.':null});
-      if(pick==='MENU')menu(p,'Оценки',24,263,276,choices.map(g=>[String(g),`T-${mode}-${g}`,false]));
-      const close=resultCard('t',targetStudent,mainLesson);
-      if(pick!=='MENU') {
-        button(p,'Отмена',318,370,close,{width:95});
-        const to=isGrade?go(`T-${mode}-SAVED`,afterGrade(pick)):mode==='ADD'?'T-ADD-ERROR':close;
-        button(p,'Сохранить',424,370,to,{kind:'primary',width:147});
-      } else {
-        button(p,'Отмена',318,370,close,{width:95});
-      }
-    }
-    makeGradeCard(`T-${mode}-SAVED`,'t',targetStudent,mainLesson,mode==='ADD'?'Оценка сохранена':'Оценка исправлена');
-  }
-}
-function makeGradeCard(id,role,s,l,success) {
-  const c=courses[l.course];
-  const back=role==='t'?'T-RESULTS':l.id===demo.lesson?'R-BOTH':'R-OTHER';
-  const f=make(id,s.name,role,controlSection,`${l.controlType} / ${l.topic}`,['Результаты контроля',back]);
-  const dynamic=s.id===demo.student;
-  const grade=gradeValue(s.id,l.id);
-  if(success)note(f,success,'Результат появился в списке и доступен сотруднику кафедры.',X,190,CW,'green');
-  const y=success?277:191;
-  detail(f,[['Студент',s.name,studentCard(role,s)],['Учебная группа',s.group,groupRoute(role,s.group)],['Дисциплина',labelCourse(c),disciplineCard(role,c)],['Дата контроля',formatDate(l.date)],['Занятие',l.topic,lessonCard(role,l)]] ,{y});
-  const box=panel(f,'Оценка',null,X+750,y,386,184);
-  text(box,dynamic?bind('grade'):String(grade),18,52,{size:43,weight:'semibold',color:C.blueDark});
-  text(box,dynamic?bind('gradeStatus'):numericStatus(grade),91,74,{size:15,color:C.body,width:275});
-  if(role==='t'&&dynamic) {
-    const add=button(box,'Внести оценку',18,129,'T-ADD-BASE',{kind:'primary',width:172});
-    const edit=button(box,'Исправить оценку',18,129,'T-EDIT-BASE',{kind:'primary',width:190});
-    bindLayer(add,'visible','showAddGrade');
-    bindLayer(edit,'visible','hasGrade');
-  }
-  if(role==='s')button(box,'Смотреть успеваемость',18,129,l.id===demo.lesson?'A-MAIN':'A-OTHER',{width:230});
-  return f;
-}
-const filterGroup = DATA.groups.map(g=>g.number);
-const filterSubject = DATA.disciplines.map(d=>d.name);
-const filterRecords = Object.values(lessons).flatMap(l=>roster(courses[l.course].group).map(s=>({l,s,c:courses[l.course]})));
-const filters = [
-  {id:'R-ALL'}, {id:'R-GROUP',group:filterGroup[0]}, {id:'R-GROUP35',group:filterGroup[1]},
-  {id:'R-MODELS',subject:filterSubject[0]}, {id:'R-PROG',subject:filterSubject[1]},
-  {id:'R-BOTH',group:filterGroup[0],subject:filterSubject[0]},
-  {id:'R-EMPTY',group:filterGroup[0],subject:filterSubject[1]},
-  {id:'R-EMPTY35',group:filterGroup[1],subject:filterSubject[0]},
-  {id:'R-OTHER',group:filterGroup[1],subject:filterSubject[1]},
-];
-function staffFilters() {
-  const filterId=({group,subject})=>filters.find(f=>f.group===group&&f.subject===subject).id;
-  const searchFrame={id:'R-SEARCH',q:'Зверева'};
-  const descFrame={id:'R-DESC',desc:true};
-  const configs=[...filters,searchFrame,descFrame];
-  for(const config of configs) resultView(config);
-  for(const config of filters) {
-    resultView(config,'GROUP'); resultView(config,'DISC');
-  }
-  resultView(filters[0],'SEARCH');
-  function resultView(model,open) {
-    const {id,group,subject,q,desc}=model;
-    const f=make(open?`${id}-${open}`:id,'Результаты контроля','s',controlSection,'Осенний семестр · 2026/2027');
-    const filter=frame(f,'Поиск и фильтры',X,181,CW,95,C.white,{radius:10,border:C.border});
-    const base=filterId({group,subject});
-    const w=265;
-    field(filter,'Поиск по фамилии',q||'Найти студента',16,13,w,{icon:'search',placeholder:!q,to:open==='SEARCH'?id:'R-ALL-SEARCH'});
-    field(filter,'Группа',group||'Все группы',297,13,w,{drop:true,to:open==='GROUP'?id:`${base}-GROUP`});
-    field(filter,'Дисциплина',subject||'Все дисциплины',578,13,310,{drop:true,to:open==='DISC'?id:`${base}-DISC`});
-    button(filter,'Сбросить',996,37,'R-ALL',{width:123});
-    const rows=filterRecords.filter(({s,c})=>(!group||group===c.group)&&(!subject||subject===labelCourse(c))&&(!q||s.name.startsWith(q)))
-      .sort((a,b)=>nameOrder(a.s,b.s)*(desc?-1:1))
-      .map(({l,s})=>({cells:resultCells(s,l,true),to:resultCard('s',s,l),highlight:s.id===demo.student}));
-    table(f,{y:294,headers:['Студент','Группа','Дисциплина','Дата','Оценка','Состояние'],widths:[262,112,251,111,82,308],rows,
-      empty:rows.length?null:'В выбранной группе нет результатов по этой дисциплине. Смените дисциплину или сбросьте фильтры.',
-      sort:(!group&&!subject&&!q)?(desc?'R-ALL':'R-DESC'):null,desc});
-    if(open==='GROUP')menu(filter,'Выбор группы',297,79,w,[[ 'Все группы',filterId({subject}),!group],...filterGroup.map(value=>[value,filterId({group:value,subject}),value===group])]);
-    if(open==='DISC')menu(filter,'Выбор дисциплины',578,79,310,[['Все дисциплины',filterId({group}),!subject],...filterSubject.map(value=>[value,filterId({group,subject:value}),value===subject])]);
-    if(open==='SEARCH')menu(filter,'Подсказки поиска',16,79,w,[['Зверева','R-SEARCH',false]]);
-    if(open)filter.parent.appendChild(filter);
-  }
+const PAGE='АИС ИУ5 · Сценарии';
+const LIBRARY='Компоненты ЛР 3.1';
+const icons={search:'3:11',close:'3:23',down:'3:33',left:'3:43',right:'3:48',sortUp:'3:60',sortDown:'3:66',grid:'3:112',home:'3:118',file:'3:133',history:'3:139',warning:'3:146',success:'3:152',info:'3:159'};
+const screenId = node => JSON.parse(node.getPluginData('screen')).id;
+async function loadTypography() {
+  const inter={regular:{family:'Inter',style:'Regular'},medium:{family:'Inter',style:'Medium'},semibold:{family:'Inter',style:'Semi Bold'}};
+  await Promise.all(Object.values(inter).map(f=>figma.loadFontAsync(f)));
+  font=inter;
 }
 function analytics() {
-  const keys=['A-MAIN','A-OTHER','A-EMPTY','A-PERIOD','A-SELECTION','A-ATTENTION','A-ATTENTION-OTHER'];
+  const keys=['A-MAIN','A-OTHER','A-EMPTY','A-ATTENTION','A-ATTENTION-OTHER'];
   for(const id of keys) {
     const isOther=id.endsWith('OTHER'), isEmpty=id==='A-EMPTY', isDetails=id.startsWith('A-ATTENTION');
     const l=isOther?lessons.functions:mainLesson, c=courses[l.course];
-    const date=isEmpty?'Ноябрь 2026':'Декабрь 2026';
     const stats=metricSummary(l);
     const v=key=>isOther?stats[key]:bind(key);
     const f=make(id,isDetails?'Результаты, требующие внимания':'Успеваемость','s','Успеваемость','Сводка по пятибалльному контролю',isDetails?['Успеваемость',isOther?'A-OTHER':'A-MAIN']:null);
@@ -269,10 +144,14 @@ function analytics() {
       if(isOther) {
         note(f,'Неудовлетворительных оценок нет','В выборке все выставленные оценки положительные.',X,304,CW,'green');
       } else {
-        const studentsToShow=[targetStudent,students.morozova];
-        studentsToShow.forEach((s,i)=>{
-          const box=panel(f,s.name,'Оценка 2 · неудовлетворительно',X,303+i*113,CW,96,resultCard('s',s,l));
-          if(s.id===demo.student)bindLayer(box,'visible','showTargetFailed');
+        const attentionRows=[targetStudent,students.morozova].map(s=>{
+          const master=makeComponent(`Поддержка / ${s.name}`,CW,96,`ATTENTION-${s.id.toUpperCase()}`);
+          panel(master,s.name,'Оценка 2 · неудовлетворительно',0,0,CW,96,resultCard('s',s,l));
+          return master;
+        });
+        registerGradeProjection(id,(parent,model)=>{
+          if(model.grade===2)placeInstance(parent,attentionRows[0],X,303);
+          placeInstance(parent,attentionRows[1],X,model.grade===2?416:303);
         });
         text(p,bind('failed'),CW-192,29,{size:24,weight:'semibold',color:C.red});
         text(p,'оценки «2»',CW-192,59,{size:13,color:C.muted});
@@ -280,8 +159,13 @@ function analytics() {
       continue;
     }
     const filters=frame(f,'Условия анализа',X,180,CW,94,C.white,{radius:10,border:C.border});
-    field(filters,'Период',date,17,13,260,{drop:true,to:id==='A-PERIOD'?'A-MAIN':'A-PERIOD'});
-    field(filters,'Группа и дисциплина',`${c.group} / ${labelCourse(c)}`,295,13,453,{drop:true,to:id==='A-SELECTION'?'A-MAIN':'A-SELECTION'});
+    text(filters,'Период',17,12,{size:13,weight:'semibold',color:C.body});
+    button(filters,'Декабрь 2026',17,35,isEmpty?'A-MAIN':null,{kind:isEmpty?'secondary':'primary',width:134});
+    button(filters,'Ноябрь 2026',162,35,isEmpty?null:'A-EMPTY',{kind:isEmpty?'primary':'secondary',width:134});
+    text(filters,'Группа и дисциплина',327,12,{size:13,weight:'semibold',color:C.body});
+    button(filters,`${mainCourse.group} / ${labelCourse(mainCourse)}`,327,35,isOther||isEmpty?'A-MAIN':null,{kind:!isOther&&!isEmpty?'primary':'secondary',width:260});
+    const other=courses[lessons.functions.course];
+    button(filters,`${other.group} / ${labelCourse(other)}`,599,35,isOther?null:'A-OTHER',{kind:isOther?'primary':'secondary',width:340});
     if(isEmpty) {
       note(f,'За выбранный период результатов нет','В ноябре в выборке нет контрольных работ. Выберите декабрь 2026.',X,300,CW);
     } else {
@@ -303,9 +187,6 @@ function analytics() {
       button(attention,'Открыть список',18,81,isOther?'A-ATTENTION-OTHER':'A-ATTENTION',{width:158});
       button(f,'Открыть ведомость',X+700,580,isOther?'D-OTHER':'D-MAIN',{kind:'primary',width:200});
     }
-    if(id==='A-PERIOD')menu(filters,'Периоды',17,77,260,[['Декабрь 2026','A-MAIN',true],['Ноябрь 2026','A-EMPTY',false]]);
-    if(id==='A-SELECTION')menu(filters,'Группы и дисциплины',295,77,453,DATA.courses.map(course=>[`${course.group} / ${labelCourse(course)}`,course.id===mainCourse.id?'A-MAIN':'A-OTHER',course.id===c.id]));
-    if(id==='A-PERIOD'||id==='A-SELECTION')f.appendChild(filters);
   }
 }
 function documents() {
@@ -316,35 +197,7 @@ function documents() {
   })});
   for(const lesson of Object.values(lessons)) {
     const main=lesson.id===demo.lesson, prefix=main?'D-MAIN':'D-OTHER';
-    const course=courses[lesson.course];
     docView(prefix,lesson);
-    for(const [nameIndex,folderIndex] of [[0,0],[0,1],[1,0],[1,1]]) {
-      const suffix=`${nameIndex}${folderIndex}`;
-      for(const open of ['OPTIONS','NAME','FOLDER','SAVED']) {
-        const id=`${prefix}-${open}-${suffix}`;
-        const originalLinks=LINKS.length;
-        const f=docView(id,lesson);
-        LINKS.splice(originalLinks);
-        const nameBase=`Ведомость_${course.group}`;
-        const names=[`${nameBase}.pdf`,`${nameBase}_декабрь.pdf`];
-        const folders=['Документы / Ведомости','Загрузки'];
-        const name=names[nameIndex], folder=folders[folderIndex];
-        if(open==='SAVED') {
-          const p=modal(f,'Ведомость сохранена',`${folder} / ${name}`,620,240);
-          note(p,'Формат PDF','Сохранение показано в демонстрационном режиме.',24,93,572,'green');
-          button(p,'Готово',442,184,prefix,{kind:'primary',width:154});
-          continue;
-        }
-        const p=modal(f,'Сохранить ведомость','Выберите имя и папку для файла.',640,404);
-        field(p,'Имя файла',name,24,104,592,{drop:true,to:`${prefix}-${open==='NAME'?'OPTIONS':'NAME'}-${suffix}`});
-        field(p,'Папка',folder,24,185,391,{drop:true,to:`${prefix}-${open==='FOLDER'?'OPTIONS':'FOLDER'}-${suffix}`});
-        field(p,'Формат','PDF (.pdf)',431,185,185,{disabled:true});
-        button(p,'Отмена',345,350,prefix,{width:103});
-        button(p,'Сохранить',460,350,`${prefix}-SAVED-${suffix}`,{kind:'primary',width:156});
-        if(open==='NAME')menu(p,'Варианты имени',24,171,592,names.map((n,i)=>[n,`${prefix}-OPTIONS-${i}${folderIndex}`,i===nameIndex]));
-        if(open==='FOLDER')menu(p,'Папки',24,252,391,folders.map((name,i)=>[name,`${prefix}-OPTIONS-${nameIndex}${i}`,i===folderIndex]));
-      }
-    }
   }
   function docView(id,l) {
     const main=l.id===demo.lesson,c=courses[l.course];
@@ -370,195 +223,221 @@ function documents() {
     text(p,'Демонстрационные учебные данные',32,506,{size:12,color:C.muted});
     const side=panel(f,'Параметры документа','Готовая ведомость по выбранному контролю.',X+857,193,279,153);
     chip(side,'PDF',18,87,{tone:'blue'});
-    button(side,'Сохранить',92,84,`${main?'D-MAIN':'D-OTHER'}-OPTIONS-00`,{kind:'primary',width:168});
+    button(side,'Сохранить',92,84,openOverlay('O-PDF'),{kind:'primary',width:168});
     return f;
   }
 }
-const PAGE='Интерактивный прототип';
-const LIBRARY='Компоненты ЛР 3.1';
-const icons={search:'3:11',close:'3:23',down:'3:33',left:'3:43',right:'3:48',sortUp:'3:60',sortDown:'3:66',grid:'3:112',home:'3:118',file:'3:133',history:'3:139',warning:'3:146',success:'3:152',info:'3:159'};
-const keptIds=['4:31','5:35','5:73','5:85','5:229','5:237',...Object.values(icons)];
-const screenId = node => JSON.parse(node.getPluginData('screen')).id;
-async function loadTypography() {
-  const inter={regular:{family:'Inter',style:'Regular'},medium:{family:'Inter',style:'Medium'},semibold:{family:'Inter',style:'Semi Bold'}};
-  const sf={regular:{family:'SF Pro',style:'Regular'},medium:{family:'SF Pro',style:'Medium'},semibold:{family:'SF Pro',style:'Semibold'}};
-  try { await Promise.all(Object.values(sf).map(f=>figma.loadFontAsync(f))); font=sf; }
-  catch (_) { await Promise.all(Object.values(inter).map(f=>figma.loadFontAsync(f))); font=inter; }
-  await Promise.all(Object.values(inter).map(f=>figma.loadFontAsync(f)));
-}
-function resolve(route, values) {
-  if(typeof route==='string')return go(route);
-  return route.key ? resolve(values[route.key]?route.yes:route.no,values) : route;
-}
-function snapshot(values) {
-  return `${values.grade==='—'?'0':values.grade}${values.studentAdded?(values.email===DATA.newStudent.updatedEmail?'2':'1'):'0'}`;
-}
-function layerOwner(node) {
-  const path=[];
-  let current=node;
-  let x=0,y=0;
-  while(!current.getPluginData('screen')) {
-    x+=current.x; y+=current.y;
-    const parent=current.parent;
-    path.unshift(parent.children.findIndex(child=>child.id===current.id));
-    current=parent;
+
+function teacherResults() {
+  const t=make('T-RESULTS','Результаты контроля','t',controlSection,`${labelCourse(mainCourse)} / ${mainCourse.group} / ${mainLesson.controlType}`,['Занятие',lessonCard('t',mainLesson)]);
+  table(t,{y:195,headers:['Студент','Дата контроля','Оценка','Состояние'],widths:[424,200,116,350],
+    rows:roster(mainCourse.group).sort(nameOrder).map(s=>({cells:resultCells(s,mainLesson),highlight:s.id===demo.student,to:resultCard('t',s,mainLesson)}))});
+  for(const role of ['t','s']) {
+    for(const l of Object.values(lessons).filter(l=>role==='s'||l.id===demo.lesson)) {
+      for(const s of roster(courses[l.course].group)) makeGradeCard(resultCard(role,s,l),role,s,l);
+    }
   }
-  return {id:screenId(current),path,x,y};
 }
-async function buildPrototype() {
-  if(!/^АИС ИУ5/.test(figma.root.name))throw Error('Для сборки откройте отдельную копию АИС ИУ5.');
-  await figma.loadAllPagesAsync();
-  await loadTypography();
-  const library=figma.root.children.find(p=>p.name===LIBRARY||p.name==='Обзор и дизайн-система');
-  if(!library)throw Error('Страница компонентов ЛР 3.1 отсутствует.');
-  for(const [name,id] of Object.entries({...icons,primary:'4:6',secondary:'4:12'})) {
-    const component=await figma.getNodeByIdAsync(id);
-    if(component?.type!=='COMPONENT')throw Error(`Исходный компонент отсутствует: ${name} (${id})`);
-    COMPONENTS.set(name,component);
-  }
-  const previous=figma.root.children.find(p=>p.name===PAGE);
-  const previousMasters=figma.root.children.find(p=>p.name==='Редактируемые экраны');
-  SCREENS.clear(); LINKS.length=0; BINDINGS.length=0;
-  screenPage=figma.createPage(); screenPage.name='Сборка прототипа';
-  const masters=figma.createPage(); masters.name='Сборка компонентов';
-  await figma.setCurrentPageAsync(screenPage);
-  let total=0;
-  try {
-    loginScreens(); homeScreens(); directories('t'); directories('s'); staffStudentForms(); teacherResults(); staffFilters(); analytics(); documents();
-    const linksByScreen=new Map([...SCREENS.keys()].map(id=>[id,[]]));
-    const bindingsByScreen=new Map([...SCREENS.keys()].map(id=>[id,[]]));
-    const visibility=new Map(BINDINGS.filter(binding=>binding.property==='visible').map(({node,key})=>[node.id,key]));
-    for(const entry of LINKS) {
-      const bounds=layerOwner(entry.node);
-      let layer=entry.node, visibleWhen;
-      while(!layer.getPluginData('screen')) {
-        if(visibility.has(layer.id))visibleWhen=visibility.get(layer.id);
-        layer=layer.parent;
-      }
-      linksByScreen.get(bounds.id).push({...entry,...bounds,visibleWhen,w:entry.node.width,h:entry.node.height});
+function makeGradeCard(id,role,s,l) {
+  const c=courses[l.course], dynamic=s.id===demo.student&&l.id===demo.lesson;
+  const f=make(id,s.name,role,controlSection,`${l.controlType} / ${l.topic}`,['Результаты контроля',role==='t'?'T-RESULTS':'R-ALL']);
+  detail(f,[['Студент',s.name,studentCard(role,s)],['Учебная группа',s.group,groupRoute(role,s.group)],['Дисциплина',labelCourse(c),disciplineCard(role,c)],['Дата контроля',formatDate(l.date)],['Занятие',l.topic,lessonCard(role,l)]]);
+  const box=panel(f,'Оценка',null,X+750,191,386,184);
+  const grade=gradeValue(s.id,l.id);
+  text(box,dynamic?bind('grade'):String(grade),18,52,{size:43,weight:'semibold',color:C.blueDark});
+  text(box,dynamic?bind('gradeStatus'):numericStatus(grade),91,74,{size:15,color:C.body,width:275});
+  if(role==='s')button(box,'Смотреть успеваемость',18,129,dynamic||l.id===demo.lesson?'A-MAIN':'A-OTHER',{width:230});
+  if(role==='t'&&dynamic)registerGradeProjection(id,gradeEditor);
+}
+const gradeState = (grade, mode='view', selection=0) => `G-${grade}-${mode}-${selection}`.toUpperCase();
+function gradeEditor(tile,{grade,mode,selection,success}) {
+  const edit=grade>0, saved=gradeState(grade);
+  button(tile,edit?'Исправить оценку':'Внести оценку',X+768,320,change(gradeState(grade,'form')),{kind:'primary',width:edit?190:172});
+  if(success)note(tile,success==='edit'?'Оценка исправлена':'Оценка сохранена','Результат появился в списке и доступен сотруднику кафедры.',X,488,CW,'green');
+  if(mode==='view')return;
+  const p=modal(tile,edit?'Исправление результата':'Внесение результата',targetStudent.name,595,455,change(saved));
+  field(p,'Вид контроля',mainLesson.controlType,24,106,276,{disabled:true});
+  field(p,'Дата контроля',formatDate(mainLesson.date),319,106,252,{disabled:true});
+  const shown=selection||grade;
+  field(p,'Оценка *',shown?String(shown):'Выберите оценку',24,198,276,{
+    drop:true,to:change(gradeState(grade,mode==='menu'?'form':'menu')),placeholder:!shown,
+    error:mode==='error'?'Выберите оценку от 2 до 5.':null,
+  });
+  const result=!shown?gradeState(0,'error'):shown===grade?saved:gradeState(shown,edit?'corrected':'entered');
+  button(p,'Сохранить',424,399,change(result),{kind:'primary',width:147});
+  if(mode==='menu')menu(p,'Оценки',24,263,276,[demo.defenseGrade,demo.correctedGrade].map(value=>[
+    String(value),change(value===grade?gradeState(grade,'form'):gradeState(grade,'picked',value)),value===shown,
+  ]));
+}
+function gradeModels() {
+  const values=[];
+  for(const grade of [0,demo.defenseGrade,demo.correctedGrade]) {
+    const initial=gradeState(grade);
+    values.push({id:initial,grade,mode:'view'});
+    for(const mode of ['form','menu',...(grade?[]:['error'])])values.push({id:gradeState(grade,mode),grade,mode});
+    for(const selection of [demo.defenseGrade,demo.correctedGrade].filter(value=>value!==grade)) {
+      values.push({id:gradeState(grade,'picked',selection),grade,mode:'form',selection});
     }
-    for(const binding of BINDINGS) {
-      const {id,path}=layerOwner(binding.node);
-      bindingsByScreen.get(id).push({...binding,path});
-    }
-    const variants=new Map(), visuals=new Map(), queue=[];
-    function obtain(id, values) {
-      const suffix=snapshot(values), ref=`${id}/${suffix}`;
-      if(variants.has(ref))return variants.get(ref);
-      const index=variants.size;
-      const base=SCREENS.get(id);
-      if(!base)throw Error(`Не найден переход к ${id}`);
-      const metadata=JSON.parse(base.getPluginData('screen'));
-      const bindings=bindingsByScreen.get(id);
-      const visualKey=JSON.stringify(bindings.map(({key})=>values[key]));
-      const visualRef=`${id}/${visualKey}`;
-      if(!visuals.has(visualRef)) {
-        const root=base.clone();
-        for(const {path,property,key} of bindings) {
-          const layer=path.reduce((parent,i)=>parent.children[i],root);
-          layer[property]=values[key];
-        }
-        const component=figma.createComponentFromNode(root);
-        const masterIndex=visuals.size;
-        masters.appendChild(component);
-        component.x=(masterIndex%5)*1512;
-        component.y=Math.floor(masterIndex/5)*880;
-        component.name=`${id} · ${metadata.title} · ${suffix}`;
-        visuals.set(visualRef,component);
-      }
-      const scene=frame(screenPage,`${id} · ${metadata.title}${suffix==='00'?'':` · ${suffix}`}`,(index%9)*1512,Math.floor(index/9)*880,W,H,C.bg);
-      scene.clipsContent=true;
-      const master=visuals.get(visualRef);
-      const instance=master.createInstance(); scene.appendChild(instance);
-      instance.x=0; instance.y=0;
-      scene.setPluginData('screen',JSON.stringify({...metadata,context:suffix,ref,visual:master.id}));
-      variants.set(ref,scene);
-      queue.push({id,ref,scene,values});
-      return scene;
-    }
-    obtain('LOGIN',DEFAULT);
-    const reactions=[];
-    for(const {id,ref,scene,values} of queue) {
-      const entries=[];
-      for(const {label,route,visibleWhen,x,y,w,h} of linksByScreen.get(id)) {
-        if(visibleWhen&&!values[visibleWhen])continue;
-        const selected=resolve(route,values);
-        const target=obtain(selected.to,{...values,...selected.set});
-        if(target.id===scene.id)continue;
-        const hot=frame(scene,`Переход: ${label}`,x,y,w,h);
-        hot.fills=[{type:'SOLID',color:rgb(C.white),opacity:0.001}];
-        entries.push({node:hot.id,label,from:ref,to:JSON.parse(target.getPluginData('screen')).ref,change:selected.set ? Object.keys(selected.set) : []});
-        reactions.push({hot,target});
-      }
-      scene.setPluginData('links',JSON.stringify(entries));
-    }
-    show(`Создано ${visuals.size} редактируемых макетов и ${variants.size} состояний прототипа. Настраиваются переходы…`);
-    for(let i=0;i<reactions.length;i+=160) {
-      await Promise.all(reactions.slice(i,i+160).map(({hot,target})=>hot.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[{type:'NODE',destinationId:target.id,navigation:'NAVIGATE',transition:null}]}])));
-    }
-    for(const base of SCREENS.values())base.remove();
-    total=variants.size;
-  } catch(error) {
-    await figma.setCurrentPageAsync(library);
-    screenPage.remove(); masters.remove();
-    throw error;
-  }
-  if(library.name!==LIBRARY) {
-    const components=await Promise.all(keptIds.map(id=>figma.getNodeByIdAsync(id)));
-    const uniqueNodes=components.filter(Boolean);
-    uniqueNodes.forEach((node,i)=>{
-      library.appendChild(node);
-      node.x=50+(i%5)*755; node.y=50+Math.floor(i/5)*350;
+    if(grade)for(const mode of ['entered','corrected']) values.push({
+      id:gradeState(grade,mode),grade,mode:'view',success:mode==='entered'?'add':'edit',
     });
-    const keep=new Set(uniqueNodes.map(node=>node.id));
-    for(const node of Array.from(library.children))if(!keep.has(node.id))node.remove();
-    library.name=LIBRARY;
   }
-  if(previous)previous.remove();
-  if(previousMasters)previousMasters.remove();
-  for(const p of Array.from(figma.root.children))if(![screenPage,masters,library].includes(p)&&['Wireframes','Mockups и прототип'].includes(p.name))p.remove();
-  for(const old of await figma.variables.getLocalVariableCollectionsAsync())if(old.name==='Демонстрационные данные')old.remove();
-  screenPage.name=PAGE;
-  masters.name='Редактируемые экраны';
-  screenPage.setPluginData('font',font.regular.family);
-  figma.root.insertChild(0,screenPage);
-  figma.root.insertChild(1,masters);
-  const start=screenPage.children[0];
-  figma.currentPage.selection=[start];
-  figma.viewport.scrollAndZoomIntoView([start]);
-  show(`Готово: ${SCREENS.size} экранов, ${total} связанных состояний. На выбранном фрейме «Вход» добавьте Flow starting point.`);
-  figma.notify(`Готово: ${SCREENS.size} экранов, ${total} состояний`, {timeout:14000});
+  return values.map(model=>({...model,values:model.grade?afterGrade(model.grade):DEFAULT}));
 }
-function representativeContext(id) {
-  if(id==='S-STUDENT-SAVED')return '22';
-  if(id==='S-PERSON-RYBINA'||id==='S-STUDENT-CREATED'||id.endsWith('NEW'))return '21';
-  if(id==='T-EDIT-SAVED')return '40';
-  if(id==='LOGIN'||id==='T-RESULTS'||id.startsWith('T-ADD-')&&id!=='T-ADD-SAVED'||id.startsWith('T-GRADE'))return '00';
-  return '20';
+
+const person = DATA.newStudent;
+const studentState=(stage,mode='view')=>`U-${stage}-${mode}`.toUpperCase();
+const studentModels=[
+  {stage:0, modes:['view','blank','sample','group','ready','error','group-error']},
+  {stage:1, modes:['view','created','edit','change']}, {stage:2, modes:['view','updated','edit','change']},
+].flatMap(({stage,modes})=>modes.map(mode=>({id:studentState(stage,mode),stage,mode,added:stage>0,
+  values:{email:stage===2?person.updatedEmail:person.email}})));
+function staffStudents() {
+  make('S-STUDENTS','Студенты','s','Студенты','Студенты учебных групп кафедры ИУ5');
+  const lists=[false,true].map(added=>{
+    const people=[...DATA.students,...(added?[person]:[])].sort(nameOrder);
+    const master=makeComponent(`Студенты · ${added?'после добавления':'исходный список'}`,CW,461,`TABLE-STUDENTS-${Number(added)}`);
+    table(master,{x:0,y:0,headers:['Студент','Учебная группа','Год поступления'],widths:[480,250,375],
+      rows:people.map(s=>({cells:[s.name,s.group,'2025'],to:studentCard('s',s)}))});
+    return master;
+  });
+  registerStudentProjection('S-STUDENTS',(parent,model)=>{
+    const {mode,added}=model;
+    placeInstance(parent,lists[Number(added)],X,mode==='created'?263:181);
+    if(added) {
+      if(mode==='created')note(parent,'Студент добавлен','Рыбина Яна Олеговна появилась в списке и в составе группы ИУ5-35Б.',X,181,CW,'green');
+      return;
+    }
+    button(parent,'Добавить студента',X+CW-193,102,change(studentState(0,'blank')),{kind:'primary',width:193});
+    if(mode!=='view')studentAddForm(parent,mode);
+  });
+  const id=studentCard('s',person);
+  registerStudentProjection(id,(parent,{stage,mode,values})=>{
+    if(!stage)return;
+    const close=change(studentState(stage));
+    button(parent,'Редактировать',X+517,385,change(studentState(stage,'edit')),{kind:'primary',width:192});
+    if(mode==='updated')note(parent,'Контактные данные сохранены','В карточке студента указан новый адрес.',X,454,CW,'green');
+    if(!['edit','change'].includes(mode))return;
+    const p=modal(parent,'Редактирование студента',person.name,570,300,close);
+    field(p,'Электронная почта',mode==='change'?person.updatedEmail:values.email,24,103,522);
+    if(stage===1&&mode==='edit')button(p,'Подставить новый адрес',24,179,change(studentState(stage,'change')),{width:224});
+    button(p,'Сохранить',398,244,mode==='change'?change(studentState(2,'updated')):close,{kind:'primary',width:148});
+  });
 }
-async function exportPrototype() {
-  const page=figma.root.children.find(p=>p.name===PAGE);
-  if(!page)throw Error('Сначала соберите прототип.');
-  await page.loadAsync();
-  const records=page.children.filter(n=>n.getPluginData('screen')).map(n=>({node:n,...JSON.parse(n.getPluginData('screen'))}));
-  const preferred=new Map(), already=new Map(), queue=[];
-  for(const entry of records) {
-    if(!preferred.has(entry.id)||entry.context===representativeContext(entry.id))preferred.set(entry.id,entry);
-  }
-  for(const [id,entry] of preferred) {
-    queue.push([id,entry]); already.set(entry.visual,id);
-  }
-  for(const entry of records) {
-    if(already.has(entry.visual))continue;
-    const name=`${entry.id}-STATE-${entry.context}`;
-    queue.push([name,entry]); already.set(entry.visual,name);
-  }
-  const registry={page:page.id,flow:page.flowStartingPoints,font:page.getPluginData('font'),screens:records.map(({node,...screen})=>({...screen,node:node.id,screenshot:already.get(screen.visual)})),links:records.flatMap(({node})=>JSON.parse(node.getPluginData('links')))};
-  await upload('registry.json',utf8(JSON.stringify(registry,null,2)));
-  for(const [i,[name,{node}]] of queue.entries()) {
-    show(`Экспорт PNG ${i+1} из ${queue.length}: ${name}`);
-    const png=await node.exportAsync({format:'PNG',constraint:{type:'SCALE',value:1.5}});
-    await upload(`${name}.png`,png);
-  }
-  show(`Экспорт завершён. PNG: ${queue.length}. Реестр: registry.json.`);
+function studentAddForm(parent,mode) {
+  const to=mode=>change(studentState(0,mode));
+  const filled=!['blank','error'].includes(mode), ready=mode==='ready';
+  const p=modal(parent,'Добавление студента','Новая карточка студента',730,524,to('view'));
+  if(!filled)button(p,'Подставить пример',511,31,to('sample'),{width:195});
+  field(p,'Фамилия *',filled?person.surname:'Введите фамилию',24,101,323,{placeholder:!filled,error:mode==='error'?'Укажите фамилию. Для демонстрации подставьте пример.':null});
+  field(p,'Имя *',filled?person.firstName:'Введите имя',371,101,335,{placeholder:!filled});
+  field(p,'Отчество',filled?person.patronymic:'При наличии',24,208,323,{placeholder:!filled});
+  field(p,'Дата рождения',filled?formatDate(person.birthDate):'ДД.ММ.ГГГГ',371,208,335,{placeholder:!filled});
+  field(p,'Электронная почта',filled?person.email:'name@example.test',24,310,323,{placeholder:!filled});
+  field(p,'Учебная группа *',ready?person.group:'Выберите группу',371,310,335,{drop:true,placeholder:!ready,
+    to:filled?to(mode==='group'?'sample':'group'):null,error:mode==='group-error'?'Выберите учебную группу.':null});
+  text(p,'* Обязательные поля',24,415,{size:13,color:C.muted});
+  button(p,'Добавить',573,468,ready?change(studentState(1,'created')):to(filled?'group-error':'error'),{kind:'primary',width:133});
+  if(mode==='group')menu(p,'Учебные группы',371,375,335,[[person.group,to('ready'),false]]);
+}
+
+const resultSelection=(group=0,subject=0,mode='list')=>`F-${group}${subject}-${mode}`.toUpperCase();
+const resultTableY=328;
+const resultWidths=[262,112,251,111,82,308];
+const resultRecords=Object.values(lessons).flatMap(l=>roster(courses[l.course].group).map(s=>({l,s,c:courses[l.course]})));
+function staffFilters() {
+  const f=make('R-ALL','Результаты контроля','s',controlSection,'Осенний семестр · 2026/2027');
+  registerGradeProjection('R-ALL',(parent,{values})=>{
+    const offset=resultWidths.slice(0,4).reduce((a,b)=>a+b,0);
+    for(const row of [0,2,4]){
+      const y=resultTableY+43+47*row;
+      frame(parent,'Фон оценки',X+offset,y,CW-offset,47,C.lightBlue);
+      text(parent,values.grade,X+offset+14,y+13,{size:14,color:C.body});
+      text(parent,values.gradeStatus,X+offset+resultWidths[4]+14,y+13,{size:14,color:C.body});
+    }
+  });
+  const models=[[0,0,'search'],[0,0,'desc']];
+  for(let group=0;group<=2;group++)for(let subject=0;subject<=2;subject++)models.push([group,subject,'list']);
+  const defaultId=resultSelection();
+  const panes=new Map();
+  const filter=buildSet('Выборка результатов',models.map(([group,subject,mode])=>({
+    id:resultSelection(group,subject,mode),label:`Группа=${group}, Дисциплина=${subject}, Режим=${mode}`,group,subject,mode,
+  })),CW,509,(root,{group,subject,mode})=>{
+    const control=frame(root,'Поиск и фильтры',0,0,CW,124,C.white,{radius:10,border:C.border});
+    const groupNames=['Все группы',...DATA.groups.map(g=>g.number)];
+    const subjects=['Все дисциплины',...DATA.disciplines.map(d=>d.name)];
+    const view=(g,s,m='list')=>change(resultSelection(g,s,m));
+    const selectedSearch=mode==='search';
+    field(control,'Поиск по фамилии',selectedSearch?'Зверева':'Зверева · найти',16,13,215,
+      {icon:'search',placeholder:!selectedSearch,to:selectedSearch?change(defaultId):view(0,0,'search')});
+    text(control,'Группа',249,13,{size:13,weight:'semibold',color:C.body});
+    groupNames.forEach((value,i)=>button(control,value,249+i*103,37,
+      i===group&&mode==='list'?null:view(i,subject),{width:97,kind:i===group?'primary':'secondary'}));
+    text(control,'Дисциплина',568,13,{size:13,weight:'semibold',color:C.body});
+    let subjectX=568;
+    subjects.forEach((value,i)=>{
+      const widths=[124,119,204], width=widths[i];
+      button(control,value,subjectX,37,i===subject&&mode==='list'?null:view(group,i),{width,kind:i===subject?'primary':'secondary'});
+      subjectX+=width+8;
+    });
+    button(control,'Сбросить',1013,79,group||subject||mode!=='list'?change(defaultId):null,{width:107});
+    if(selectedSearch)text(control,'Поиск по фамилии «Зверева»',17,89,{size:13,color:C.muted});
+    const relevant=resultRecords.filter(({s,c})=>(!group||groupNames[group]===c.group)&&(!subject||subjects[subject]===labelCourse(c))&&(!selectedSearch||s.id===demo.student))
+      .sort((a,b)=>nameOrder(a.s,b.s)*(mode==='desc'?-1:1));
+    const tableKey=(relevant.map(r=>r.s.id).join(',')||'empty')+(group||subject||selectedSearch?'':'/sortable');
+    if(!panes.has(tableKey)) {
+      const member=makeComponent(`Таблица результатов · ${panes.size+1}`,CW,430,`TABLE-R-${panes.size+1}`);
+      const rows=relevant.map(({l,s})=>({cells:resultCells(s,l,true),to:resultCard('s',s,l),highlight:s.id===demo.student,projectGrade:s.id===demo.student}));
+      const visibleTable=table(member,{x:0,y:0,headers:['Студент','Группа','Дисциплина','Дата','Оценка','Состояние'],widths:resultWidths,rows,projection:true,
+        empty:rows.length?null:'В выбранной группе нет результатов по этой дисциплине. Смените дисциплину или сбросьте фильтры.',
+        sort:(!group&&!subject&&!selectedSearch)?true:null,desc:mode==='desc'});
+      frame(member,'Фон ниже списка',0,visibleTable.height,CW,member.height-visibleTable.height,C.bg);
+      panes.set(tableKey,member);
+    }
+    const source=panes.get(tableKey);
+    const instance=source.createInstance(); root.appendChild(instance); instance.x=0; instance.y=resultTableY-181;
+    if(!group&&!subject&&!selectedSearch){
+      const hotspot=frame(root,'Сортировка по студенту',0,resultTableY-181,262,43);
+      action(hotspot,'Поменять сортировку',mode==='desc'?change(defaultId):view(0,0,'desc'));
+    }
+  });
+  const pane=filter.get(defaultId).createInstance();
+  f.appendChild(pane); pane.name='Выборка результатов'; pane.x=X; pane.y=181;
+  LAYERS_ABOVE_STATE.set('R-ALL',pane);
+}
+
+function pdfDialog() {
+  const w=640,h=419;
+  const overlay=frame(screenPage,'Оверлей / Сохранение PDF',-1200,2650,w,h);
+  tag(overlay,'O-PDF','Сохранение PDF','Сотрудник кафедры','Ведомости','overlay'); OVERLAYS.set('O-PDF',overlay);
+  const names=['Ведомость.pdf','Ведомость_декабрь.pdf'], folders=['Документы / Ведомости','Загрузки'];
+  const states=[];
+  const id=(n,f,mode='options')=>`PDF-${n}${f}-${mode}`.toUpperCase();
+  for(let n=0;n<2;n++)for(let f=0;f<2;f++)for(const mode of ['options','saved'])
+    states.push({id:id(n,f,mode),n,f,mode,label:`Имя=${n}, Папка=${f}, Вид=${mode}`});
+  const variants=buildSet('Сохранение PDF',states,w,h,(root,{n,f,mode})=>{
+    const p=frame(root,mode==='saved'?'Ведомость сохранена':'Сохранить ведомость',0,0,w,h,C.white,{radius:15,border:C.border});
+    text(p,mode==='saved'?'Ведомость сохранена':'Сохранить ведомость',24,23,{size:24,weight:'semibold'});
+
+    if(mode==='saved') {
+      text(p,`${folders[f]} / ${names[n]}`,24,69,{size:15,color:C.body});
+      note(p,'Формат PDF','Сохранение показано в демонстрационном режиме.',24,116,w-48,'green');
+      button(p,'Готово',442,354,closeOverlay,{kind:'primary',width:174});
+      return;
+    }
+    text(p,'Выберите имя и папку для файла.',24,65,{size:14,color:C.muted});
+    const info=frame(p,'Параметры файла',24,108,592,204,C.subtle,{radius:10});
+    for(const [title,values,selected,y,prefix,field] of [
+      ['Имя файла',names,n,12,'Имя',(v)=>id(v,f)],['Папка',folders,f,84,'Папка',(v)=>id(n,v)],
+    ]){
+      text(info,title,12,y,{size:13,weight:'semibold',color:C.body});
+      values.forEach((label,i)=>button(info,label,12+i*278,y+24,selected===i?null:change(field(i)),
+        {width:264,kind:selected===i?'primary':'secondary'}));
+    }
+    text(info,'Формат  PDF (.pdf)',12,169,{size:14,weight:'medium',color:C.body});
+    line(p,0,335,w);
+    button(p,'Отмена',340,354,closeOverlay,{width:104});
+    button(p,'Сохранить',457,354,change(id(n,f,'saved')),{kind:'primary',width:159});
+  });
+  overlay.appendChild(variants.get(id(0,0)).createInstance());
 }

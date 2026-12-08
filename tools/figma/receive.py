@@ -23,7 +23,7 @@ class Receiver(BaseHTTPRequestHandler):
         self.respond(204)
 
     def do_POST(self):
-        allowed = r'/(?:[A-Z][A-Z0-9-]+\.png|registry\.json|source-inventory\.json)'
+        allowed = r'/(?:[A-Z][A-Z0-9-]+\.png|registry\.json|source-inventory\.json|plugin-error\.txt)'
         size = int(self.headers.get('Content-Length', 0))
         if not re.fullmatch(allowed, self.path) or not 1 <= size <= 12_000_000:
             self.respond(400)

@@ -84,10 +84,12 @@ function layout(node, mode, gap=0, pad=0) {
   return node;
 }
 const line = (p,x,y,w) => frame(p,'Разделитель',x,y,w,1,C.border);
-const go = (to, set) => ({to,set});
-const when = (key, yes, no) => ({key,yes,no});
+const go = to => ({to});
+const change = to => ({to, navigation:'CHANGE_TO'});
+const openOverlay = to => ({to,navigation:'OVERLAY'});
+const closeOverlay = {navigation:'CLOSE'};
 function action(node, label, route) {
-  if (!route) return node;
+  if (!route || route===true) return node;
   LINKS.push({node,label,route:typeof route === 'string' ? go(route) : route});
   return node;
 }
@@ -150,10 +152,10 @@ function panel(p,title,desc,x,y,w,h,to) {
   if(to) icon(f,'right',w-34,20);
   return action(f,title,to);
 }
-function table(p,{x=X,y=205,w=CW,headers,widths,rows,empty,sort,desc=false}) {
+function table(p,{x=X,y=205,w=CW,headers,widths,rows,empty,sort,desc=false,projection=false}) {
   const rowH=47, headerH=43, footerH=42;
   const rowsHeight=empty?140:rows.length*rowH;
-  const t=frame(p,'Список',x,y,w,headerH+rowsHeight+footerH,C.white,{radius:10,border:C.border});
+  const t=frame(p,'Список',x,y,w,headerH+rowsHeight+footerH,projection?null:C.white,{radius:10,border:C.border});
   t.clipsContent=true;
   const head=frame(t,'Заголовки столбцов',0,0,w,headerH,C.subtle);
   let offset=0;
@@ -167,14 +169,21 @@ function table(p,{x=X,y=205,w=CW,headers,widths,rows,empty,sort,desc=false}) {
     offset+=widths[i];
   });
   if(empty) {
+    if(projection)frame(t,'Фон пустого списка',0,headerH,w,rowsHeight,C.white);
     text(t,'Ничего не найдено',18,81,{size:20,weight:'semibold',width:w-36,align:'CENTER'});
     text(t,empty,18,115,{size:14,color:C.muted,width:w-36,align:'CENTER'});
   }
   rows.forEach((row,i)=>{
-    const r=frame(t,`Строка ${i+1}`,0,headerH+i*rowH,w,rowH,row.highlight?C.lightBlue:C.white);
+    const fill=row.highlight?C.lightBlue:C.white;
+    const r=frame(t,`Строка ${i+1}`,0,headerH+i*rowH,w,rowH,row.projectGrade?null:fill);
+    if(row.projectGrade) {
+      const split=widths.slice(0,4).reduce((a,b)=>a+b,0);
+      frame(r,'Данные результата',0,0,split,rowH,fill);
+    }
     line(r,0,0,w);
     let dx=0;
     for (const [j,value] of row.cells.entries()) {
+      if(row.projectGrade&&j>=4)continue;
       if(value && value.tone) chip(r,value.label,dx+14,9,{tone:value.tone});
       else text(r,typeof value==='number'?String(value):value,dx+14,13,{size:14,weight:j===0?'medium':'regular',color:j===0&&row.to?C.blueDark:C.body,width:widths[j]-20});
       dx+=widths[j];
@@ -183,6 +192,7 @@ function table(p,{x=X,y=205,w=CW,headers,widths,rows,empty,sort,desc=false}) {
     action(r,row.label || (typeof row.cells[0]==='string'?row.cells[0]:'Открыть карточку'),row.to);
   });
   const footer=headerH+rowsHeight;
+  if(projection)frame(t,'Фон подвала',0,footer,w,footerH,C.white);
   line(t,0,footer,w); text(t,`Найдено: ${rows.length}`,14,footer+11,{size:13,color:C.muted});
   return t;
 }
@@ -200,36 +210,59 @@ function menu(p,label,x,y,w,options) {
 const roleNames = {t:'Преподаватель',s:'Сотрудник кафедры',a:'Вход'};
 const nav = {
   t:[['Главная','T-HOME','home'],['Мои дисциплины','T-DISC','file'],['Мои группы','T-GROUPS','grid'],['Занятия','T-LESSONS','history'],['Результаты контроля','T-RESULTS','success']],
-  s:[['Главная','S-HOME','home'],['Студенты',when('studentAdded','S-STUDENTS-NEW','S-STUDENTS'),'grid'],['Учебные группы','S-GROUPS','grid'],['Преподаватели','S-TEACHERS','info'],['Дисциплины','S-DISC','file'],['Занятия','S-LESSONS','history'],['Результаты контроля','R-ALL','success'],['Успеваемость','A-MAIN','history'],['Ведомости','D-LIST','file']],
+  s:[['Главная','S-HOME','home'],['Студенты','S-STUDENTS','grid'],['Учебные группы','S-GROUPS','grid'],['Преподаватели','S-TEACHERS','info'],['Дисциплины','S-DISC','file'],['Занятия','S-LESSONS','history'],['Результаты контроля','R-ALL','success'],['Успеваемость','A-MAIN','history'],['Ведомости','D-LIST','file']],
 };
 let screenPage;
-function make(id,title,role,section,sub='',back) {
-  const index=SCREENS.size;
-  const f=frame(screenPage,`${id} · ${title}`, (index%5)*1512, Math.floor(index/5)*880,W,H,C.bg);
-  f.clipsContent=true;
-  f.setPluginData('screen',JSON.stringify({id,title,role:roleNames[role],section}));
-  SCREENS.set(id,f);
-  if(role==='a') return f;
-  const sidebar=frame(f,'Боковая панель',0,0,SX,H,C.side);
-  brand(sidebar,20,22);
-  line(sidebar,16,92,208);
-  text(sidebar,role==='t'?'ПРЕПОДАВАНИЕ':'УЧЕБНАЯ ЧАСТЬ',20,112,{size:11,weight:'semibold',color:C.muted});
+const layoutGroups=new Map();
+const sidebarMasters=new Map();
+function shell(role) {
+  if(sidebarMasters.has(role))return sidebarMasters.get(role);
+  const side=figma.createComponent(); screenPage.appendChild(side);
+  side.name=`Навигация / ${roleNames[role]}`;
+  side.resize(SX,H); side.x=-420; side.y=role==='t'?0:920;
+  side.fills=paint(C.side);
+  tag(side,`NAV-${role.toUpperCase()}`,'Навигация',role,'Боковая панель','component');
+  brand(side,20,22); line(side,16,92,208);
+  text(side,role==='t'?'ПРЕПОДАВАНИЕ':'УЧЕБНАЯ ЧАСТЬ',20,112,{size:11,weight:'semibold',color:C.muted});
+  const props={};
   nav[role].forEach(([name,to,glyph],i)=>{
-    const selected=name===section;
-    const row=frame(sidebar,name,12,142+i*44,216,40,selected?C.selected:null,{radius:7});
+    const row=frame(side,name,12,142+i*44,216,40);
+    const marker=frame(row,'Текущий раздел',0,0,216,40,C.selected,{radius:7});
+    const key=side.addComponentProperty(name,'BOOLEAN',false);
+    marker.componentPropertyReferences={visible:key}; props[name]=key;
     icon(row,glyph,12,12);
-    text(row,name,39,9,{size:15,weight:selected?'semibold':'medium',color:C.ink});
+    text(row,name,39,9,{size:15,weight:'medium'});
     action(row,name,to);
   });
-  line(sidebar,16,695,208);
-  text(sidebar,role==='t'?'Алексей Громов':'Ольга Синицына',20,714,{size:14,weight:'semibold'});
-  text(sidebar,roleNames[role],20,736,{size:12,color:C.muted});
+  line(side,16,695,208);
+  text(side,role==='t'?'Алексей Громов':'Ольга Синицына',20,714,{size:14,weight:'semibold'});
+  text(side,roleNames[role],20,736,{size:12,color:C.muted});
+  const result={side,props}; sidebarMasters.set(role,result);
+  return result;
+}
+function tag(node,id,title,role,section,kind='screen') {
+  node.setPluginData('screen',JSON.stringify({id,title,role:roleNames[role]||role,section,kind}));
+  return node;
+}
+function make(id,title,role,section,sub='',back) {
+  const order=['a','t','s'];
+  const index=layoutGroups.get(role)||0; layoutGroups.set(role,index+1);
+  const x=(index%6)*1512;
+  const y=order.indexOf(role)*4000+Math.floor(index/6)*880;
+  const f=frame(screenPage,`АИС / ${id} · ${title}`,x,y,W,H,C.bg);
+  f.clipsContent=true; tag(f,id,title,role,section); SCREENS.set(id,f);
+  if(role==='a') return f;
+  const {side,props}=shell(role);
+  const sidebar=side.createInstance(); f.appendChild(sidebar); sidebar.name='Боковая панель';
+  sidebar.x=sidebar.y=0;
+  if(props[section])sidebar.setProperties({[props[section]]:true});
   const header=frame(f,'Верхняя панель',SX,0,W-SX,62,C.white);
   line(header,0,61,W-SX);
   text(header,section,32,21,{size:14,weight:'medium',color:C.body});
   const roleTag=chip(header,roleNames[role],884,17,{tone:'blue'});
   roleTag.x=1040-roleTag.width;
-  button(header,'Выйти',1060,12,when('hasChanges','LOGIN-RESUME','LOGIN'),{width:108});
+  const exit=exitMaster();
+  const exitInstance=exit.createInstance(); header.appendChild(exitInstance); exitInstance.x=1060; exitInstance.y=12;
   if(back) {
     const b=frame(f,'Назад',X,78,Math.max(98,back[0].length*8+28),25);
     icon(b,'left',0,4); text(b,back[0],22,2,{size:13,weight:'medium',color:C.blueDark});
@@ -239,31 +272,53 @@ function make(id,title,role,section,sub='',back) {
   if(sub)text(f,sub,X,back?155:140,{size:15,color:C.muted,width:1040});
   return f;
 }
+let exitComponent;
+function exitMaster() {
+  if(exitComponent)return exitComponent;
+  const c=figma.createComponent(); screenPage.appendChild(c);
+  c.name='Выход из роли'; c.x=-420; c.y=1850; c.resize(108,38); c.fills=[];
+  tag(c,'NAV-EXIT','Выход','Общий','Шапка','component');
+  button(c,'Выйти',0,0,'LOGIN',{width:108});
+  exitComponent=c;
+  return c;
+}
 function brand(p,x,y) {
   const box=frame(p,'Кафедра ИУ5',x,y,42,42,C.blue,{radius:10});
   text(box,'5',0,4,{size:25,weight:'semibold',color:C.white,width:42,align:'CENTER'});
   text(p,'Кафедра ИУ5',x+52,y+1,{size:17,weight:'semibold'});
   text(p,'Учёт учебного процесса',x+52,y+24,{size:12,color:C.muted});
 }
-function modal(f,title,description,w=570,h=450) {
+function modal(f,title,description,w=570,h=450,cancel) {
   const veil=frame(f,'Подложка диалога',0,0,W,H,'#192840'); veil.opacity=.42;
   const p=frame(f,title,(W-w)/2,(H-h)/2,w,h,C.white,{radius:15,border:C.border});
   p.effects=[{type:'DROP_SHADOW',color:{r:.07,g:.12,b:.24,a:.24},offset:{x:0,y:15},radius:30,spread:0,visible:true,blendMode:'NORMAL'}];
   text(p,title,24,21,{size:23,weight:'semibold',width:w-48});
   text(p,description,24,58,{size:14,color:C.muted,width:w-48});
   line(p,0,h-67,w);
+  if(cancel)button(p,'Отмена',w-278,h-56,cancel,{width:95});
   return p;
 }
+const detailLinks=new Map();
 function detail(f, rows, {x=X,y=191,w=725,title='Сведения'}={}) {
   const p=panel(f,title,'',x,y,w,60+rows.length*43);
   rows.forEach(([label,value,to],i)=>{
     const dy=53+i*43;
     line(p,18,dy,w-36);
     text(p,label,19,dy+11,{size:14,color:C.muted,width:210});
-    const cell=frame(p,label,234,dy+2,w-249,39);
-    text(cell,value,0,8,{size:14,weight:'medium',color:to?C.blueDark:C.ink,width:w-278});
-    if(to)icon(cell,'right',w-276,11);
-    action(cell,label,to);
+    if(to) {
+      const key=`${to}:${w}`;
+      if(!detailLinks.has(key)) {
+        const master=makeComponent(`Связь / ${value}`,w-249,39,`DETAIL-${detailLinks.size+1}`);
+        text(master,value,0,8,{size:14,weight:'medium',color:C.blueDark,width:w-278});
+        icon(master,'right',w-276,11);
+        action(master,value,to);
+        detailLinks.set(key,master);
+      }
+      placeInstance(p,detailLinks.get(key),234,dy+2);
+    } else {
+      const cell=frame(p,label,234,dy+2,w-249,39);
+      text(cell,value,0,8,{size:14,weight:'medium',width:w-278});
+    }
   });
   return p;
 }
