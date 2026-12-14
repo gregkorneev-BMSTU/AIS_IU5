@@ -25,7 +25,8 @@ function loginScreens() {
     text(left,'МГТУ им. Н. Э. Баумана',65,391,{size:18,color:C.body});
     const lineY=502;
     line(left,64,lineY,426);
-    text(left,'Результаты контроля и ведомости кафедры',64,lineY+25,{size:15,color:C.muted,width:390});
+    text(left,'Учебный сценарий',64,lineY+25,{size:17,weight:'semibold'});
+    text(left,'Участники, занятия и оценки вымышлены. Открытые сведения доступны сотруднику в разделе «Справочник кафедры».',64,lineY+59,{size:15,color:C.body,width:404});
     text(f,'Войти в систему',645,147,{size:39,weight:'semibold'});
     text(f,'Выберите роль для демонстрации.',647,210,{size:16,color:C.body});
     const cards=[['Преподаватель','Алексей Громов','Дисциплины, занятия и оценивание своих групп','T-HOME'],['Сотрудник кафедры','Ольга Синицына','Учебные группы, успеваемость и ведомости','S-HOME']];
@@ -50,6 +51,7 @@ function homeScreens() {
   panel(s,'Успеваемость','Оценки и студенты, которым нужна поддержка',X+572,192,564,106,'A-MAIN');
   panel(s,'Студенты','Состав групп и редактирование карточек студентов',X,318,552,106,'S-STUDENTS');
   panel(s,'Ведомости','Просмотр и сохранение оформленного документа',X+572,318,564,106,'D-LIST');
+  panel(s,'Справочник кафедры','Открытые сведения ИУ5   ·   Преподаватели, дисциплины, группы и расписание',X,576,CW,106,'S-REF-TEACHERS');
   const current=panel(s,'Контрольная работа по моделям данных','Ключи и нормализация / ИУ5-34Б / 07.12.2026',X,449,CW,104,'A-MAIN');
   text(current,bind('graded'),CW-209,48,{size:22,weight:'semibold',color:C.blueDark});
   text(current,'студентов с оценкой',CW-209,76,{size:12,color:C.muted});
@@ -60,11 +62,14 @@ function directories(role) {
   const visibleGroups=DATA.groups.filter(g=>visibleCourses.some(c=>c.group===g.number));
   const title=own?'Мои дисциплины':'Дисциплины';
   const d=make(`${pre}-DISC`,title,role,title,'Осенний семестр · 2026/2027');
+  if(!own)button(d,'Учебный план ИУ5',X+CW-222,97,'S-REF-DISC',{width:222});
   table(d,{headers:['Дисциплина','Группа','Преподаватель','Семестр'],widths:[330,165,350,240],rows:visibleCourses.map(c=>({cells:[labelCourse(c),c.group,teachers[c.teacher].name,String(c.semester)],to:disciplineCard(role,c)}))});
   const groupsTitle=own?'Мои группы':'Учебные группы';
   const g=make(`${pre}-GROUPS`,groupsTitle,role,groupsTitle,'Выберите группу для просмотра состава');
+  if(!own)button(g,'Группы в ЛКС',X+CW-222,97,'S-REF-GROUPS',{width:222});
   table(g,{headers:['Группа','Год поступления','Дисциплина'],widths:[210,220,650],rows:visibleGroups.map(g=>({cells:[g.number,String(g.admissionYear),labelCourse(visibleCourses.find(c=>c.group===g.number))],to:groupRoute(role,g.number)}))});
   const l=make(`${pre}-LESSONS`,'Занятия',role,'Занятия','Декабрь 2026');
+  if(!own)button(l,'Расписание ЛКС',X+CW-222,97,'S-REF-SCHEDULE',{width:222});
   table(l,{headers:['Тема занятия','Дисциплина','Группа','Дата'],widths:[325,300,165,300],rows:Object.values(lessons).filter(l=>visibleCourses.includes(courses[l.course])).map(l=>({cells:[l.topic,labelCourse(courses[l.course]),courses[l.course].group,formatDate(l.date)],to:lessonCard(role,l)}))});
   for(const c of visibleCourses) {
     const l=Object.values(lessons).find(item=>item.course===c.id);
@@ -114,6 +119,7 @@ function directories(role) {
   }
   if(own)return;
   const tl=make('S-TEACHERS','Преподаватели','s','Преподаватели','Преподаватели кафедры ИУ5 в демонстрационной выборке');
+  button(tl,'Справочник ТОП-ИТ',X+CW-222,97,'S-REF-TEACHERS',{width:222});
   table(tl,{headers:['Преподаватель','Должность','Дисциплина'],widths:[360,350,400],rows:DATA.teachers.map(t=>({cells:[t.name,t.position,labelCourse(visibleCourses.find(c=>c.teacher===t.id))],to:`S-TEACHER-${t.id.toUpperCase()}`}))});
   for(const t of DATA.teachers) {
     const c=visibleCourses.find(c=>c.teacher===t.id);
@@ -206,6 +212,7 @@ function documents() {
     text(p,'МГТУ им. Н. Э. Баумана',32,24,{size:13,weight:'semibold',color:C.body});
     text(p,'Кафедра ИУ5 «Системы обработки информации и управления»',32,43,{size:13,color:C.body});
     line(p,32,73,771);
+    chip(p,'Демонстрационная ведомость',552,28,{tone:'amber'});
     text(p,'Ведомость успеваемости',32,92,{size:25,weight:'semibold'});
     text(p,`${labelCourse(c)}  ·  ${c.group}  ·  ${DATA.academicYear} учебный год`,32,132,{size:15,weight:'medium'});
     text(p,`${l.controlType} «${l.topic}»  ·  ${formatDate(l.date)}`,32,158,{size:14,color:C.body});

@@ -129,7 +129,8 @@ async function initialize() {
   const library=figma.root.children.find(p=>p.name===LIBRARY);
   if(!library)throw Error('Страница компонентов ЛР 3.1 отсутствует.');
   for(const [name,id] of Object.entries({...icons,primary:'4:6',secondary:'4:12'})) {
-    const component=await figma.getNodeByIdAsync(id);
+    const component=library.findOne(n=>n.type==='COMPONENT'&&n.getSharedPluginData('iu5','sourceId')===id)
+      ||await figma.getNodeByIdAsync(id);
     if(component?.type!=='COMPONENT')throw Error(`Исходный компонент отсутствует: ${name} (${id})`);
     COMPONENTS.set(name,component);
   }
@@ -164,17 +165,14 @@ function labelGroup(title,x,y) {
 async function buildPrototype() {
   await initialize();
   const previous=figma.root.children.filter(p=>p.name===PAGE);
-  const baseline=figma.root.children.filter(p=>['Интерактивный прототип','Редактируемые экраны',LIBRARY].includes(p.name));
-  baselineCounts=inventory(baseline);
-  const old=baseline.find(p=>p.name==='Интерактивный прототип');
-  if(old)baselineCounts.frames=old.children.filter(n=>n.getPluginData('screen')).length;
-  baselineCounts.screenshots=230;
-  if(!old&&previous.at(-1)?.getPluginData('baseline'))baselineCounts=JSON.parse(previous.at(-1).getPluginData('baseline'));
+  // Accepted pre-catalogue release 5dda67e, including the Lab 3.1 library.
+  // A new draft may contain only the library, so counting its pages is misleading.
+  baselineCounts={frames:58,components:52,componentSets:11,variants:80,transitions:380,overlays:1,screenshots:80};
   screenPage=figma.createPage(); screenPage.name='Сборка компактного прототипа';
   await figma.setCurrentPageAsync(screenPage);
   try {
     loginScreens(); homeScreens(); directories('t'); directories('s'); staffStudents();
-    teacherResults(); staffFilters(); analytics(); documents(); pdfDialog();
+    teacherResults(); staffFilters(); analytics(); documents(); pdfDialog(); buildReference();
     modalShield=buildModalShield();
     bindProjections();
     buildBridge('grade',gradeModels());
@@ -229,64 +227,133 @@ const sampleStates=[
   ['D-PDF-SAVED','D-MAIN',{grade:'G-4-VIEW-0',pdf:'PDF-11-SAVED'}],
 ];
 function exportSpec(screens) {
-  return [...screens.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates];
+  return [...screens.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates,...referenceSamples()];
 }
-async function exportPrototype(page=figma.root.children.filter(p=>p.name===PAGE).at(-1)) {
+
+// Follow only owned nodes. A master occurring inside a component instance is listed on
+// its own master, never recursively expanded on the screens that reuse it.
+async function mountedMasters(root) {
+  const instances=[];
+  function walk(node) {
+    for(const child of node.children) {
+      if(!child.visible)continue;
+      if(child.type==='INSTANCE')instances.push(child);
+      else if('children' in child)walk(child);
+    }
+  }
+  walk(root);
+  const masters=await Promise.all(instances.map(n=>n.getMainComponentAsync()));
+  const tags=masters.map(m=>m&&m.getPluginData('screen')).filter(Boolean);
+  return [...new Set(tags.map(t=>JSON.parse(t).id))];
+}
+function readTransition(node,index) {
+  const entry=JSON.parse(node.getPluginData('action'));
+  const reaction=node.reactions[0];
+  const effect=reaction?.actions?.[0]||reaction?.action;
+  if(reaction?.trigger?.type!=='ON_CLICK'||!effect||
+      (entry.type==='CLOSE'?effect.type!=='CLOSE':
+        effect.navigation!==entry.type||effect.destinationId!==index.get(entry.target)?.id)) {
+    throw Error('Несоответствие реакции Figma: '+entry.from+' → '+entry.label);
+  }
+  return {...entry,node:node.id,...(effect.resetInteractiveComponents?{reset:true}:{})};
+}
+async function collectRegistry(page) {
   if(!page)throw Error('Сначала соберите компактную страницу прототипа.');
   await page.loadAsync();
   const owned=ownedNodes(page);
   const nodes=owned.filter(node=>node.getPluginData('screen'));
   const all=nodes.map(node=>({...JSON.parse(node.getPluginData('screen')),node:node.id}));
   const index=new Map(all.map((record,i)=>[record.id,nodes[i]]));
+  for(let i=0;i<all.length;i+=16)await Promise.all(all.slice(i,i+16).map(async record=>{
+    const node=index.get(record.id);
+    const mounts=await mountedMasters(node);
+    if(mounts.length)record.mounts=mounts;
+    if(record.kind==='screen')record.bridges=node.children.filter(n=>n.visible&&n.children?.[0]?.type==='INSTANCE')
+      .map(n=>n.getPluginData('projection')).filter(Boolean);
+  }));
   const screens=all.filter(n=>n.kind==='screen');
-  const transitions=owned.filter(n=>n.getPluginData('action')).map(node=>JSON.parse(node.getPluginData('action')));
+  const transitions=owned.filter(n=>n.getPluginData('action')).map(node=>readTransition(node,index));
   const library=figma.root.children.find(p=>p.name===LIBRARY);
   await library.loadAsync();
   const totals=inventory([page,library]);
   const specs=exportSpec(screens);
   const registry={
     library:inventory([library]),
-    page:page.id,start:index.get('LOGIN').id,fileKey:figma.fileKey||null,
+    page:page.id,start:page.flowStartingPoints[0]?.nodeId,fileKey:figma.fileKey||null,
     before:JSON.parse(page.getPluginData('baseline')),totals:{...totals,overlays:1,screenshots:specs.length},
     screens:all,transitions,
     screenshots:specs.map(([name,screen,states])=>({name,screen,states})),
   };
-  await upload('registry.json',utf8(JSON.stringify(registry,null,2)+'\n'));
+  return {registry,index};
+}
+function exportScene(index,working,id,states) {
+  const base=index.get(id);
+  if(!Object.keys(states).length)return base;
+  const scene=base.clone();
+  working.appendChild(scene);
+  for(const [key,value] of Object.entries(states)) {
+    if(key==='pdf') {
+      const overlay=frame(scene,'Диалог поверх ведомости',(W-640)/2,(H-419)/2,640,419);
+      placeInstance(overlay,index.get(value),0,0);
+      continue;
+    }
+    const dock=scene.children.find(n=>n.getPluginData('projection')===key);
+    const name=key==='reference'?'Страницы справочника':'Выборка результатов';
+    const target=dock?dock.children[0]:scene.children.find(n=>n.name===name);
+    if(!target)throw Error('У '+id+' отсутствует слой '+key);
+    const parent=target.parent;
+    const position=parent.children.findIndex(c=>c.id===target.id);
+    if(position<0)throw Error('Не найдена позиция экземпляра '+key);
+    const variant=index.get(value);
+    if(!variant)throw Error('Не найден вариант '+value);
+    const replacement=placeInstance(parent,variant,target.x,target.y);
+    if(dock) {
+      const props=Object.fromEntries(Object.entries(target.componentProperties).filter(([,p])=>p.type==='BOOLEAN').map(([k,p])=>[k,p.value]));
+      replacement.setProperties(props);
+    }
+    target.remove();
+    parent.insertChild(position,replacement);
+  }
+  return scene;
+}
+
+// The same scene produces both the PNG and the evidence. Ignore hidden branches,
+// including inactive student/grade projections. Coordinates are relative to the frame.
+function captureReferenceLayers(scene) {
+  const result=[];
+  const origin=scene.absoluteBoundingBox;
+  function walk(node) {
+    if(!node.visible||node.opacity===0)return;
+    if(node.type==='TEXT') {
+      const b=node.absoluteBoundingBox;
+      const grid=node.parent.parent;
+      // Grid child zero is the header. Linked rows are renamed by linkNative.
+      const row=grid?.name==='Справочная таблица'&&node.parent.height>36
+        ?grid.children.findIndex(c=>c.id===node.parent.id):0;
+      if(b)result.push({text:node.characters,x:b.x-origin.x,y:b.y-origin.y,w:b.width,h:b.height,size:node.fontSize,
+        ...(row>0?{row}:{})});
+    } else if('children' in node)node.children.forEach(walk);
+  }
+  walk(scene);
+  return result;
+}
+async function exportPrototype(page=figma.root.children.filter(p=>p.name===PAGE).at(-1)) {
+  const {registry,index}=await collectRegistry(page);
+  const specs=registry.screenshots;
   const working=figma.createPage(); working.name='Временный экспорт PNG';
   try {
-    for(const [i,[name,id,states]] of specs.entries()) {
+    for(const [i,spec] of specs.entries()) {
+      const {name,screen,states}=spec;
       show(`PNG ${i+1} / ${specs.length} · ${name}`);
-      const base=index.get(id);
-      const hasState=Object.keys(states).length>0;
-      const scene=hasState?base.clone():base;
-      if(hasState)working.appendChild(scene);
+      const scene=exportScene(index,working,screen,states);
       try {
-        for(const [key,value] of Object.entries(states)) {
-          if(key==='pdf') {
-            const overlay=frame(scene,'Диалог поверх ведомости',(W-640)/2,(H-419)/2,640,419);
-            placeInstance(overlay,index.get(value),0,0);
-            continue;
-          }
-          const dock=key==='filters'?null:scene.children.find(n=>n.getPluginData('projection')===key);
-          const target=dock?dock.children[0]:scene.children.find(n=>n.name==='Выборка результатов');
-          if(!target)throw Error(`У ${id} отсутствует слой ${key}`);
-          const parent=target.parent;
-          const position=parent.children.indexOf(target);
-          const variant=index.get(value);
-          if(!variant)throw Error(`Не найден вариант ${value}`);
-          const replacement=placeInstance(parent,variant,target.x,target.y);
-          if(dock) {
-            const props=Object.fromEntries(Object.entries(target.componentProperties).filter(([,p])=>p.type==='BOOLEAN').map(([k,p])=>[k,p.value]));
-            replacement.setProperties(props);
-          }
-          target.remove();
-          parent.insertChild(position,replacement);
-        }
+        if(screen.startsWith('S-REF-'))spec.layers=captureReferenceLayers(scene);
         const bytes=await scene.exportAsync({format:'PNG',constraint:{type:'SCALE',value:1.5}});
         await upload(`${name}.png`,bytes);
-      } finally { if(hasState)scene.remove(); }
+      } finally { if(scene!==index.get(screen))scene.remove(); }
     }
   } finally { working.remove(); }
+  await upload('registry.json',utf8(JSON.stringify(registry,null,2)+'\n'));
   show(`Готово: ${specs.length} PNG и реестр.`);
 }
 async function finalizePrototype() {

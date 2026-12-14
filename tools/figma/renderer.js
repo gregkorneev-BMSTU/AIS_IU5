@@ -211,7 +211,7 @@ function menu(p,label,x,y,w,options) {
 const roleNames = {t:'Преподаватель',s:'Сотрудник кафедры',a:'Вход'};
 const nav = {
   t:[['Главная','T-HOME','home'],['Мои дисциплины','T-DISC','file'],['Мои группы','T-GROUPS','grid'],['Занятия','T-LESSONS','history'],['Результаты контроля','T-RESULTS','success']],
-  s:[['Главная','S-HOME','home'],['Студенты','S-STUDENTS','grid'],['Учебные группы','S-GROUPS','grid'],['Преподаватели','S-TEACHERS','info'],['Дисциплины','S-DISC','file'],['Занятия','S-LESSONS','history'],['Результаты контроля','R-ALL','success'],['Успеваемость','A-MAIN','history'],['Ведомости','D-LIST','file']],
+  s:[['Главная','S-HOME','home'],['Студенты','S-STUDENTS','grid'],['Учебные группы','S-GROUPS','grid'],['Преподаватели','S-TEACHERS','info'],['Дисциплины','S-DISC','file'],['Занятия','S-LESSONS','history'],['Результаты контроля','R-ALL','success'],['Успеваемость','A-MAIN','history'],['Ведомости','D-LIST','file'],['Справочник кафедры','S-REF-TEACHERS','info']],
 };
 let screenPage;
 const layoutGroups=new Map();
@@ -236,7 +236,7 @@ function shell(role) {
     action(row,name,to);
   });
   line(side,16,695,208);
-  text(side,role==='t'?'Алексей Громов':'Ольга Синицына',20,714,{size:14,weight:'semibold'});
+  text(side,role==='t'?'Алексей Громов · демо':'Ольга Синицына · демо',20,714,{size:14,weight:'semibold'});
   text(side,roleNames[role],20,736,{size:12,color:C.muted});
   const result={side,props}; sidebarMasters.set(role,result);
   return result;
@@ -260,6 +260,7 @@ function make(id,title,role,section,sub='',back) {
   const header=frame(f,'Верхняя панель',SX,0,W-SX,62,C.white);
   line(header,0,61,W-SX);
   text(header,section,32,21,{size:14,weight:'medium',color:C.body});
+  if(!id.startsWith('S-REF-'))chip(header,'Учебный сценарий · демонстрационные данные',450,17,{tone:'amber'});
   const roleTag=chip(header,roleNames[role],884,17,{tone:'blue'});
   roleTag.x=1040-roleTag.width;
   const exit=exitMaster();
