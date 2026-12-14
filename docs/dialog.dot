@@ -36,6 +36,26 @@ digraph Dialog {
     students -> form [label="Добавить"];
     student -> form [label="Редактировать"];
   }
+  subgraph cluster_ref {
+    graph [label="Открытые сведения ИУ5 · чтение", color="#88b9a2", style=rounded];
+    node [fillcolor="#e9f7ee"];
+    staff_ref [label="S-REF-TEACHERS\nПрограмма ТОП-ИТ · 12 человек"];
+    plan_ref [label="S-REF-DISC\n39 дисциплин · 4 страницы"];
+    groups_ref [label="S-REF-GROUPS\n6 номеров в ЛКС"];
+    sched34 [label="S-REF-SCHEDULE\nИУ5-34Б · 4 × 6 пар"];
+    sched35 [label="S-REF-SCHEDULE-35\nИУ5-35Б · 4 × 6 пар"];
+    tabs [shape=ellipse,label="Вкладки"];
+    tabs -> {staff_ref plan_ref groups_ref sched34} [dir=both];
+    groups_ref -> sched34 [label="ИУ5-34Б"];
+    groups_ref -> sched35 [label="ИУ5-35Б"];
+    sched34 -> sched35 [dir=both,label="Смена группы"];
+    sched35 -> tabs [style=dashed];
+  }
+  sh -> staff_ref [label="Справочник кафедры"];
+  directory [label="Разделы сотрудника\nS-TEACHERS · S-DISC · S-GROUPS · S-LESSONS"];
+  sh -> directory [label="Меню"];
+  directory -> tabs [label="Соответствующий раздел"];
+  tabs -> sh [label="На рабочий стол",style=dashed];
   login -> th;
   login -> sh;
   grade -> login [label="Выйти", style=dashed];

@@ -1,4 +1,6 @@
-# Приёмка прототипа
+# Приёмка прототипа от 8 декабря 2026 года
+
+Результаты этой матрицы относятся только к предыдущей версии. [Проверка сборки со справочником](figma-reference-qa.md).
 
 Матрица копии приёмки от 8 декабря 2026 года. Стартовый фрейм `10368:7238`, страница `10368:7237`. Наблюдения относятся к действиям по видимым элементам Figma. PNG иллюстрируют проверенные состояния, а [реестр](figma-registry.json) связывает их с нативными узлами. [Текущий Figma Present](https://www.figma.com/proto/9jdU6zKg8cBcoQtORRPGAL/AIS-IU5?node-id=10368-7238&page-id=10368%3A7237&starting-point-node-id=10368%3A7238&scaling=scale-down&content-scaling=fixed) · [протокол проверки](final-qa.md) · [предыдущая матрица](https://github.com/gregkorneev-BMSTU/AIS_IU5/blob/caf91dc13aa644b30b895aa09cd13c49dc8e9f7e/docs/acceptance.md).
 
