@@ -20,3 +20,9 @@
 ## Авторская C4
 
 Пользователь предоставил `C4_кафедра_ИУ5_настольное_приложение.drawio` с тремя уровнями настольной АИС. Побайтная копия сохранена локально в `docs/models/source/c4-iu5-author-original.drawio`. SHA-256 исходника `08637b7a08abeae6285a40f46fc17fc9d249f5e514f43e8810a5d1da098e46fb`. На первом листе есть авторская подпись с учебной группой, поэтому исходник исключён из Git. В опубликованной рабочей копии подпись удалена, уточнён стек C2 и добавлены аналитика и ведомости на C3. [Рабочая C4](models/c4-iu5.drawio) · [экспорты и сопоставление с IDEF0](models/README.md).
+
+## Открытые данные ИУ5
+
+[Проверка 14.12.2026](reference-check.md) · [Каталог](iu5-catalog.md) · [Первичная подборка с 20 ссылками](../data/reference/iu5-public.json). Старые отметки доступности в подборке отражают первоначальный поиск. Сетка [ЛКС](https://lks.bmstu.ru/schedule/) и [команда ТОП-ИТ](https://topit.bmstu.ru/team) проверены повторно.
+
+DDL совпадает побайтно с оригиналами [ЛР 1.2](https://github.com/gregkorneev-BMSTU/Data-Models_Lab1.2/blob/8bc05e7/database/LR1_part2_structure.sql) и ЛР 2.2. Учтена [миграция телефона](https://github.com/gregkorneev-BMSTU/Data-Models_Lab2.2/blob/8b375e8/migrations/001_add_teacher_phone.sql).

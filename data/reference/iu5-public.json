@@ -1,0 +1,1976 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-12-14",
+  "scope": "МГТУ им. Н. Э. Баумана, головная кафедра ИУ5, Москва. Не ИУК5 Калуга.",
+  "purpose": "Staging reference data; not a replacement for data/demo.json.",
+  "sources": {
+    "S01": {
+      "name": "Центр ТОП-ИТ МГТУ: команда",
+      "url": "https://topit.bmstu.ru/team",
+      "kind": "official",
+      "retrieval": "Индексированный текст официальной страницы; прямое открытие не удалось.",
+      "use": "Публичные ФИО и профессиональные должности, не полный штат кафедры."
+    },
+    "S02": {
+      "name": "Центр ТОП-ИТ МГТУ: о центре",
+      "url": "https://topit.bmstu.ru/about",
+      "kind": "official",
+      "retrieval": "Индексированный текст",
+      "use": "Подтверждение заведующего кафедрой и направления."
+    },
+    "S03": {
+      "name": "Кафедра ИУ5: учебный план, набор 2025, Москва, 4 года",
+      "url": "https://home.science.iu5.bmstu.ru/study-plans/iu5-bachelor-base-moscow.pdf",
+      "kind": "official",
+      "retrieval": "Извлечён текст, визуально проверены все три страницы PDF.",
+      "use": "Основной источник названий, семестров, трудоёмкости и формы аттестации; не является расписанием."
+    },
+    "S04": {
+      "name": "ТОП-ИТ: учебный план приёма 2025",
+      "url": "https://s3-oris.bmstu.ru/cms.bmstu.ru/topit/Документы/02_uchebnyy_plan_priem_2025.pdf",
+      "kind": "official",
+      "retrieval": "Доступен индексированный текст; скриншоты PDF недоступны.",
+      "use": "Дополнительная сверка семестров. При отличиях использовать S03 и проверять первоисточник."
+    },
+    "S05": {
+      "name": "Кафедра Э9: расписание приёма задолженностей",
+      "url": "https://mhts.ru/study-uchebn-kursi-univer-sch-04-20.html",
+      "kind": "department_public",
+      "retrieval": "Индексированный текст раздела расписания, 2026.",
+      "use": "Историческое подтверждение обозначений ИУ5-31Б — ИУ5-35Б; не доказательство текущего состава/семестра."
+    },
+    "S06": {
+      "name": "ВУЦ МГТУ: набор 2025 (осень)",
+      "url": "https://mil.bmstu.ru/archives/2858",
+      "kind": "official",
+      "retrieval": "Индексированный текст публикации 2025.",
+      "use": "Только историческое подтверждение обозначений ИУ5-31Б, ИУ5-34Б, ИУ5-36Б; без сведений об отдельных людях."
+    },
+    "S07": {
+      "name": "Открытый МГТУ: каталог программ",
+      "url": "https://open.bmstu.ru/courses/",
+      "kind": "official",
+      "retrieval": "Страница открыта.",
+      "use": "Коды программ ИУ5; не устанавливает программу конкретной группы."
+    },
+    "S08": {
+      "name": "Открытый МГТУ: 09.03.01_02",
+      "url": "https://open.bmstu.ru/courses/by_direction/30",
+      "kind": "official",
+      "retrieval": "Страница открыта, отображается весна 2026.",
+      "use": "Дополнительные названия курсов; лекторы и группы в доступной таблице пусты."
+    },
+    "S09": {
+      "name": "Кафедра ИУ5: главная",
+      "url": "https://home.science.iu5.bmstu.ru/",
+      "kind": "official",
+      "retrieval": "Страница открыта.",
+      "use": "Направления, профили, длительность обучения."
+    },
+    "S10": {
+      "name": "ЛКС МГТУ: расписание",
+      "url": "https://lks.bmstu.ru/schedule/",
+      "kind": "official",
+      "retrieval": "Загрузилась оболочка приложения без таблицы расписания.",
+      "use": "Требуется получение публичных строк расписания через обычный браузер; данных занятий в этом наборе нет."
+    },
+    "S11": {
+      "name": "Кафедра ИУ5: сотрудники",
+      "url": "https://home.science.iu5.bmstu.ru/teachers",
+      "kind": "official",
+      "retrieval": "Раздел обновляется, список отсутствует.",
+      "use": "Проверить при следующем обновлении."
+    },
+    "S12": {
+      "name": "Центр ТОП-ИТ: программы",
+      "url": "https://topit.bmstu.ru/programs",
+      "kind": "official",
+      "retrieval": "Индексированный текст",
+      "use": "Различие двух программ набора."
+    },
+    "S13": {
+      "name": "ТОП-ИТ ПРО: учебный план 2026",
+      "url": "https://s3-oris.bmstu.ru/cms.bmstu.ru/topit/Документы/2_волна/uchebnyy-plan.pdf",
+      "kind": "official",
+      "retrieval": "Индексированный фрагмент, полный план не извлекался.",
+      "use": "Отдельный набор 2026, не смешивать с S03."
+    },
+    "S14": {
+      "name": "Студенческая энциклопедия ИУ5",
+      "url": "https://iu5bmstu.ru/",
+      "kind": "unofficial",
+      "retrieval": "Индексированные страницы.",
+      "use": "Историческая информация, не подтверждение текущего расписания."
+    },
+    "S15": {
+      "name": "Vuzio: расписание МГТУ",
+      "url": "https://vuzio.app/u/bmstu",
+      "kind": "unofficial",
+      "retrieval": "Поисковый результат, прямое открытие не удалось.",
+      "use": "Запасной источник только после сверки с ЛКС."
+    },
+    "S16": {
+      "name": "BMSTU Apps",
+      "url": "https://github.com/BMSTUApps",
+      "kind": "unofficial_open_source",
+      "retrieval": "Индексированная страница организации.",
+      "use": "Возможные реализации API расписания; не подтверждённая работоспособность."
+    },
+    "S17": {
+      "name": "Электронное обучение ИУ5",
+      "url": "https://e-learning.bmstu.ru/iu5/",
+      "kind": "official",
+      "retrieval": "Найдены индексированные методические материалы.",
+      "use": "Дополнительные сведения о содержании курсов; не использовать закрытые оценки."
+    },
+    "S18": {
+      "name": "Научно-образовательный портал ИУ5",
+      "url": "https://science.iu5.bmstu.ru/",
+      "kind": "department_public",
+      "retrieval": "Ссылка из предыдущего поиска, текущее содержание не подтверждено.",
+      "use": "Дополнительный источник для проверки."
+    },
+    "S19": {
+      "name": "Кафедра ИУ5: о кафедре",
+      "url": "https://home.science.iu5.bmstu.ru/about",
+      "kind": "official",
+      "retrieval": "Индексированный текст.",
+      "use": "Подтверждение руководства кафедрой Тереховым В.И."
+    },
+    "S20": {
+      "name": "ТОП-ИТ: образовательная программа, набор 2025",
+      "url": "https://s3-oris.bmstu.ru/cms.bmstu.ru/topit/Документы/04_op_top_it_nabor_2025_aktualizatsiya.pdf#page=73",
+      "kind": "official",
+      "retrieval": "Индексированный фрагмент страницы 73.",
+      "use": "Тематика курса парадигм: функциональное программирование; не доказывает конкретное занятие."
+    }
+  },
+  "programs": [
+    {
+      "id": "plan25_moscow",
+      "code": "09.03.01",
+      "profile": "Инженерия интеллектуальных систем обработки информации и управления",
+      "admission_year": 2025,
+      "duration_years": 4,
+      "mode": "очная",
+      "source_ids": [
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "program26_topit_pro",
+      "code": "09.03.01",
+      "profile": "Интеллектуальные системы обработки информации и управления",
+      "admission_year": 2026,
+      "duration_years": 4,
+      "source_ids": [
+        "S12",
+        "S13"
+      ],
+      "status": "reference_only"
+    },
+    {
+      "id": "program_industry",
+      "code": "09.03.01",
+      "profile": "Инженерия интеллектуальных систем обработки информации и управления (отраслевая)",
+      "duration_years": 4,
+      "source_ids": [
+        "S09"
+      ],
+      "status": "reference_only"
+    },
+    {
+      "id": "program_ai6",
+      "code": "09.03.01",
+      "profile": "Искусственный интеллект в системах обработки информации и управления",
+      "duration_years": 6,
+      "source_ids": [
+        "S09"
+      ],
+      "status": "reference_only"
+    },
+    {
+      "id": "program_master",
+      "code": "09.04.01",
+      "profile": "Искусственный интеллект в автоматизированных системах обработки информации и управления",
+      "duration_years": 2,
+      "source_ids": [
+        "S09"
+      ],
+      "status": "reference_only"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "ref_terekhov",
+      "name": "Терехов Валерий Игоревич",
+      "surname": "Терехов",
+      "first_name": "Валерий",
+      "patronymic": "Игоревич",
+      "position": "Заведующий кафедрой, профессор",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S19"
+      ]
+    },
+    {
+      "id": "ref_antonov",
+      "name": "Антонов Артем Ильич",
+      "surname": "Антонов",
+      "first_name": "Артем",
+      "patronymic": "Ильич",
+      "position": "Старший преподаватель",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_artamonov",
+      "name": "Артамонов Юрий Николаевич",
+      "surname": "Артамонов",
+      "first_name": "Юрий",
+      "patronymic": "Николаевич",
+      "position": "Профессор",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_afanasiev",
+      "name": "Афанасьев Геннадий Иванович",
+      "surname": "Афанасьев",
+      "first_name": "Геннадий",
+      "patronymic": "Иванович",
+      "position": "Доцент, заместитель заведующего кафедрой по научной работе",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_baldin",
+      "name": "Балдин Александр Викторович",
+      "surname": "Балдин",
+      "first_name": "Александр",
+      "patronymic": "Викторович",
+      "position": "Профессор",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_vinogradova",
+      "name": "Виноградова Мария Валерьевна",
+      "surname": "Виноградова",
+      "first_name": "Мария",
+      "patronymic": "Валерьевна",
+      "position": "Доцент",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_volosova",
+      "name": "Волосова Александра Владимировна",
+      "surname": "Волосова",
+      "first_name": "Александра",
+      "patronymic": "Владимировна",
+      "position": "Доцент",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_gapanyuk",
+      "name": "Гапанюк Юрий Евгеньевич",
+      "surname": "Гапанюк",
+      "first_name": "Юрий",
+      "patronymic": "Евгеньевич",
+      "position": "Доцент",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_goryachkin",
+      "name": "Горячкин Борис Сергеевич",
+      "surname": "Горячкин",
+      "first_name": "Борис",
+      "patronymic": "Сергеевич",
+      "position": "Доцент",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_kanev",
+      "name": "Канев Антон Игоревич",
+      "surname": "Канев",
+      "first_name": "Антон",
+      "patronymic": "Игоревич",
+      "position": "Старший преподаватель",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_myshenkov",
+      "name": "Мышенков Константин Сергеевич",
+      "surname": "Мышенков",
+      "first_name": "Константин",
+      "patronymic": "Сергеевич",
+      "position": "Профессор",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    },
+    {
+      "id": "ref_silantieva",
+      "name": "Силантьева Елена Юрьевна",
+      "surname": "Силантьева",
+      "first_name": "Елена",
+      "patronymic": "Юрьевна",
+      "position": "Доцент",
+      "department": "ИУ5",
+      "phone": null,
+      "status": "public_professional_fact",
+      "source_ids": [
+        "S01"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group_number": "ИУ5-31Б",
+      "admission_year": null,
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "status": "historical_group_code_only",
+      "current_roster_verified": false,
+      "current_semester_verified": false,
+      "note": "Обозначение группы встречается в публичном материале; набор, актуальность и программа группы не установлены."
+    },
+    {
+      "group_number": "ИУ5-32Б",
+      "admission_year": null,
+      "source_ids": [
+        "S05"
+      ],
+      "status": "historical_group_code_only",
+      "current_roster_verified": false,
+      "current_semester_verified": false,
+      "note": "Обозначение группы встречается в публичном материале; набор, актуальность и программа группы не установлены."
+    },
+    {
+      "group_number": "ИУ5-33Б",
+      "admission_year": null,
+      "source_ids": [
+        "S05"
+      ],
+      "status": "historical_group_code_only",
+      "current_roster_verified": false,
+      "current_semester_verified": false,
+      "note": "Обозначение группы встречается в публичном материале; набор, актуальность и программа группы не установлены."
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "admission_year": null,
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "status": "historical_group_code_only",
+      "current_roster_verified": false,
+      "current_semester_verified": false,
+      "note": "Обозначение группы встречается в публичном материале; набор, актуальность и программа группы не установлены."
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "admission_year": null,
+      "source_ids": [
+        "S05"
+      ],
+      "status": "historical_group_code_only",
+      "current_roster_verified": false,
+      "current_semester_verified": false,
+      "note": "Обозначение группы встречается в публичном материале; набор, актуальность и программа группы не установлены."
+    },
+    {
+      "group_number": "ИУ5-36Б",
+      "admission_year": null,
+      "source_ids": [
+        "S06"
+      ],
+      "status": "historical_group_code_only",
+      "current_roster_verified": false,
+      "current_semester_verified": false,
+      "note": "Обозначение группы встречается в публичном материале; набор, актуальность и программа группы не установлены."
+    }
+  ],
+  "curriculum": [
+    {
+      "id": "plan25_m01",
+      "discipline_name": "Аналитическая геометрия",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 1,
+      "semesters": [
+        1
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m02",
+      "discipline_name": "Иностранный язык",
+      "department": "Л2",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 2,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "credits": 12,
+      "hours": 432,
+      "lecture_hours": 0,
+      "seminar_hours": 204,
+      "lab_hours": 0,
+      "classroom_hours": 204,
+      "other_hours": 228,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m03",
+      "discipline_name": "Математический анализ",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 3,
+      "semesters": [
+        1
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 51,
+      "lab_hours": 0,
+      "classroom_hours": 85,
+      "other_hours": 95,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m04",
+      "discipline_name": "Начертательная геометрия",
+      "department": "РК1",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 4,
+      "semesters": [
+        1
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m05",
+      "discipline_name": "Социология",
+      "department": "СГН2",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 5,
+      "semesters": [
+        1
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m06",
+      "discipline_name": "Физическая культура и спорт",
+      "department": "ФВ",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 6,
+      "semesters": [
+        1
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 14,
+      "seminar_hours": 54,
+      "lab_hours": 0,
+      "classroom_hours": 68,
+      "other_hours": 4,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m07",
+      "discipline_name": "Информатика",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 7,
+      "semesters": [
+        1
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 17,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m08",
+      "discipline_name": "История России",
+      "department": "СГН1",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 8,
+      "semesters": [
+        1,
+        2
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 70,
+      "lab_hours": 0,
+      "classroom_hours": 104,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m09",
+      "discipline_name": "Основы программирования",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 9,
+      "semesters": [
+        1
+      ],
+      "credits": 6,
+      "hours": 216,
+      "lecture_hours": 51,
+      "seminar_hours": 34,
+      "lab_hours": 34,
+      "classroom_hours": 119,
+      "other_hours": 97,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m10",
+      "discipline_name": "Архитектура автоматизированных систем обработки информации и управления",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 10,
+      "semesters": [
+        2,
+        3
+      ],
+      "credits": 7,
+      "hours": 252,
+      "lecture_hours": 68,
+      "seminar_hours": 17,
+      "lab_hours": 0,
+      "classroom_hours": 85,
+      "other_hours": 167,
+      "assessment_as_printed": "Экз ДЗчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m11",
+      "discipline_name": "Инженерная графика",
+      "department": "РК1",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 11,
+      "semesters": [
+        2
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 0,
+      "seminar_hours": 17,
+      "lab_hours": 17,
+      "classroom_hours": 34,
+      "other_hours": 38,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m12",
+      "discipline_name": "Интегралы и дифференциальные уравнения",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 12,
+      "semesters": [
+        2
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 51,
+      "lab_hours": 0,
+      "classroom_hours": 85,
+      "other_hours": 95,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m13",
+      "discipline_name": "Линейная алгебра и функции нескольких переменных",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 13,
+      "semesters": [
+        2
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m14",
+      "discipline_name": "Программирование на основе классов и шаблонов",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 14,
+      "semesters": [
+        2
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 17,
+      "lab_hours": 51,
+      "classroom_hours": 102,
+      "other_hours": 78,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m15",
+      "discipline_name": "Физика",
+      "department": "ФН4",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 15,
+      "semesters": [
+        2,
+        3
+      ],
+      "credits": 9,
+      "hours": 324,
+      "lecture_hours": 68,
+      "seminar_hours": 34,
+      "lab_hours": 51,
+      "classroom_hours": 153,
+      "other_hours": 171,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m16",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 16,
+      "semesters": [
+        3
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 51,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 85,
+      "other_hours": 95,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m17",
+      "discipline_name": "Электротехника",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 17,
+      "semesters": [
+        3
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 17,
+      "lab_hours": 17,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m18",
+      "discipline_name": "Модели данных",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 18,
+      "semesters": [
+        3
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 17,
+      "classroom_hours": 51,
+      "other_hours": 21,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m19",
+      "discipline_name": "Правоведение",
+      "department": "ЮР",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 19,
+      "semesters": [
+        3
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 17,
+      "lab_hours": 0,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m20",
+      "discipline_name": "Экология",
+      "department": "Э9",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 20,
+      "semesters": [
+        3
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 17,
+      "seminar_hours": 17,
+      "lab_hours": 0,
+      "classroom_hours": 34,
+      "other_hours": 38,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m21",
+      "discipline_name": "Базы данных",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 21,
+      "semesters": [
+        4
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 112,
+      "assessment_as_printed": "РЭкз ДЗчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m22",
+      "discipline_name": "Дискретная математика",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 22,
+      "semesters": [
+        4
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m23",
+      "discipline_name": "Системное программирование",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 23,
+      "semesters": [
+        4
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 112,
+      "assessment_as_printed": "Зчт ДЗчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m24",
+      "discipline_name": "Электроника",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 24,
+      "semesters": [
+        4
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 17,
+      "lab_hours": 17,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m25",
+      "discipline_name": "Схемотехника дискретных устройств",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 25,
+      "semesters": [
+        4
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m26",
+      "discipline_name": "Политология",
+      "department": "СГН3",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 26,
+      "semesters": [
+        4
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m27",
+      "discipline_name": "Операционные системы",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 27,
+      "semesters": [
+        5
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m28",
+      "discipline_name": "Вычислительные средства АСОИУ",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 28,
+      "semesters": [
+        5
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 112,
+      "assessment_as_printed": "РЭкз ДЗчт",
+      "source_id": "S03",
+      "source_page": 1,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m29",
+      "discipline_name": "Сети и телекоммуникации",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 29,
+      "semesters": [
+        5
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m30",
+      "discipline_name": "Теория управления",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 30,
+      "semesters": [
+        5
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m31",
+      "discipline_name": "Технология мультимедиа",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 31,
+      "semesters": [
+        6
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m32",
+      "discipline_name": "Философия",
+      "department": "СГН4",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 32,
+      "semesters": [
+        6
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m33",
+      "discipline_name": "Корпоративные сети, масштабирование и оптимизация",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 33,
+      "semesters": [
+        6
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m34",
+      "discipline_name": "Технология машинного обучения",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 34,
+      "semesters": [
+        6
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m35",
+      "discipline_name": "Исследование операций",
+      "department": "ФН12",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 35,
+      "semesters": [
+        6
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m36",
+      "discipline_name": "Сетевое программное обеспечение",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 36,
+      "semesters": [
+        6
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 17,
+      "classroom_hours": 51,
+      "other_hours": 21,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m37",
+      "discipline_name": "Методы поддержки принятия решений",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 37,
+      "semesters": [
+        7
+      ],
+      "credits": 5,
+      "hours": 180,
+      "lecture_hours": 34,
+      "seminar_hours": 17,
+      "lab_hours": 34,
+      "classroom_hours": 85,
+      "other_hours": 95,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m38",
+      "discipline_name": "Экономика часть 1",
+      "department": "ИБМ3",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 38,
+      "semesters": [
+        7
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 17,
+      "seminar_hours": 17,
+      "lab_hours": 0,
+      "classroom_hours": 34,
+      "other_hours": 38,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m39",
+      "discipline_name": "Безопасность жизнедеятельности",
+      "department": "Э9",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 39,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 17,
+      "lab_hours": 17,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m40",
+      "discipline_name": "ИИ-технологии жизненного цикла информационных систем",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 40,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 17,
+      "lab_hours": 17,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m41",
+      "discipline_name": "Методы проектирования АСОИУ",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 41,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m42",
+      "discipline_name": "Технология конструирования ЭВМ",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 42,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m43",
+      "discipline_name": "Инженерная этика",
+      "department": "СГН2",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 43,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 17,
+      "lab_hours": 0,
+      "classroom_hours": 34,
+      "other_hours": 74,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m44",
+      "discipline_name": "Экономика часть 2",
+      "department": "ИБМ6",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 44,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 24,
+      "seminar_hours": 0,
+      "lab_hours": 0,
+      "classroom_hours": 24,
+      "other_hours": 48,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m45",
+      "discipline_name": "Эксплуатация АСОИУ",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 45,
+      "semesters": [
+        8
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 36,
+      "seminar_hours": 0,
+      "lab_hours": 24,
+      "classroom_hours": 60,
+      "other_hours": 48,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_m46",
+      "discipline_name": "Русский язык делового общения",
+      "department": "Л1",
+      "program_id": "plan25_moscow",
+      "category": "mandatory",
+      "source_row": 46,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 0,
+      "seminar_hours": 36,
+      "lab_hours": 0,
+      "classroom_hours": 36,
+      "other_hours": 36,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v01",
+      "discipline_name": "Парадигмы и конструкции языков программирования",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 1,
+      "semesters": [
+        3
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 17,
+      "seminar_hours": 0,
+      "lab_hours": 17,
+      "classroom_hours": 34,
+      "other_hours": 38,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v02",
+      "discipline_name": "Проектирование систем и продуктовая веб-разработка",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 2,
+      "semesters": [
+        5
+      ],
+      "credits": 4,
+      "hours": 144,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 76,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v03",
+      "discipline_name": "Тестирование, профилирование, оптимизация программных систем",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 3,
+      "semesters": [
+        5
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 0,
+      "seminar_hours": 34,
+      "lab_hours": 0,
+      "classroom_hours": 34,
+      "other_hours": 38,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v04",
+      "discipline_name": "Оперативный анализ данных",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 4,
+      "semesters": [
+        5
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 34,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 68,
+      "other_hours": 40,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v05",
+      "discipline_name": "Имитационное моделирование дискретных процессов",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 5,
+      "semesters": [
+        6
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v06",
+      "discipline_name": "Инструменты и технологии промышленной разработки программных систем",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 6,
+      "semesters": [
+        7
+      ],
+      "credits": 1,
+      "hours": 36,
+      "lecture_hours": 0,
+      "seminar_hours": 17,
+      "lab_hours": 0,
+      "classroom_hours": 17,
+      "other_hours": 19,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v07",
+      "discipline_name": "Анализ характеристик производительности КИС",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 7,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 24,
+      "seminar_hours": 0,
+      "lab_hours": 24,
+      "classroom_hours": 48,
+      "other_hours": 24,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v08",
+      "discipline_name": "Архитектура и безопасность информационных систем",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 8,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 12,
+      "seminar_hours": 0,
+      "lab_hours": 24,
+      "classroom_hours": 36,
+      "other_hours": 36,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v09",
+      "discipline_name": "Защита информации",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 9,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 24,
+      "seminar_hours": 24,
+      "lab_hours": 0,
+      "classroom_hours": 48,
+      "other_hours": 24,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_v10",
+      "discipline_name": "Разработка высоконагруженных информационных систем",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "variable",
+      "source_row": 10,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 12,
+      "seminar_hours": 0,
+      "lab_hours": 12,
+      "classroom_hours": 24,
+      "other_hours": 48,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "verified_curriculum_not_assignment"
+    },
+    {
+      "id": "plan25_e2_1",
+      "discipline_name": "Управление проектами",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "elective_alternative",
+      "elective_set": 2,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 24,
+      "seminar_hours": 0,
+      "lab_hours": 24,
+      "classroom_hours": 48,
+      "other_hours": 24,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "elective_option_not_confirmed_selection",
+      "workload_scope": "alternative_set"
+    },
+    {
+      "id": "plan25_e2_2",
+      "discipline_name": "Элементы управления в АСОИУ",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "elective_alternative",
+      "elective_set": 2,
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "lecture_hours": 24,
+      "seminar_hours": 0,
+      "lab_hours": 24,
+      "classroom_hours": 48,
+      "other_hours": 24,
+      "assessment_as_printed": "РЭкз",
+      "source_id": "S03",
+      "source_page": 2,
+      "status": "elective_option_not_confirmed_selection",
+      "workload_scope": "alternative_set"
+    },
+    {
+      "id": "plan25_e3_1",
+      "discipline_name": "Программирование сетевых приложений",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "elective_alternative",
+      "elective_set": 3,
+      "semesters": [
+        4
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "status": "elective_option_not_confirmed_selection",
+      "workload_scope": "alternative_set"
+    },
+    {
+      "id": "plan25_e3_2",
+      "discipline_name": "Введение в фронтенд разработку",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "elective_alternative",
+      "elective_set": 3,
+      "semesters": [
+        4
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Зчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "status": "elective_option_not_confirmed_selection",
+      "workload_scope": "alternative_set"
+    },
+    {
+      "id": "plan25_e4_1",
+      "discipline_name": "Автоматизация развертывания и эксплуатации программного обеспечения",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "elective_alternative",
+      "elective_set": 4,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 3,
+      "status": "elective_option_not_confirmed_selection",
+      "workload_scope": "alternative_set"
+    },
+    {
+      "id": "plan25_e4_2",
+      "discipline_name": "Сетевая безопасность",
+      "department": "ИУ5",
+      "program_id": "plan25_moscow",
+      "category": "elective_alternative",
+      "elective_set": 4,
+      "semesters": [
+        7
+      ],
+      "credits": 3,
+      "hours": 108,
+      "lecture_hours": 17,
+      "seminar_hours": 0,
+      "lab_hours": 34,
+      "classroom_hours": 51,
+      "other_hours": 57,
+      "assessment_as_printed": "Экз",
+      "source_id": "S03",
+      "source_page": 3,
+      "status": "elective_option_not_confirmed_selection",
+      "workload_scope": "alternative_set"
+    }
+  ],
+  "other_curriculum_activities": [
+    {
+      "name": "Проектно-технологическая практика",
+      "semesters": [
+        1,
+        2
+      ],
+      "credits": 4,
+      "hours": 144,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    },
+    {
+      "name": "Технологическая практика",
+      "semesters": [
+        3
+      ],
+      "credits": 1,
+      "hours": 36,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    },
+    {
+      "name": "Эксплуатационная практика",
+      "semesters": [
+        4,
+        5,
+        6
+      ],
+      "credits": 6,
+      "hours": 216,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    },
+    {
+      "name": "Научно-исследовательская работа",
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "credits": 7,
+      "hours": 252,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    },
+    {
+      "name": "Технологическая практика",
+      "semesters": [
+        6
+      ],
+      "credits": 4,
+      "hours": 144,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    },
+    {
+      "name": "Преддипломная практика",
+      "semesters": [
+        8
+      ],
+      "credits": 2,
+      "hours": 72,
+      "assessment_as_printed": "ДЗчт",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    },
+    {
+      "name": "Подготовка и защита ВКР",
+      "semesters": [
+        8
+      ],
+      "credits": 9,
+      "hours": 324,
+      "assessment_as_printed": "ГЭК",
+      "source_id": "S03",
+      "source_page": 3,
+      "department": "ИУ5",
+      "status": "curriculum_non_classroom_do_not_create_lesson_automatically"
+    }
+  ],
+  "additional_course_titles": [
+    {
+      "title": "Анализ очередей в автоматизированных системах / Анализ характеристик производительности",
+      "source_id": "S08",
+      "term": "Весна 2026",
+      "direction_code": "09.03.01_02",
+      "status": "catalog_only"
+    },
+    {
+      "title": "Беспроводные сети / Мобильные сети",
+      "source_id": "S08",
+      "term": "Весна 2026",
+      "direction_code": "09.03.01_02",
+      "status": "catalog_only"
+    },
+    {
+      "title": "Инженерная этика / Организационное поведение и корпоративная культура",
+      "source_id": "S08",
+      "term": "Весна 2026",
+      "direction_code": "09.03.01_02",
+      "status": "catalog_only"
+    },
+    {
+      "title": "Методы проектирования АСОИУ / Средства проектирования АСОИУ",
+      "source_id": "S08",
+      "term": "Весна 2026",
+      "direction_code": "09.03.01_02",
+      "status": "catalog_only"
+    }
+  ],
+  "verified_assignments": [],
+  "verified_courses": [],
+  "verified_lessons": [],
+  "verified_students": [],
+  "verified_control_results": [],
+  "research_leads": [
+    {
+      "source_id": "S05",
+      "note": "Раздел экологии упоминает поток ИУ5-31...35Б в связи с преподавателем другой кафедры; не переносить в штат ИУ5 и не выдавать консультацию за обычную пару."
+    },
+    {
+      "source_id": "S10",
+      "note": "Открыть публичное расписание в браузере для ИУ5-34Б и ИУ5-35Б; зафиксировать учебный год, период, источник и строки. Не обходить авторизацию."
+    }
+  ],
+  "integration_notes": {
+    "primary": "Добавлять фактические справочные записи отдельно от синтетического сценария. Не связывать реальные ФИО преподавателей с вымышленными оценками/ведомостями без явного разделения и подтверждения назначений.",
+    "current_demo_conflict": "В текущем data/demo.json Основы программирования указаны в 3 семестре, S03 помещает этот курс в 1 семестр. Для программы S03 в 3 семестре есть Парадигмы и конструкции языков программирования, но принадлежность ИУ5-35Б к этой программе не подтверждена.",
+    "safe_option": "Оставить неизменной принятую демонстрацию либо условно переименовать второй демонстрационный курс только с явно указанным допущением о программе и повторной проверкой. Не выдумывать фактическое расписание.",
+    "source_policy": "Проверить актуальность и условия повторного использования профессиональных сведений перед публичной публикацией; не копировать фотографии, личные контакты или данные студентов. Сайт кафедры указывает на ограничение копирования материалов."
+  }
+}

@@ -1,3 +1,4 @@
+import { dataset } from './dataset.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -5,7 +6,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 const root = new URL('../../', import.meta.url);
 const load = async path => readFile(new URL(path, root), 'utf8');
-const data = JSON.parse(await load('data/demo.json'));
+const data = await dataset();
 const renderer = await load('tools/figma/renderer.js');
 const checks = vm.runInNewContext(`${renderer}\nJSON.stringify([metricSummary(mainLesson),metricSummary(mainLesson,2),metricSummary(mainLesson,4),metricSummary(lessons.functions)])`, { DATA:data });
 const metrics = JSON.parse(checks);

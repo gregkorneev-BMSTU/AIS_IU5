@@ -1,0 +1,757 @@
+{
+  "source_id": "S10",
+  "retrieved_on": "2026-12-14",
+  "academic_year": "2026/2027",
+  "period": "осень 2026",
+  "week": 16,
+  "week_type": "ЗН",
+  "group_urls": {
+    "ИУ5-31Б": "https://lks.bmstu.ru/schedule/bad1f09e-ed29-11ef-becd-8753117d52b2",
+    "ИУ5-32Б": "https://lks.bmstu.ru/schedule/bad86843-ed29-11ef-becd-8753117d52b2",
+    "ИУ5-33Б": "https://lks.bmstu.ru/schedule/bad3500c-ed29-11ef-becd-8753117d52b2",
+    "ИУ5-34Б": "https://lks.bmstu.ru/schedule/9add5fc3-30d6-11f0-beea-8753117d52b2",
+    "ИУ5-35Б": "https://lks.bmstu.ru/schedule/d46196df-f5a6-11ef-becd-8753117d52b2",
+    "ИУ5-36Б": "https://lks.bmstu.ru/schedule/bad71f6c-ed29-11ef-becd-8753117d52b2"
+  },
+  "updated_at": {
+    "ИУ5-34Б": "12:47",
+    "ИУ5-35Б": "11:33"
+  },
+  "rows": [
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПН",
+      "week": "обе",
+      "start": "09:50",
+      "end": "11:20",
+      "discipline_name": "Элективный курс по физической культуре и спорту",
+      "kind": "Семинар",
+      "teachers": [],
+      "location": "каф. ФВ",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПН",
+      "week": "ЧС",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "kind": "Лекция",
+      "teachers": [
+        "Безверхний Н. В."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПН",
+      "week": "ЗН",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Парадигмы и конструкции языков программирования",
+      "kind": "Лекция",
+      "teachers": [
+        "Гапанюк Ю. Е."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПН",
+      "week": "обе",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "kind": "Лекция",
+      "teachers": [
+        "Безверхний Н. В."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ВТ",
+      "week": "ЗН",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Парадигмы и конструкции языков программирования",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Саргсян О. Г.",
+        "Нардид А. Н."
+      ],
+      "location": "401к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ВТ",
+      "week": "ЧС",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Электротехника",
+      "kind": "Семинар",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "617к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ВТ",
+      "week": "обе",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Архитектура автоматизированных систем обработки информации и управления",
+      "kind": "Лекция",
+      "teachers": [
+        "Шук В. П.",
+        "Гапанюк Ю. Е."
+      ],
+      "location": "637к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ВТ",
+      "week": "обе",
+      "start": "15:55",
+      "end": "17:25",
+      "discipline_name": "Электротехника",
+      "kind": "Лекция",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "637к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ВТ",
+      "week": "обе",
+      "start": "17:35",
+      "end": "19:05",
+      "discipline_name": "Иностранный язык",
+      "kind": "Семинар",
+      "teachers": [],
+      "location": "каф. Л2",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СР",
+      "week": "ЗН",
+      "start": "08:30",
+      "end": "10:00",
+      "discipline_name": "Правоведение",
+      "kind": "Семинар",
+      "teachers": [
+        "Хватова М. А."
+      ],
+      "location": "533к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СР",
+      "week": "ЧС",
+      "start": "08:30",
+      "end": "10:00",
+      "discipline_name": "Экология",
+      "kind": "Семинар",
+      "teachers": [
+        "Калистратова А. А."
+      ],
+      "location": "618к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СР",
+      "week": "обе",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "kind": "Семинар",
+      "teachers": [
+        "Павловский Я. Ю."
+      ],
+      "location": "540к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СР",
+      "week": "обе",
+      "start": "12:15",
+      "end": "13:45",
+      "discipline_name": "Элективный курс по физической культуре и спорту",
+      "kind": "Семинар",
+      "teachers": [],
+      "location": "каф. ФВ",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ЧТ",
+      "week": "обе",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Модели данных",
+      "kind": "Лекция",
+      "teachers": [
+        "Маслеников К. Ю.",
+        "Виноградова М. В."
+      ],
+      "location": "515ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ЧТ",
+      "week": "обе",
+      "start": "12:25",
+      "end": "13:55",
+      "discipline_name": "Правоведение",
+      "kind": "Лекция",
+      "teachers": [
+        "Сафонова Н. А."
+      ],
+      "location": "515ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ЧТ",
+      "week": "ЗН",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Экология",
+      "kind": "Лекция",
+      "teachers": [
+        "Корсак М. Н."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПТ",
+      "week": "ЗН",
+      "start": "12:25",
+      "end": "13:55",
+      "discipline_name": "Модели данных",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Ковалева Н. А.",
+        "Силантьева Е. Ю."
+      ],
+      "location": "401к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПТ",
+      "week": "ЧС",
+      "start": "12:25",
+      "end": "13:55",
+      "discipline_name": "Электротехника",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "512к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПТ",
+      "week": "ЗН",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Модели данных",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Ковалева Н. А.",
+        "Силантьева Е. Ю."
+      ],
+      "location": "401к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "ПТ",
+      "week": "ЧС",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Электротехника",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "512к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СБ",
+      "week": "ЧС",
+      "start": "08:30",
+      "end": "10:00",
+      "discipline_name": "Физика",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Купов М. Р.",
+        "Прибылов В. А."
+      ],
+      "location": "каф. ФН4",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СБ",
+      "week": "ЧС",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Физика",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Купов М. Р.",
+        "Прибылов В. А."
+      ],
+      "location": "каф. ФН4",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СБ",
+      "week": "обе",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Физика",
+      "kind": "Лекция",
+      "teachers": [
+        "Корогодина Е. В."
+      ],
+      "location": "323",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-34Б",
+      "day": "СБ",
+      "week": "ЗН",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Физика",
+      "kind": "Семинар",
+      "teachers": [
+        "Корогодина Е. В."
+      ],
+      "location": "318",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "ЧС",
+      "start": "08:30",
+      "end": "10:00",
+      "discipline_name": "Электротехника",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "513к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "ЧС",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Электротехника",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "513к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "ЧС",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "kind": "Лекция",
+      "teachers": [
+        "Безверхний Н. В."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "ЗН",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Парадигмы и конструкции языков программирования",
+      "kind": "Лекция",
+      "teachers": [
+        "Гапанюк Ю. Е."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "обе",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "kind": "Лекция",
+      "teachers": [
+        "Безверхний Н. В."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "ЗН",
+      "start": "15:55",
+      "end": "17:25",
+      "discipline_name": "Материалы приборных конструкций",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Мищук Л. Н.",
+        "Минаков А. А."
+      ],
+      "location": "121т, 314мт, 124Т",
+      "building": "A2 Технологический корпус",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПН",
+      "week": "ЗН",
+      "start": "17:35",
+      "end": "19:05",
+      "discipline_name": "Материалы приборных конструкций",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Мищук Л. Н.",
+        "Минаков А. А."
+      ],
+      "location": "124Т, 121т, 314мт",
+      "building": "A2 Технологический корпус",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ВТ",
+      "week": "обе",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Теория вероятностей и математическая статистика",
+      "kind": "Семинар",
+      "teachers": [
+        "Чигирёва О. Ю."
+      ],
+      "location": "522к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ВТ",
+      "week": "обе",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Электротехника",
+      "kind": "Лекция",
+      "teachers": [
+        "Белодедов М. В."
+      ],
+      "location": "521к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ВТ",
+      "week": "ЧС",
+      "start": "15:55",
+      "end": "17:25",
+      "discipline_name": "Парадигмы и конструкции языков программирования",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Нардид А. Н.",
+        "Саргсян О. Г."
+      ],
+      "location": "401к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ВТ",
+      "week": "ЗН",
+      "start": "15:55",
+      "end": "17:25",
+      "discipline_name": "Экология",
+      "kind": "Семинар",
+      "teachers": [
+        "Калистратова А. А."
+      ],
+      "location": "522к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ЧТ",
+      "week": "обе",
+      "start": "09:50",
+      "end": "11:20",
+      "discipline_name": "Элективный курс по физической культуре и спорту",
+      "kind": "Семинар",
+      "teachers": [],
+      "location": "каф. ФВ",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ЧТ",
+      "week": "обе",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Материалы приборных конструкций",
+      "kind": "Лекция",
+      "teachers": [
+        "Минаков А. А."
+      ],
+      "location": "416к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ЧТ",
+      "week": "ЗН",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Экология",
+      "kind": "Лекция",
+      "teachers": [
+        "Корсак М. Н."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ЧТ",
+      "week": "ЧС",
+      "start": "14:05",
+      "end": "15:35",
+      "discipline_name": "Прикладная механика и основы конструирования",
+      "kind": "Лекция",
+      "teachers": [
+        "Викулов А. Н."
+      ],
+      "location": "513ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ЧТ",
+      "week": "ЧС",
+      "start": "15:55",
+      "end": "17:25",
+      "discipline_name": "Прикладная механика и основы конструирования",
+      "kind": "Семинар",
+      "teachers": [
+        "Викулов А. Н."
+      ],
+      "location": "427ю",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПТ",
+      "week": "обе",
+      "start": "08:30",
+      "end": "10:00",
+      "discipline_name": "Системное программирование",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Артамонов Ю. Н.",
+        "Аксенова М. В."
+      ],
+      "location": "401к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПТ",
+      "week": "обе",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Иностранный язык",
+      "kind": "Семинар",
+      "teachers": [],
+      "location": "602к, 604к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "ПТ",
+      "week": "обе",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Системное программирование",
+      "kind": "Лекция",
+      "teachers": [
+        "Артамонов Ю. Н."
+      ],
+      "location": "636к",
+      "building": "B4 Конгресс-холл",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "СБ",
+      "week": "ЧС",
+      "start": "08:30",
+      "end": "10:00",
+      "discipline_name": "Физика",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Захарчук И. А.",
+        "Дихтиевская К. К."
+      ],
+      "location": "каф. ФН4",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "СБ",
+      "week": "ЧС",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Физика",
+      "kind": "Лаб. работа",
+      "teachers": [
+        "Захарчук И. А.",
+        "Дихтиевская К. К."
+      ],
+      "location": "каф. ФН4",
+      "building": null,
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "СБ",
+      "week": "ЗН",
+      "start": "10:10",
+      "end": "11:40",
+      "discipline_name": "Физика",
+      "kind": "Семинар",
+      "teachers": [
+        "Корогодина Е. В."
+      ],
+      "location": "384",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "СБ",
+      "week": "обе",
+      "start": "11:50",
+      "end": "13:20",
+      "discipline_name": "Физика",
+      "kind": "Лекция",
+      "teachers": [
+        "Корогодина Е. В."
+      ],
+      "location": "323",
+      "building": "A1 ГУК",
+      "subgroup": null
+    },
+    {
+      "group_number": "ИУ5-35Б",
+      "day": "СБ",
+      "week": "обе",
+      "start": "14:30",
+      "end": "16:00",
+      "discipline_name": "Элективный курс по физической культуре и спорту",
+      "kind": "Семинар",
+      "teachers": [],
+      "location": "каф. ФВ",
+      "building": null,
+      "subgroup": null
+    }
+  ],
+  "additional_plan_item": {
+    "source_id": "S03",
+    "source_page": 2,
+    "department": "ФВ",
+    "discipline_name": "Элективный курс по физической культуре и спорту",
+    "semesters": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "elective_set": 1
+  }
+}
