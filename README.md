@@ -43,6 +43,7 @@
 
 | Материал | Где находится |
 |---|---|
+| Курсовая работа | [Отчёт по АИС ИУ5 (DOCX)](report/AIS_IU5.docx) |
 | Матрица 11 функциональных требований | [docs/acceptance.md](docs/acceptance.md) |
 | Протокол мультиагентной приёмки | [docs/final-qa.md](docs/final-qa.md) |
 | Роли и сценарии | [docs/scenarios.md](docs/scenarios.md) |
