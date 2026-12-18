@@ -19,17 +19,18 @@ function listMaster(id,options) {
   const {rows,w}=options;
   const groups=listOptions(id,rows);
   const result=id.startsWith('T-RESULTS');
+  const search=result||id==='T-GROUP-34';
   const key=choice=>'LIST-'+id+'-'+choice.join('-');
   const choices=groups.reduce((all,group)=>all.flatMap(a=>[0,...group.map((_,i)=>i+1)].map(n=>a.concat(n))),[[]]);
   const models=choices.map(choice=>({choice,id:key(choice)}));
-  if(result)for(const choice of choices.filter(c=>!c[0])){
+  if(search)for(const choice of choices.filter(c=>!c[0])){
     models.push({choice,id:key(choice)+'-OPEN',open:true});
   }
   const height=52+85+Math.max(140,47*rows.length);
   const variants=buildSet('Фильтры · '+id,models,w,height,(root,{choice,open})=>{
     let x=0;
     groups.forEach((group,i)=>{
-      if(result&&i===0){x=276;return;}
+      if(search&&i===0){x=276;return;}
       if(result&&i===1){text(root,'Оценка',x,9,{size:14,color:C.body});x+=64;}
       group.forEach(([label],j)=>{
         const selected=choice[i]===j+1;
@@ -46,7 +47,7 @@ function listMaster(id,options) {
     button(root,'Сбросить',w-110,0,active?change(models[0].id):null,{kind:active?'secondary':'disabled',width:110});
     const visible=rows.filter(row=>choice.every((n,i)=>!n||groups[i][n-1][1](row)));
     table(root,{...options,x:0,y:52,rows:visible,empty:visible.length?null:'Измените условия или нажмите «Сбросить».'});
-    if(result){
+    if(search){
       const route=n=>change(key([n,...choice.slice(1)]));
       const names=groups[0].map(([label],j)=>[label,route(j+1)]);
       surnameField(root,names,choice[0],open,route(0),change(key([0,...choice.slice(1)])+'-OPEN'));
@@ -128,7 +129,7 @@ async function checkLists(){
   const index=new Map(nodes.filter(n=>n.getPluginData('screen')).map(n=>[screenId(n),n]));
   const links=nodes.filter(n=>n.getPluginData('action')&&parentPosition(n).id.startsWith('LIST-'));
   for(const node of links)readTransition(node,index);
-  const ids=['T-RESULTS','S-STUDENTS','S-DISC','T-GROUP-34','LIST-T-RESULTS-0-0-0-0-OPEN','LIST-T-RESULTS-0-3-0-1','LIST-T-RESULTS-0-0-0-1','LIST-T-RESULTS-2-0-1-0','LIST-T-RESULTS-4-0-3-0'];
+  const ids=['LIST-T-GROUP-34-0-OPEN','LIST-T-GROUP-34-3','T-RESULTS','S-STUDENTS','S-DISC','T-GROUP-34','LIST-T-RESULTS-0-0-0-0-OPEN','LIST-T-RESULTS-0-3-0-1','LIST-T-RESULTS-0-0-0-1','LIST-T-RESULTS-2-0-1-0','LIST-T-RESULTS-4-0-3-0'];
   for(const id of ids)await upload(id+'.png',await index.get(id).exportAsync({format:'PNG'}));
   await upload('registry.json',utf8(JSON.stringify({links:links.length,ids})));
 }
@@ -146,18 +147,26 @@ function surnameField(root,names,selected,open,clear,expand){
   if(open)menu(root,'Фамилии студентов',0,44,254,names);
 }
 
-async function addTeacherSearch(){
+async function addTeacherSearch(group=false){
   await initialize();
   screenPage=figma.currentPage;
   if(screenPage.name!==PAGE)throw Error('Откройте страницу сценариев.');
   const index=new Map(ownedNodes(screenPage).filter(n=>n.getPluginData('screen')).map(n=>[screenId(n),n]));
-  if(index.has('LIST-T-RESULTS-0-0-0-0-OPEN'))throw Error('Поиск уже установлен.');
-  for(const [id,n] of index)if(id.startsWith('T-GRADE-'))SCREENS.set(id,n);
+  if(index.has(group?'LIST-T-GROUP-34-0-OPEN':'LIST-T-RESULTS-0-0-0-0-OPEN'))throw Error('Поиск уже установлен.');
+  for(const [id,n] of index)if(n.type==='FRAME'||id.startsWith('T-GRADE-'))SCREENS.set(id,n);
   const before=new Set(screenPage.children.map(n=>n.id));
   bankY=Math.max(...screenPage.children.map(n=>n.y+n.height))+96;
   const swaps=[],obsolete=[];
   try {
-    for(const grade of new Set(gradeModels().map(m=>m.grade))){
+    if(group){
+      const id='T-GROUP-34';
+      const old=index.get('LIST-'+id+'-0');
+      const master=listMaster(id,readList(old.children.find(n=>n.name==='Список')));
+      const candidates=index.get(id).children.filter(n=>n.type==='INSTANCE');
+      for(const item of candidates)if((await item.getMainComponentAsync()).id===old.id)swaps.push({instance:item,old,master});
+      if(swaps.length!==1)throw Error('Не найден состав группы');
+      obsolete.push(old.parent);
+    } else for(const grade of new Set(gradeModels().map(m=>m.grade))){
       const id='T-RESULTS-'+grade;
       const old=index.get('LIST-'+id+'-0-0-0');
       const options=readList(old.children.find(n=>n.name==='Список'));

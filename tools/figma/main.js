@@ -24,6 +24,7 @@ async function run(command) {
   busy=true;
   try {
     show('Выполняется…');
+    if(command==='group-search')await addTeacherSearch(true);
     if(command==='teacher-search')await addTeacherSearch();
     if(command==='check-lists')await checkLists();
     if(command==='lists')await updateLists();

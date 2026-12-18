@@ -15,6 +15,7 @@ const render=vm.runInNewContext(files.join('\n')+`
   menu=(root,label,x,y,w,names)=>names.forEach(([name,to])=>action(root,name,to));
   table=(root,options)=>{root.rows=options.rows;assert.equal(!options.rows.length,!!options.empty)};
   grade=>{
+    if(grade==='group')return listMaster('T-GROUP-34',{w:725,rows:roster(mainCourse.group).map(s=>({cells:[s.name,s.group]}))});
     const values=grade?afterGrade(grade):DEFAULT;
     const rows=roster(mainCourse.group).map(s=>({cells:resultCells(s,mainLesson).map(v=>String(v.key?values[v.key]:v))}));
     return listMaster('T-RESULTS-'+grade,{rows,w:CW});
@@ -48,3 +49,14 @@ for(const grade of [0,2,4]){
   }
 }
 console.log('Проверено состояний преподавателя —',states.size);
+const group=render('group');
+const menuState=states.get(group.links.get('Поиск по фамилии'));
+assert.equal(group.rows.length,5);
+for(const row of group.rows){
+  const surname=row.cells[0].split(' ')[0];
+  assert(!group.links.has(surname));
+  const match=states.get(menuState.links.get(surname));
+  assert.equal(match.rows.length,1);
+  assert.equal(match.rows[0],row);
+  for(const label of ['Очистить поиск','Сбросить'])assert.equal(states.get(match.links.get(label)),group);
+}
