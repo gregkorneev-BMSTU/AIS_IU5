@@ -195,12 +195,46 @@ function analytics() {
     }
   }
 }
-function documents() {
-  const l=make('D-LIST','Ведомости','s','Ведомости','Осенний семестр · 2026/2027');
-  table(l,{headers:['Дисциплина','Группа','Вид контроля','Дата'],widths:[310,150,355,275],rows:Object.values(lessons).map(l=>{
+function buildDocumentFilters() {
+  const headers=['Дисциплина','Группа','Вид контроля','Дата'];
+  const rows=Object.values(lessons).map(l=>{
     const c=courses[l.course];
     return {cells:[labelCourse(c),c.group,l.controlType,formatDate(l.date)],to:l.id===demo.lesson?'D-MAIN':'D-OTHER'};
-  })});
+  });
+  const choices=headers.map((_,i)=>['Все',...new Set(rows.map(row=>row.cells[i]))]);
+  const id=values=>'DF-'+values.join('-');
+  const models=choices.reduce((states,options)=>states.flatMap(state=>
+    options.map((_,i)=>[...state,i])),[[]]).map(values=>({
+      values,id:id(values),label:headers.map((title,i)=>title+'='+values[i]).join(', ')
+    }));
+  const initial=models[0].id;
+  const variants=buildSet('Фильтры ведомостей',models,CW,440,(root,{values})=>{
+    const bar=frame(root,'Фильтры',0,0,CW,181,C.white,{radius:10,border:C.border});
+    const widths=[[71,148,240],[71,116,116],[71,193,272],[71,120,120]];
+    headers.forEach((title,i)=>{
+      let x=i%2?591:16;
+      const y=i<2?13:94;
+      text(bar,title,x,y,{size:13,weight:'semibold',color:C.body});
+      choices[i].forEach((value,j)=>{
+        const next=values.slice();
+        next[i]=j;
+        const selected=values[i]===j, width=widths[i][j];
+        button(bar,value,x,y+24,selected?null:change(id(next)),{width,kind:selected?'primary':'secondary'});
+        x+=width+8;
+      });
+    });
+    const active=values.some(Boolean);
+    button(bar,'Сбросить',997,118,active?change(initial):null,{width:123,kind:active?'secondary':'disabled'});
+    const visible=rows.filter(row=>values.every((v,i)=>!v||row.cells[i]===choices[i][v]));
+    table(root,{x:0,y:197,headers,widths:[310,150,355,275],rows:visible,
+      empty:visible.length?null:'Измените условия или сбросьте фильтры.'});
+  });
+  return variants.get(initial);
+}
+
+function documents() {
+  const l=make('D-LIST','Ведомости','s','Ведомости','Осенний семестр · 2026/2027');
+  placeInstance(l,buildDocumentFilters(),X,193);
   for(const lesson of Object.values(lessons)) {
     const main=lesson.id===demo.lesson, prefix=main?'D-MAIN':'D-OTHER';
     docView(prefix,lesson);

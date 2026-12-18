@@ -1,4 +1,4 @@
-import { checkFilters } from './verify-filters.mjs';
+import { checkFilters, checkDocumentFilters } from './verify-filters.mjs';
 import { checkReferenceSource, checkReferenceRegistry } from './verify-reference.mjs';
 import { dataset } from './dataset.mjs';
 import { readFile, readdir } from 'node:fs/promises';
@@ -39,6 +39,7 @@ assert(!data.courses.some(c=>c.group===data.groups[0].number&&c.discipline===dat
 console.log('PASS: связи, шкала, исходное состояние, внесение и коррекция, второй контроль, пустое пересечение.');
 const registry=process.argv[2]?JSON.parse(await readFile(process.argv[2],'utf8')):null;
 await checkFilters(data,registry);
+await checkDocumentFilters(data);
 await checkReferenceSource();
 if (!registry) process.exit(0);
 const index = new Map(registry.screens.map(s=>[s.id,s]));

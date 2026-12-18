@@ -61,3 +61,44 @@ export async function checkFilters(DATA,registry) {
     }
   console.log('PASS: 36 выборок и 251 переход между ними.');
 }
+
+export async function checkDocumentFilters(DATA) {
+  const states=new Map();
+  let current;
+  const source=await Promise.all(['renderer.js','screens.js'].map(name=>readFile(new URL(name,import.meta.url),'utf8')));
+  vm.runInNewContext(source.join('\n')+`
+    ({frame,text,button,table}=stubs);
+    buildDocumentFilters();
+  `,{
+    DATA,
+    stubs:{
+      frame:()=>({}), text(){},
+      button(p,label,x,y,to){current.buttons.push(to?.to);},
+      table(p,opts){current.table=opts;},
+    },
+    buildSet(name,models,w,h,draw) {
+      for(const model of models) {
+        current={buttons:[]};
+        states.set(model.id,current);
+        draw({},model);
+      }
+      return states;
+    },
+  });
+  assert.equal(states.size,81);
+  for(const [id,{buttons,table}] of states) {
+    const values=id.split('-').slice(1).map(Number);
+    const expected=[1,2].filter(n=>values.every(v=>!v||v===n));
+    assert.deepEqual(Array.from(table.rows,r=>r.to),expected.map(n=>n===1?'D-MAIN':'D-OTHER'),id);
+    assert.equal(Boolean(table.empty),!expected.length);
+    assert.equal(buttons.length,13);
+    for(let i=0;i<12;i++){
+      const next=values.slice();
+      next[Math.floor(i/3)]=i%3;
+      const target='DF-'+next.join('-');
+      assert.equal(buttons[i],target===id?undefined:target,id);
+    }
+    assert.equal(buttons[12],values.some(Boolean)?'DF-0-0-0-0':undefined);
+  }
+  console.log('PASS: 81 сочетание фильтров ведомостей, переходы и сброс.');
+}

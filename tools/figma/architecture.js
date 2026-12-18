@@ -403,3 +403,31 @@ async function updateResultFilters() {
   oldSet.remove();
   for(const node of tables)node.remove();
 }
+
+// Patch only the original document table, retaining the existing frame and its incoming links.
+async function updateDocumentFilters() {
+  await initialize();
+  screenPage=figma.currentPage;
+  if(screenPage.name!==PAGE)throw Error('Откройте страницу сценариев АИС ИУ5.');
+  const {index}=await collectRegistry(screenPage);
+  const list=index.get('D-LIST');
+  const old=list?.children.find(n=>n.name==='Список'&&n.type==='FRAME');
+  if(!old||!['D-MAIN','D-OTHER'].every(id=>index.has(id))||index.has('DF-0-0-0-0'))
+    throw Error('Исходная таблица ведомостей не найдена или уже обновлена.');
+  for(const id of ['D-MAIN','D-OTHER'])SCREENS.set(id,index.get(id));
+  const before=new Set(screenPage.children.map(n=>n.id));
+  bankY=Math.max(...screenPage.children.map(n=>n.y+n.height))+96;
+  try {
+    const master=buildDocumentFilters();
+    await linkNative();
+    const targets=new Map([...SCREENS,...VARIANTS]);
+    for(const {node} of LINKS)readTransition(node,targets);
+    placeInstance(list,master,X,193);
+  } catch(error) {
+    for(const node of screenPage.children)if(!before.has(node.id))node.remove();
+    throw error;
+  }
+  old.remove();
+  figma.currentPage.selection=[list];
+  figma.viewport.scrollAndZoomIntoView([list]);
+}
