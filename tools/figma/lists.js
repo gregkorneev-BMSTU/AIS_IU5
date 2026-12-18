@@ -4,6 +4,7 @@ function listOptions(id,rows) {
   const column=(i,label=v=>v)=>values(i).map(v=>[label(v),r=>r.cells[i]===v]);
   const surname=v=>v.split(' ')[0];
   if(id.startsWith('T-RESULTS'))return [
+    column(0,surname),
     scale.map(n=>[String(n),r=>r.cells[2]===String(n)]),
     [['Без оценки',r=>r.cells[2]==='—'],['С оценкой',r=>r.cells[2]!=='—']]
   ];
@@ -17,16 +18,19 @@ function listOptions(id,rows) {
 function listMaster(id,options) {
   const {rows,w}=options;
   const groups=listOptions(id,rows);
-  // Preserve the published variant IDs with the surname selector off.
   const result=id.startsWith('T-RESULTS');
-  const key=choice=>'LIST-'+id+(result?'-0-':'-')+choice.join('-');
+  const key=choice=>'LIST-'+id+'-'+choice.join('-');
   const choices=groups.reduce((all,group)=>all.flatMap(a=>[0,...group.map((_,i)=>i+1)].map(n=>a.concat(n))),[[]]);
   const models=choices.map(choice=>({choice,id:key(choice)}));
+  if(result)for(const choice of choices.filter(c=>!c[0])){
+    models.push({choice,id:key(choice)+'-OPEN',open:true});
+  }
   const height=52+85+Math.max(140,47*rows.length);
-  const variants=buildSet('Фильтры · '+id,models,w,height,(root,{choice})=>{
+  const variants=buildSet('Фильтры · '+id,models,w,height,(root,{choice,open})=>{
     let x=0;
     groups.forEach((group,i)=>{
-      if(result&&i===0){text(root,'Оценка',x,9,{size:14,color:C.body});x+=64;}
+      if(result&&i===0){x=276;return;}
+      if(result&&i===1){text(root,'Оценка',x,9,{size:14,color:C.body});x+=64;}
       group.forEach(([label],j)=>{
         const selected=choice[i]===j+1;
         const next=choice.slice();
@@ -38,10 +42,15 @@ function listMaster(id,options) {
       x+=12;
     });
     if(x-12>w-115)throw Error('Слишком много фильтров '+id);
-    const active=choice.some(Boolean);
+    const active=open||choice.some(Boolean);
     button(root,'Сбросить',w-110,0,active?change(models[0].id):null,{kind:active?'secondary':'disabled',width:110});
     const visible=rows.filter(row=>choice.every((n,i)=>!n||groups[i][n-1][1](row)));
     table(root,{...options,x:0,y:52,rows:visible,empty:visible.length?null:'Измените условия или нажмите «Сбросить».'});
+    if(result){
+      const route=n=>change(key([n,...choice.slice(1)]));
+      const names=groups[0].map(([label],j)=>[label,route(j+1)]);
+      surnameField(root,names,choice[0],open,route(0),change(key([0,...choice.slice(1)])+'-OPEN'));
+    }
   });
   return variants.get(models[0].id);
 }
@@ -119,29 +128,58 @@ async function checkLists(){
   const index=new Map(nodes.filter(n=>n.getPluginData('screen')).map(n=>[screenId(n),n]));
   const links=nodes.filter(n=>n.getPluginData('action')&&parentPosition(n).id.startsWith('LIST-'));
   for(const node of links)readTransition(node,index);
-  const ids=['T-RESULTS','S-STUDENTS','S-DISC','T-GROUP-34','LIST-T-RESULTS-0-0-0-1','LIST-T-RESULTS-2-0-1-0','LIST-T-RESULTS-4-0-3-0'];
+  const ids=['T-RESULTS','S-STUDENTS','S-DISC','T-GROUP-34','LIST-T-RESULTS-0-0-0-0-OPEN','LIST-T-RESULTS-0-3-0-1','LIST-T-RESULTS-0-0-0-1','LIST-T-RESULTS-2-0-1-0','LIST-T-RESULTS-4-0-3-0'];
   for(const id of ids)await upload(id+'.png',await index.get(id).exportAsync({format:'PNG'}));
   await upload('registry.json',utf8(JSON.stringify({links:links.length,ids})));
 }
 
-// Keep existing instances and their interactions in the published file.
-async function removeTeacherSurname(){
-  await initialize();
-  if(figma.currentPage.name!==PAGE)throw Error('Откройте страницу сценариев.');
-  const variants=ownedNodes(figma.currentPage).filter(n=>n.type==='COMPONENT'&&n.getPluginData('screen')&&/^LIST-T-RESULTS-\d-/.test(screenId(n)));
-  const unused=variants.filter(n=>screenId(n).split('-')[4]==='1');
-  const keep=variants.filter(n=>!unused.includes(n));
-  if(unused.length!==45||keep.length!==45)throw Error('Неожиданный набор вариантов.');
-  const changes=keep.map(n=>{
-    const button=n.children.find(c=>c.name==='Переход: Зверева');
-    const label=n.children.find(c=>c.type==='TEXT'&&c.characters==='Оценка');
-    if(!button||!label)throw Error(screenId(n));
-    return {button,offset:label.x,controls:n.children.filter(c=>c.x>=label.x&&c.x<n.width-110)};
-  });
-  for(const {button,offset,controls} of changes){
-    for(const c of controls)c.x-=offset;
-    button.remove();
+function surnameField(root,names,selected,open,clear,expand){
+  const field=frame(root,'Поиск по фамилии',0,0,254,38,C.white,{radius:7,border:open||selected?C.blue:C.border});
+  icon(field,'search',11,10);
+  text(field,selected?names[selected-1][0]:'Поиск по фамилии',38,9,{size:14,color:selected?C.ink:C.muted});
+  action(frame(field,'Выбор фамилии',0,0,selected||open?216:254,38),'Поиск по фамилии',open?clear:expand);
+  if(selected||open){
+    const close=frame(field,'Очистить',216,0,38,38);
+    icon(close,'close',10,10);
+    action(close,'Очистить поиск',clear);
   }
-  for(const n of unused)n.remove();
+  if(open)menu(root,'Фамилии студентов',0,44,254,names);
+}
+
+async function addTeacherSearch(){
+  await initialize();
+  screenPage=figma.currentPage;
+  if(screenPage.name!==PAGE)throw Error('Откройте страницу сценариев.');
+  const index=new Map(ownedNodes(screenPage).filter(n=>n.getPluginData('screen')).map(n=>[screenId(n),n]));
+  if(index.has('LIST-T-RESULTS-0-0-0-0-OPEN'))throw Error('Поиск уже установлен.');
+  for(const [id,n] of index)if(id.startsWith('T-GRADE-'))SCREENS.set(id,n);
+  const before=new Set(screenPage.children.map(n=>n.id));
+  bankY=Math.max(...screenPage.children.map(n=>n.y+n.height))+96;
+  const swaps=[],obsolete=[];
+  try {
+    for(const grade of new Set(gradeModels().map(m=>m.grade))){
+      const id='T-RESULTS-'+grade;
+      const old=index.get('LIST-'+id+'-0-0-0');
+      const options=readList(old.children.find(n=>n.name==='Список'));
+      for(const row of options.rows)row.highlight=row.cells[0]===targetStudent.name;
+      const master=listMaster(id,options);
+      obsolete.push(old.parent);
+      for(const model of gradeModels().filter(m=>m.grade===grade)){
+        const tile=index.get(model.id).children.find(n=>n.name==='T-RESULTS');
+        const instance=tile.children.find(n=>n.type==='INSTANCE');
+        if((await instance.getMainComponentAsync()).id!==old.id)throw Error(model.id);
+        swaps.push({instance,old,master});
+      }
+    }
+    await linkNative();
+    const targets=new Map([...SCREENS,...VARIANTS]);
+    for(const {node} of LINKS)readTransition(node,targets);
+    for(const {instance,master} of swaps)instance.swapComponent(master);
+  } catch(error){
+    for(const {instance,old} of swaps)if((await instance.getMainComponentAsync()).id!==old.id)instance.swapComponent(old);
+    for(const n of screenPage.children)if(!before.has(n.id))n.remove();
+    throw error;
+  }
+  for(const set of obsolete)set.remove();
   await checkLists();
 }
