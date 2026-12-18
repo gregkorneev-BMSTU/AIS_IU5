@@ -349,7 +349,10 @@ function studentAddForm(parent,mode) {
   if(mode==='group')menu(p,'Учебные группы',371,375,335,[[person.group,to('ready'),false]]);
 }
 
-const resultSelection=(group=0,subject=0,mode='list')=>`F-${group}${subject}-${mode}`.toUpperCase();
+function resultSelection(group=0,subject=0,search=false,desc=false) {
+  const mode=search?(desc?'SEARCH-DESC':'SEARCH'):(desc?'DESC':'LIST');
+  return `F-${group}${subject}-${mode}`;
+}
 const resultTableY=328;
 const resultWidths=[262,112,251,111,82,308];
 const resultRecords=Object.values(lessons).flatMap(l=>roster(courses[l.course].group).map(s=>({l,s,c:courses[l.course]})));
@@ -364,55 +367,59 @@ function staffFilters() {
       text(parent,values.gradeStatus,X+offset+resultWidths[4]+14,y+13,{size:14,color:C.body});
     }
   });
-  const models=[[0,0,'search'],[0,0,'desc']];
-  for(let group=0;group<=2;group++)for(let subject=0;subject<=2;subject++)models.push([group,subject,'list']);
+  const pane=buildResultFilters().createInstance();
+  f.appendChild(pane); pane.name='Выборка результатов'; pane.x=X; pane.y=181;
+  LAYERS_ABOVE_STATE.set('R-ALL',pane);
+}
+
+function buildResultFilters() {
+  const groupNames=['Все группы',...DATA.groups.map(g=>g.number)];
+  const subjects=['Все дисциплины',...DATA.disciplines.map(d=>d.name)];
+  const models=[];
+  for(const group of groupNames.keys())for(const subject of subjects.keys()) {
+    for(const search of [false,true])for(const desc of [false,true]) {
+      const label=`Группа=${group}, Дисциплина=${subject}, Поиск=${search?'Зверева':'Все'}, Порядок=${desc?'Я–А':'А–Я'}`;
+      models.push({id:resultSelection(group,subject,search,desc),label,group,subject,search,desc});
+    }
+  }
   const defaultId=resultSelection();
   const panes=new Map();
-  const filter=buildSet('Выборка результатов',models.map(([group,subject,mode])=>({
-    id:resultSelection(group,subject,mode),label:`Группа=${group}, Дисциплина=${subject}, Режим=${mode}`,group,subject,mode,
-  })),CW,509,(root,{group,subject,mode})=>{
+  const filter=buildSet('Выборка результатов',models,CW,509,(root,{group,subject,search,desc})=>{
     const control=frame(root,'Поиск и фильтры',0,0,CW,124,C.white,{radius:10,border:C.border});
-    const groupNames=['Все группы',...DATA.groups.map(g=>g.number)];
-    const subjects=['Все дисциплины',...DATA.disciplines.map(d=>d.name)];
-    const view=(g,s,m='list')=>change(resultSelection(g,s,m));
-    const selectedSearch=mode==='search';
-    field(control,'Поиск по фамилии',selectedSearch?'Зверева':'Зверева · найти',16,13,215,
-      {icon:'search',placeholder:!selectedSearch,to:selectedSearch?change(defaultId):view(0,0,'search')});
+    const view=({g=group,s=subject,find=search,reverse=desc})=>change(resultSelection(g,s,find,reverse));
+    field(control,'Поиск по фамилии',search?'Зверева':'Зверева · найти',16,13,215,
+      {icon:'search',placeholder:!search,to:view({find:!search})});
     text(control,'Группа',249,13,{size:13,weight:'semibold',color:C.body});
     groupNames.forEach((value,i)=>button(control,value,249+i*103,37,
-      i===group&&mode==='list'?null:view(i,subject),{width:97,kind:i===group?'primary':'secondary'}));
+      i===group?null:view({g:i}),{width:97,kind:i===group?'primary':'secondary'}));
     text(control,'Дисциплина',568,13,{size:13,weight:'semibold',color:C.body});
     let subjectX=568;
     subjects.forEach((value,i)=>{
       const widths=[124,119,204], width=widths[i];
-      button(control,value,subjectX,37,i===subject&&mode==='list'?null:view(group,i),{width,kind:i===subject?'primary':'secondary'});
+      button(control,value,subjectX,37,i===subject?null:view({s:i}),{width,kind:i===subject?'primary':'secondary'});
       subjectX+=width+8;
     });
-    const hasConditions=Boolean(group||subject||mode!=='list');
+    const hasConditions=Boolean(group||subject||search||desc);
     button(control,'Сбросить',1013,79,hasConditions?change(defaultId):null,{kind:hasConditions?'secondary':'disabled',width:107});
-    if(selectedSearch)text(control,'Поиск по фамилии «Зверева»',17,89,{size:13,color:C.muted});
-    const relevant=resultRecords.filter(({s,c})=>(!group||groupNames[group]===c.group)&&(!subject||subjects[subject]===labelCourse(c))&&(!selectedSearch||s.id===demo.student))
-      .sort((a,b)=>nameOrder(a.s,b.s)*(mode==='desc'?-1:1));
-    const tableKey=(relevant.map(r=>r.s.id).join(',')||'empty')+(group||subject||selectedSearch?'':'/sortable');
+    if(search)text(control,'Поиск по фамилии «Зверева»',17,89,{size:13,color:C.muted});
+    const relevant=resultRecords.filter(({s,c})=>(!group||groupNames[group]===c.group)&&(!subject||subjects[subject]===labelCourse(c))&&(!search||s.id===demo.student))
+      .sort((a,b)=>nameOrder(a.s,b.s)*(desc?-1:1));
+    const tableKey=JSON.stringify([desc,relevant.map(({s,l})=>[s.id,l.id])]);
     if(!panes.has(tableKey)) {
       const member=makeComponent(`Таблица результатов · ${panes.size+1}`,CW,430,`TABLE-R-${panes.size+1}`);
       const rows=relevant.map(({l,s})=>({cells:resultCells(s,l,true),to:resultCard('s',s,l),highlight:s.id===demo.student,projectGrade:s.id===demo.student}));
       const visibleTable=table(member,{x:0,y:0,headers:['Студент','Группа','Дисциплина','Дата','Оценка','Состояние'],widths:resultWidths,rows,projection:true,
-        empty:rows.length?null:'В выбранной группе нет результатов по этой дисциплине. Смените дисциплину или сбросьте фильтры.',
-        sort:(!group&&!subject&&!selectedSearch)?true:null,desc:mode==='desc'});
+        empty:rows.length?null:'Измените условия поиска или сбросьте фильтры.',
+        sort:true,desc});
       frame(member,'Фон ниже списка',0,visibleTable.height,CW,member.height-visibleTable.height,C.bg);
       panes.set(tableKey,member);
     }
     const source=panes.get(tableKey);
     const instance=source.createInstance(); root.appendChild(instance); instance.x=0; instance.y=resultTableY-181;
-    if(!group&&!subject&&!selectedSearch){
-      const hotspot=frame(root,'Сортировка по студенту',0,resultTableY-181,262,43);
-      action(hotspot,'Поменять сортировку',mode==='desc'?change(defaultId):view(0,0,'desc'));
-    }
+    const hotspot=frame(root,'Сортировка по студенту',0,resultTableY-181,262,43);
+    action(hotspot,'Поменять сортировку',view({reverse:!desc}));
   });
-  const pane=filter.get(defaultId).createInstance();
-  f.appendChild(pane); pane.name='Выборка результатов'; pane.x=X; pane.y=181;
-  LAYERS_ABOVE_STATE.set('R-ALL',pane);
+  return filter.get(defaultId);
 }
 
 function pdfDialog() {

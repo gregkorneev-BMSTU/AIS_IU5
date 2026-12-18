@@ -24,6 +24,7 @@ async function run(command) {
   busy=true;
   try {
     show('Выполняется…');
+    if(command==='filters')await updateResultFilters();
     if(command==='audit')await audit();
     if(command==='probe')await probePlan();
     let built;

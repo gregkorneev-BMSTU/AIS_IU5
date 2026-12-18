@@ -227,7 +227,8 @@ const sampleStates=[
   ['D-PDF-SAVED','D-MAIN',{grade:'G-4-VIEW-0',pdf:'PDF-11-SAVED'}],
 ];
 function exportSpec(screens) {
-  return [...screens.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates,...referenceSamples()];
+  return [...screens.map(({id})=>[id,id,id==='S-PERSON-RYBINA'?{student:'U-1-VIEW'}:{}]),...sampleStates,
+    ...(screens.some(s=>s.id.startsWith('S-REF-'))?referenceSamples():[])];
 }
 
 // Follow only owned nodes. A master occurring inside a component instance is listed on
@@ -277,6 +278,10 @@ async function collectRegistry(page) {
   await library.loadAsync();
   const totals=inventory([page,library]);
   const specs=exportSpec(screens);
+  if(index.has('F-11-SEARCH-DESC'))specs.push(
+    ['R-BOTH-DESC','R-ALL',{grade:'G-2-VIEW-0',filters:'F-11-DESC'}],
+    ['R-BOTH-SEARCH','R-ALL',{grade:'G-2-VIEW-0',filters:'F-11-SEARCH-DESC'}],
+  );
   const registry={
     library:inventory([library]),
     page:page.id,start:page.flowStartingPoints[0]?.nodeId,fileKey:figma.fileKey||null,
@@ -364,4 +369,37 @@ async function finalizePrototype() {
   for(const other of figma.root.children.filter(n=>['Интерактивный прототип','Редактируемые экраны','Проверка Starter'].includes(n.name)))other.remove();
   for(const collection of (await figma.variables.getLocalVariableCollectionsAsync()))if(collection.name==='Проверка Starter')collection.remove();
   show('Проверенная страница и библиотека ЛР 3.1 готовы к экспорту FIG.');
+}
+
+// Replace only the generated selector. Preserve screen IDs, grade projection and flow links.
+async function updateResultFilters() {
+  await initialize();
+  screenPage=figma.currentPage;
+  if(screenPage.name!==PAGE)throw Error('Откройте страницу сценариев АИС ИУ5.');
+  const {index}=await collectRegistry(screenPage);
+  const old=index.get('F-00-LIST');
+  const pane=index.get('R-ALL')?.children.find(n=>n.type==='INSTANCE'&&n.name==='Выборка результатов');
+  if(!old||!pane||(await pane.getMainComponentAsync())?.id!==old.id||old.parent.type!=='COMPONENT_SET')
+    throw Error('Не найдена стандартная выборка результатов.');
+  if(index.has('F-11-SEARCH-DESC'))throw Error('Фильтры уже обновлены.');
+  const oldSet=old.parent;
+  const tables=[...index].filter(([id])=>/^TABLE-R-\d+$/.test(id)).map(([,node])=>node);
+  for(const [id,node] of index)if(id.startsWith('S-GRADE-'))SCREENS.set(id,node);
+  const before=new Set(screenPage.children.map(n=>n.id));
+  bankY=Math.max(...screenPage.children.map(n=>n.y+n.height))+96;
+  try {
+    const master=buildResultFilters();
+    const links=await linkNative();
+    const targets=new Map([...SCREENS,...VARIANTS]);
+    for(const {node} of LINKS)readTransition(node,targets);
+    pane.swapComponent(master);
+    if((await pane.getMainComponentAsync()).id!==master.id)throw Error('Не удалось заменить выборку.');
+    show(`Обновлено: ${VARIANTS.size} вариантов, ${links.length} переходов.`);
+  } catch(error) {
+    pane.swapComponent(old);
+    for(const node of screenPage.children)if(!before.has(node.id))node.remove();
+    throw error;
+  }
+  oldSet.remove();
+  for(const node of tables)node.remove();
 }
