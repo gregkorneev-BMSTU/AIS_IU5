@@ -24,6 +24,8 @@ async function run(command) {
   busy=true;
   try {
     show('Выполняется…');
+    if(command==='check-lists')await checkLists();
+    if(command==='lists')await updateLists();
     if(command==='documents')await updateDocumentFilters();
     if(command==='filters')await updateResultFilters();
     if(command==='audit')await audit();

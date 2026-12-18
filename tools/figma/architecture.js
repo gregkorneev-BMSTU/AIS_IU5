@@ -186,7 +186,8 @@ async function buildPrototype() {
     labelGroup('Компоненты и варианты',9600,-100);
     labelGroup('Навигация',-420,-100);
     labelGroup('Оверлеи',-1200,2550);
-    const transitions=await linkNative();
+    await linkNative();
+    await updateLists(true);
     const start=SCREENS.get('LOGIN');
     screenPage.flowStartingPoints=[{nodeId:start.id,name:'АИС ИУ5 · основной сценарий'}];
     screenPage.name=PAGE;
@@ -194,7 +195,7 @@ async function buildPrototype() {
     screenPage.selection=[start]; figma.viewport.scrollAndZoomIntoView([start]);
     await figma.setFileThumbnailNodeAsync(start);
     for(const obsolete of previous)obsolete.remove();
-    figma.notify(`Готово: ${SCREENS.size} фреймов, ${transitions.length} связей · вход ${start.id}`,{timeout:14000});
+    figma.notify(`Готово: ${SCREENS.size} фреймов, ${inventory([screenPage]).transitions} связей · вход ${start.id}`,{timeout:14000});
     return screenPage;
   } catch(error) {
     const library=figma.root.children.find(p=>p.name===LIBRARY);
