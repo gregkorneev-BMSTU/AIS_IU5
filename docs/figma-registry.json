@@ -19,12 +19,12 @@
   },
   "totals": {
     "frames": 58,
-    "components": 52,
+    "components": 56,
     "componentSets": 11,
-    "variants": 80,
-    "transitions": 380,
+    "variants": 105,
+    "transitions": 568,
     "overlays": 1,
-    "screenshots": 80
+    "screenshots": 82
   },
   "screens": [
     {
@@ -33,7 +33,15 @@
       "role": "Вход",
       "section": "Вход",
       "kind": "screen",
-      "node": "10368:7238"
+      "node": "10368:7238",
+      "mounts": [
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "RESTART",
@@ -41,7 +49,15 @@
       "role": "Вход",
       "section": "Вход",
       "kind": "screen",
-      "node": "10368:7265"
+      "node": "10368:7265",
+      "mounts": [
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-HOME",
@@ -49,7 +65,17 @@
       "role": "Преподаватель",
       "section": "Главная",
       "kind": "screen",
-      "node": "10368:7295"
+      "node": "10368:7295",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "NAV-T",
@@ -73,7 +99,17 @@
       "role": "Сотрудник кафедры",
       "section": "Главная",
       "kind": "screen",
-      "node": "10368:7425"
+      "node": "10368:7425",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "NAV-S",
@@ -89,7 +125,17 @@
       "role": "Преподаватель",
       "section": "Мои дисциплины",
       "kind": "screen",
-      "node": "10368:7614"
+      "node": "10368:7614",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-GROUPS",
@@ -97,7 +143,17 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:7691"
+      "node": "10368:7691",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-LESSONS",
@@ -105,7 +161,17 @@
       "role": "Преподаватель",
       "section": "Занятия",
       "kind": "screen",
-      "node": "10368:7765"
+      "node": "10368:7765",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-SUBJECT-MODELS",
@@ -113,7 +179,19 @@
       "role": "Преподаватель",
       "section": "Мои дисциплины",
       "kind": "screen",
-      "node": "10368:7842"
+      "node": "10368:7842",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-1",
+        "DETAIL-2",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-1",
@@ -137,7 +215,19 @@
       "role": "Преподаватель",
       "section": "Занятия",
       "kind": "screen",
-      "node": "10368:7933"
+      "node": "10368:7933",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-3",
+        "DETAIL-1",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-3",
@@ -153,7 +243,17 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:8034"
+      "node": "10368:8034",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-PERSON-AKULOV",
@@ -161,7 +261,19 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:8139"
+      "node": "10368:8139",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-1",
+        "DETAIL-3",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-PERSON-BEREZINA",
@@ -169,7 +281,19 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:8220"
+      "node": "10368:8220",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-1",
+        "DETAIL-3",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-PERSON-ZVEREVA",
@@ -177,7 +301,19 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:8301"
+      "node": "10368:8301",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-1",
+        "DETAIL-3",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-PERSON-KAZIN",
@@ -185,7 +321,19 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:8382"
+      "node": "10368:8382",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-1",
+        "DETAIL-3",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-PERSON-MOROZOVA",
@@ -193,7 +341,19 @@
       "role": "Преподаватель",
       "section": "Мои группы",
       "kind": "screen",
-      "node": "10368:8463"
+      "node": "10368:8463",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-1",
+        "DETAIL-3",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-DISC",
@@ -201,7 +361,17 @@
       "role": "Сотрудник кафедры",
       "section": "Дисциплины",
       "kind": "screen",
-      "node": "10368:8544"
+      "node": "10368:8544",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-GROUPS",
@@ -209,7 +379,17 @@
       "role": "Сотрудник кафедры",
       "section": "Учебные группы",
       "kind": "screen",
-      "node": "10368:8659"
+      "node": "10368:8659",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-LESSONS",
@@ -217,7 +397,17 @@
       "role": "Сотрудник кафедры",
       "section": "Занятия",
       "kind": "screen",
-      "node": "10368:8770"
+      "node": "10368:8770",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-SUBJECT-MODELS",
@@ -225,7 +415,20 @@
       "role": "Сотрудник кафедры",
       "section": "Дисциплины",
       "kind": "screen",
-      "node": "10368:8885"
+      "node": "10368:8885",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-4",
+        "DETAIL-5",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-4",
@@ -257,7 +460,19 @@
       "role": "Сотрудник кафедры",
       "section": "Занятия",
       "kind": "screen",
-      "node": "10368:9012"
+      "node": "10368:9012",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-7",
+        "DETAIL-4",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-7",
@@ -273,7 +488,20 @@
       "role": "Сотрудник кафедры",
       "section": "Дисциплины",
       "kind": "screen",
-      "node": "10368:9143"
+      "node": "10368:9143",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-8",
+        "DETAIL-9",
+        "DETAIL-10",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-8",
@@ -305,7 +533,19 @@
       "role": "Сотрудник кафедры",
       "section": "Занятия",
       "kind": "screen",
-      "node": "10368:9270"
+      "node": "10368:9270",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-11",
+        "DETAIL-8",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-11",
@@ -321,7 +561,17 @@
       "role": "Сотрудник кафедры",
       "section": "Учебные группы",
       "kind": "screen",
-      "node": "10368:9401"
+      "node": "10368:9401",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-GROUP-35",
@@ -329,7 +579,17 @@
       "role": "Сотрудник кафедры",
       "section": "Учебные группы",
       "kind": "screen",
-      "node": "10368:9541"
+      "node": "10368:9541",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "TABLE-GROUP-0",
@@ -353,7 +613,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:9691"
+      "node": "10368:9691",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-4",
+        "DETAIL-7",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-BEREZINA",
@@ -361,7 +633,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:9802"
+      "node": "10368:9802",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-4",
+        "DETAIL-7",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-ZVEREVA",
@@ -369,7 +653,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:9913"
+      "node": "10368:9913",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-4",
+        "DETAIL-7",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-KAZIN",
@@ -377,7 +673,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:10024"
+      "node": "10368:10024",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-4",
+        "DETAIL-7",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-MOROZOVA",
@@ -385,7 +693,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:10135"
+      "node": "10368:10135",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-4",
+        "DETAIL-7",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-SAVIN",
@@ -393,7 +713,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:10246"
+      "node": "10368:10246",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-8",
+        "DETAIL-11",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-TITOVA",
@@ -401,7 +733,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:10357"
+      "node": "10368:10357",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-8",
+        "DETAIL-11",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-PERSON-RYBINA",
@@ -409,7 +753,19 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:10468"
+      "node": "10368:10468",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-8",
+        "DETAIL-11",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-TEACHERS",
@@ -417,7 +773,17 @@
       "role": "Сотрудник кафедры",
       "section": "Преподаватели",
       "kind": "screen",
-      "node": "10368:10584"
+      "node": "10368:10584",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-TEACHER-GROMOV",
@@ -425,7 +791,20 @@
       "role": "Сотрудник кафедры",
       "section": "Преподаватели",
       "kind": "screen",
-      "node": "10368:10695"
+      "node": "10368:10695",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-7",
+        "DETAIL-4",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-TEACHER-BELOVA",
@@ -433,7 +812,20 @@
       "role": "Сотрудник кафедры",
       "section": "Преподаватели",
       "kind": "screen",
-      "node": "10368:10810"
+      "node": "10368:10810",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-11",
+        "DETAIL-8",
+        "DETAIL-10",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "S-STUDENTS",
@@ -441,7 +833,17 @@
       "role": "Сотрудник кафедры",
       "section": "Студенты",
       "kind": "screen",
-      "node": "10368:10925"
+      "node": "10368:10925",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "TABLE-STUDENTS-0",
@@ -465,7 +867,17 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11139"
+      "node": "10368:11139",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "T-GRADE-AKULOV-KEYS",
@@ -473,7 +885,21 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11252"
+      "node": "10368:11252",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-12",
+        "DETAIL-1",
+        "DETAIL-3",
+        "DETAIL-2",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-12",
@@ -489,7 +915,21 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11351"
+      "node": "10368:11351",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-13",
+        "DETAIL-1",
+        "DETAIL-3",
+        "DETAIL-2",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-13",
@@ -505,7 +945,21 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11450"
+      "node": "10368:11450",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-14",
+        "DETAIL-1",
+        "DETAIL-3",
+        "DETAIL-2",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-14",
@@ -521,7 +975,21 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11549"
+      "node": "10368:11549",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-15",
+        "DETAIL-1",
+        "DETAIL-3",
+        "DETAIL-2",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-15",
@@ -537,7 +1005,21 @@
       "role": "Преподаватель",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11648"
+      "node": "10368:11648",
+      "mounts": [
+        "NAV-T",
+        "NAV-EXIT",
+        "DETAIL-16",
+        "DETAIL-1",
+        "DETAIL-3",
+        "DETAIL-2",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-16",
@@ -553,7 +1035,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11747"
+      "node": "10368:11747",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-17",
+        "DETAIL-4",
+        "DETAIL-7",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-17",
@@ -569,7 +1065,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:11879"
+      "node": "10368:11879",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-18",
+        "DETAIL-4",
+        "DETAIL-7",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-18",
@@ -585,7 +1095,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:12011"
+      "node": "10368:12011",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-19",
+        "DETAIL-4",
+        "DETAIL-7",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-19",
@@ -601,7 +1125,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:12143"
+      "node": "10368:12143",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-20",
+        "DETAIL-4",
+        "DETAIL-7",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-20",
@@ -617,7 +1155,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:12275"
+      "node": "10368:12275",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-21",
+        "DETAIL-4",
+        "DETAIL-7",
+        "DETAIL-6",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-21",
@@ -633,7 +1185,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:12407"
+      "node": "10368:12407",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-22",
+        "DETAIL-8",
+        "DETAIL-11",
+        "DETAIL-10",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-22",
@@ -649,7 +1215,21 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:12539"
+      "node": "10368:12539",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "DETAIL-23",
+        "DETAIL-8",
+        "DETAIL-11",
+        "DETAIL-10",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "DETAIL-23",
@@ -665,143 +1245,18 @@
       "role": "Сотрудник кафедры",
       "section": "Результаты контроля",
       "kind": "screen",
-      "node": "10368:12671"
-    },
-    {
-      "id": "TABLE-R-1",
-      "title": "Таблица результатов · 1",
-      "role": "Система",
-      "section": "Компоненты",
-      "kind": "component",
-      "node": "10368:12790"
-    },
-    {
-      "id": "TABLE-R-2",
-      "title": "Таблица результатов · 2",
-      "role": "Система",
-      "section": "Компоненты",
-      "kind": "component",
-      "node": "10368:12877"
-    },
-    {
-      "id": "TABLE-R-3",
-      "title": "Таблица результатов · 3",
-      "role": "Система",
-      "section": "Компоненты",
-      "kind": "component",
-      "node": "10368:13091"
-    },
-    {
-      "id": "TABLE-R-4",
-      "title": "Таблица результатов · 4",
-      "role": "Система",
-      "section": "Компоненты",
-      "kind": "component",
-      "node": "10368:13305"
-    },
-    {
-      "id": "TABLE-R-5",
-      "title": "Таблица результатов · 5",
-      "role": "Система",
-      "section": "Компоненты",
-      "kind": "component",
-      "node": "10368:13472"
-    },
-    {
-      "id": "TABLE-R-6",
-      "title": "Таблица результатов · 6",
-      "role": "Система",
-      "section": "Компоненты",
-      "kind": "component",
-      "node": "10368:13779"
-    },
-    {
-      "id": "F-00-SEARCH",
-      "title": "Группа=0, Дисциплина=0, Режим=search",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:12758"
-    },
-    {
-      "id": "F-00-DESC",
-      "title": "Группа=0, Дисциплина=0, Режим=desc",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:12846"
-    },
-    {
-      "id": "F-00-LIST",
-      "title": "Группа=0, Дисциплина=0, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13060"
-    },
-    {
-      "id": "F-01-LIST",
-      "title": "Группа=0, Дисциплина=1, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13274"
-    },
-    {
-      "id": "F-02-LIST",
-      "title": "Группа=0, Дисциплина=2, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13441"
-    },
-    {
-      "id": "F-10-LIST",
-      "title": "Группа=1, Дисциплина=0, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13550"
-    },
-    {
-      "id": "F-11-LIST",
-      "title": "Группа=1, Дисциплина=1, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13649"
-    },
-    {
-      "id": "F-12-LIST",
-      "title": "Группа=1, Дисциплина=2, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13748"
-    },
-    {
-      "id": "F-20-LIST",
-      "title": "Группа=2, Дисциплина=0, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13823"
-    },
-    {
-      "id": "F-21-LIST",
-      "title": "Группа=2, Дисциплина=1, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13893"
-    },
-    {
-      "id": "F-22-LIST",
-      "title": "Группа=2, Дисциплина=2, Режим=list",
-      "role": "Система",
-      "section": "Выборка результатов",
-      "kind": "variant",
-      "node": "10368:13946"
+      "node": "10368:12671",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW",
+        "F-00-LIST"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "A-MAIN",
@@ -809,7 +1264,17 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "10368:14140"
+      "node": "10368:14140",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "A-OTHER",
@@ -817,7 +1282,17 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "10368:14280"
+      "node": "10368:14280",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "A-EMPTY",
@@ -825,7 +1300,17 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "10368:14420"
+      "node": "10368:14420",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "A-ATTENTION",
@@ -833,7 +1318,17 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "10368:14529"
+      "node": "10368:14529",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "ATTENTION-ZVEREVA",
@@ -857,7 +1352,17 @@
       "role": "Сотрудник кафедры",
       "section": "Успеваемость",
       "kind": "screen",
-      "node": "10368:14637"
+      "node": "10368:14637",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "D-LIST",
@@ -865,7 +1370,17 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "screen",
-      "node": "10368:14737"
+      "node": "10368:14737",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "D-MAIN",
@@ -873,7 +1388,17 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "screen",
-      "node": "10368:14852"
+      "node": "10368:14852",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "D-OTHER",
@@ -881,7 +1406,17 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "screen",
-      "node": "10368:14992"
+      "node": "10368:14992",
+      "mounts": [
+        "NAV-S",
+        "NAV-EXIT",
+        "G-0-VIEW-0",
+        "U-0-VIEW"
+      ],
+      "bridges": [
+        "grade",
+        "student"
+      ]
     },
     {
       "id": "O-PDF",
@@ -889,7 +1424,10 @@
       "role": "Сотрудник кафедры",
       "section": "Ведомости",
       "kind": "overlay",
-      "node": "10368:15117"
+      "node": "10368:15117",
+      "mounts": [
+        "PDF-00-OPTIONS"
+      ]
     },
     {
       "id": "PDF-00-OPTIONS",
@@ -985,7 +1523,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15357"
+      "node": "10368:15357",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-0-MENU-0",
@@ -993,7 +1534,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15426"
+      "node": "10368:15426",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-0-ERROR-0",
@@ -1001,7 +1545,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15500"
+      "node": "10368:15500",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-0-PICKED-2",
@@ -1009,7 +1556,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15570"
+      "node": "10368:15570",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-0-PICKED-4",
@@ -1017,7 +1567,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15639"
+      "node": "10368:15639",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-2-VIEW-0",
@@ -1033,7 +1586,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15760"
+      "node": "10368:15760",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-2-MENU-0",
@@ -1041,7 +1597,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15835"
+      "node": "10368:15835",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-2-PICKED-4",
@@ -1049,7 +1608,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:15918"
+      "node": "10368:15918",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-2-ENTERED-0",
@@ -1081,7 +1643,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:16155"
+      "node": "10368:16155",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-4-MENU-0",
@@ -1089,7 +1654,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:16224"
+      "node": "10368:16224",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-4-PICKED-2",
@@ -1097,7 +1665,10 @@
       "role": "Система",
       "section": "Оценка · общее состояние",
       "kind": "variant",
-      "node": "10368:16301"
+      "node": "10368:16301",
+      "mounts": [
+        "SHIELD-A"
+      ]
     },
     {
       "id": "G-4-ENTERED-0",
@@ -1121,7 +1692,10 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19201"
+      "node": "10368:19201",
+      "mounts": [
+        "TABLE-STUDENTS-0"
+      ]
     },
     {
       "id": "U-0-BLANK",
@@ -1129,7 +1703,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19290"
+      "node": "10368:19290",
+      "mounts": [
+        "TABLE-STUDENTS-0",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-0-SAMPLE",
@@ -1137,7 +1715,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19413"
+      "node": "10368:19413",
+      "mounts": [
+        "TABLE-STUDENTS-0",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-0-GROUP",
@@ -1145,7 +1727,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19535"
+      "node": "10368:19535",
+      "mounts": [
+        "TABLE-STUDENTS-0",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-0-READY",
@@ -1153,7 +1739,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19660"
+      "node": "10368:19660",
+      "mounts": [
+        "TABLE-STUDENTS-0",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-0-ERROR",
@@ -1161,7 +1751,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19782"
+      "node": "10368:19782",
+      "mounts": [
+        "TABLE-STUDENTS-0",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-0-GROUP-ERROR",
@@ -1169,7 +1763,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:19906"
+      "node": "10368:19906",
+      "mounts": [
+        "TABLE-STUDENTS-0",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-1-VIEW",
@@ -1177,7 +1775,10 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:20029"
+      "node": "10368:20029",
+      "mounts": [
+        "TABLE-STUDENTS-1"
+      ]
     },
     {
       "id": "U-1-CREATED",
@@ -1185,7 +1786,10 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:20131"
+      "node": "10368:20131",
+      "mounts": [
+        "TABLE-STUDENTS-1"
+      ]
     },
     {
       "id": "U-1-EDIT",
@@ -1193,7 +1797,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:20239"
+      "node": "10368:20239",
+      "mounts": [
+        "TABLE-STUDENTS-1",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-1-CHANGE",
@@ -1201,7 +1809,11 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:20359"
+      "node": "10368:20359",
+      "mounts": [
+        "TABLE-STUDENTS-1",
+        "SHIELD-A"
+      ]
     },
     {
       "id": "U-2-VIEW",
@@ -1209,7 +1821,10 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:20476"
+      "node": "10368:20476",
+      "mounts": [
+        "TABLE-STUDENTS-1"
+      ]
     },
     {
       "id": "U-2-UPDATED",
@@ -1217,7 +1832,486 @@
       "role": "Система",
       "section": "Карточка студента · общее состояние",
       "kind": "variant",
-      "node": "10368:20575"
+      "node": "10368:20575",
+      "mounts": [
+        "TABLE-STUDENTS-1"
+      ]
+    },
+    {
+      "id": "TABLE-R-1",
+      "title": "Таблица результатов · 1",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:14242"
+    },
+    {
+      "id": "TABLE-R-2",
+      "title": "Таблица результатов · 2",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:14456"
+    },
+    {
+      "id": "TABLE-R-3",
+      "title": "Таблица результатов · 3",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:14671"
+    },
+    {
+      "id": "TABLE-R-4",
+      "title": "Таблица результатов · 4",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:14766"
+    },
+    {
+      "id": "TABLE-R-5",
+      "title": "Таблица результатов · 5",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:14860"
+    },
+    {
+      "id": "TABLE-R-6",
+      "title": "Таблица результатов · 6",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:15034"
+    },
+    {
+      "id": "TABLE-R-7",
+      "title": "Таблица результатов · 7",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:15336"
+    },
+    {
+      "id": "TABLE-R-8",
+      "title": "Таблица результатов · 8",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:15452"
+    },
+    {
+      "id": "TABLE-R-9",
+      "title": "Таблица результатов · 9",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:15569"
+    },
+    {
+      "id": "TABLE-R-10",
+      "title": "Таблица результатов · 10",
+      "role": "Система",
+      "section": "Компоненты",
+      "kind": "component",
+      "node": "10393:15652"
+    },
+    {
+      "id": "F-00-LIST",
+      "title": "Группа=0, Дисциплина=0, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:14211",
+      "mounts": [
+        "TABLE-R-1"
+      ]
+    },
+    {
+      "id": "F-00-DESC",
+      "title": "Группа=0, Дисциплина=0, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:14425",
+      "mounts": [
+        "TABLE-R-2"
+      ]
+    },
+    {
+      "id": "F-00-SEARCH",
+      "title": "Группа=0, Дисциплина=0, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:14639",
+      "mounts": [
+        "TABLE-R-3"
+      ]
+    },
+    {
+      "id": "F-00-SEARCH-DESC",
+      "title": "Группа=0, Дисциплина=0, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:14734",
+      "mounts": [
+        "TABLE-R-4"
+      ]
+    },
+    {
+      "id": "F-01-LIST",
+      "title": "Группа=0, Дисциплина=1, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:14829",
+      "mounts": [
+        "TABLE-R-5"
+      ]
+    },
+    {
+      "id": "F-01-DESC",
+      "title": "Группа=0, Дисциплина=1, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15003",
+      "mounts": [
+        "TABLE-R-6"
+      ]
+    },
+    {
+      "id": "F-01-SEARCH",
+      "title": "Группа=0, Дисциплина=1, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15177",
+      "mounts": [
+        "TABLE-R-3"
+      ]
+    },
+    {
+      "id": "F-01-SEARCH-DESC",
+      "title": "Группа=0, Дисциплина=1, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15241",
+      "mounts": [
+        "TABLE-R-4"
+      ]
+    },
+    {
+      "id": "F-02-LIST",
+      "title": "Группа=0, Дисциплина=2, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15305",
+      "mounts": [
+        "TABLE-R-7"
+      ]
+    },
+    {
+      "id": "F-02-DESC",
+      "title": "Группа=0, Дисциплина=2, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15421",
+      "mounts": [
+        "TABLE-R-8"
+      ]
+    },
+    {
+      "id": "F-02-SEARCH",
+      "title": "Группа=0, Дисциплина=2, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15537",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-02-SEARCH-DESC",
+      "title": "Группа=0, Дисциплина=2, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15620",
+      "mounts": [
+        "TABLE-R-10"
+      ]
+    },
+    {
+      "id": "F-10-LIST",
+      "title": "Группа=1, Дисциплина=0, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15703",
+      "mounts": [
+        "TABLE-R-5"
+      ]
+    },
+    {
+      "id": "F-10-DESC",
+      "title": "Группа=1, Дисциплина=0, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15806",
+      "mounts": [
+        "TABLE-R-6"
+      ]
+    },
+    {
+      "id": "F-10-SEARCH",
+      "title": "Группа=1, Дисциплина=0, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15909",
+      "mounts": [
+        "TABLE-R-3"
+      ]
+    },
+    {
+      "id": "F-10-SEARCH-DESC",
+      "title": "Группа=1, Дисциплина=0, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:15973",
+      "mounts": [
+        "TABLE-R-4"
+      ]
+    },
+    {
+      "id": "F-11-LIST",
+      "title": "Группа=1, Дисциплина=1, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16037",
+      "mounts": [
+        "TABLE-R-5"
+      ]
+    },
+    {
+      "id": "F-11-DESC",
+      "title": "Группа=1, Дисциплина=1, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16140",
+      "mounts": [
+        "TABLE-R-6"
+      ]
+    },
+    {
+      "id": "F-11-SEARCH",
+      "title": "Группа=1, Дисциплина=1, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16243",
+      "mounts": [
+        "TABLE-R-3"
+      ]
+    },
+    {
+      "id": "F-11-SEARCH-DESC",
+      "title": "Группа=1, Дисциплина=1, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16307",
+      "mounts": [
+        "TABLE-R-4"
+      ]
+    },
+    {
+      "id": "F-12-LIST",
+      "title": "Группа=1, Дисциплина=2, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16371",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-12-DESC",
+      "title": "Группа=1, Дисциплина=2, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16428",
+      "mounts": [
+        "TABLE-R-10"
+      ]
+    },
+    {
+      "id": "F-12-SEARCH",
+      "title": "Группа=1, Дисциплина=2, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16485",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-12-SEARCH-DESC",
+      "title": "Группа=1, Дисциплина=2, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16543",
+      "mounts": [
+        "TABLE-R-10"
+      ]
+    },
+    {
+      "id": "F-20-LIST",
+      "title": "Группа=2, Дисциплина=0, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16601",
+      "mounts": [
+        "TABLE-R-7"
+      ]
+    },
+    {
+      "id": "F-20-DESC",
+      "title": "Группа=2, Дисциплина=0, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16675",
+      "mounts": [
+        "TABLE-R-8"
+      ]
+    },
+    {
+      "id": "F-20-SEARCH",
+      "title": "Группа=2, Дисциплина=0, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16749",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-20-SEARCH-DESC",
+      "title": "Группа=2, Дисциплина=0, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16807",
+      "mounts": [
+        "TABLE-R-10"
+      ]
+    },
+    {
+      "id": "F-21-LIST",
+      "title": "Группа=2, Дисциплина=1, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16865",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-21-DESC",
+      "title": "Группа=2, Дисциплина=1, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16922",
+      "mounts": [
+        "TABLE-R-10"
+      ]
+    },
+    {
+      "id": "F-21-SEARCH",
+      "title": "Группа=2, Дисциплина=1, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:16979",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-21-SEARCH-DESC",
+      "title": "Группа=2, Дисциплина=1, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:17037",
+      "mounts": [
+        "TABLE-R-10"
+      ]
+    },
+    {
+      "id": "F-22-LIST",
+      "title": "Группа=2, Дисциплина=2, Поиск=Все, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:17095",
+      "mounts": [
+        "TABLE-R-7"
+      ]
+    },
+    {
+      "id": "F-22-DESC",
+      "title": "Группа=2, Дисциплина=2, Поиск=Все, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:17169",
+      "mounts": [
+        "TABLE-R-8"
+      ]
+    },
+    {
+      "id": "F-22-SEARCH",
+      "title": "Группа=2, Дисциплина=2, Поиск=Зверева, Порядок=А–Я",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:17243",
+      "mounts": [
+        "TABLE-R-9"
+      ]
+    },
+    {
+      "id": "F-22-SEARCH-DESC",
+      "title": "Группа=2, Дисциплина=2, Поиск=Зверева, Порядок=Я–А",
+      "role": "Система",
+      "section": "Выборка результатов",
+      "kind": "variant",
+      "node": "10393:17301",
+      "mounts": [
+        "TABLE-R-10"
+      ]
     }
   ],
   "transitions": [
@@ -1240,7 +2334,8 @@
       "label": "Начать заново",
       "target": "RESTART",
       "type": "NAVIGATE",
-      "node": "10368:7262"
+      "node": "10368:7262",
+      "reset": true
     },
     {
       "from": "RESTART",
@@ -2356,657 +3451,6 @@
       "node": "10368:12634"
     },
     {
-      "from": "TABLE-R-1",
-      "label": "Зверева Вера Андреевна",
-      "target": "S-GRADE-ZVEREVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:12805"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Титова Инна Дмитриевна",
-      "target": "S-GRADE-TITOVA-FUNCTIONS",
-      "type": "NAVIGATE",
-      "node": "10368:12895"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Савин Егор Петрович",
-      "target": "S-GRADE-SAVIN-FUNCTIONS",
-      "type": "NAVIGATE",
-      "node": "10368:12905"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Морозова Лидия Игоревна",
-      "target": "S-GRADE-MOROZOVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:12915"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Казин Илья Романович",
-      "target": "S-GRADE-KAZIN-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:12925"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Зверева Вера Андреевна",
-      "target": "S-GRADE-ZVEREVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:12935"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Березина Нина Олеговна",
-      "target": "S-GRADE-BEREZINA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:12944"
-    },
-    {
-      "from": "TABLE-R-2",
-      "label": "Акулов Павел Денисович",
-      "target": "S-GRADE-AKULOV-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:12954"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Акулов Павел Денисович",
-      "target": "S-GRADE-AKULOV-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13109"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Березина Нина Олеговна",
-      "target": "S-GRADE-BEREZINA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13119"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Зверева Вера Андреевна",
-      "target": "S-GRADE-ZVEREVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13129"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Казин Илья Романович",
-      "target": "S-GRADE-KAZIN-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13138"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Морозова Лидия Игоревна",
-      "target": "S-GRADE-MOROZOVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13148"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Савин Егор Петрович",
-      "target": "S-GRADE-SAVIN-FUNCTIONS",
-      "type": "NAVIGATE",
-      "node": "10368:13158"
-    },
-    {
-      "from": "TABLE-R-3",
-      "label": "Титова Инна Дмитриевна",
-      "target": "S-GRADE-TITOVA-FUNCTIONS",
-      "type": "NAVIGATE",
-      "node": "10368:13168"
-    },
-    {
-      "from": "TABLE-R-4",
-      "label": "Акулов Павел Денисович",
-      "target": "S-GRADE-AKULOV-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13320"
-    },
-    {
-      "from": "TABLE-R-4",
-      "label": "Березина Нина Олеговна",
-      "target": "S-GRADE-BEREZINA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13330"
-    },
-    {
-      "from": "TABLE-R-4",
-      "label": "Зверева Вера Андреевна",
-      "target": "S-GRADE-ZVEREVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13340"
-    },
-    {
-      "from": "TABLE-R-4",
-      "label": "Казин Илья Романович",
-      "target": "S-GRADE-KAZIN-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13349"
-    },
-    {
-      "from": "TABLE-R-4",
-      "label": "Морозова Лидия Игоревна",
-      "target": "S-GRADE-MOROZOVA-KEYS",
-      "type": "NAVIGATE",
-      "node": "10368:13359"
-    },
-    {
-      "from": "TABLE-R-5",
-      "label": "Савин Егор Петрович",
-      "target": "S-GRADE-SAVIN-FUNCTIONS",
-      "type": "NAVIGATE",
-      "node": "10368:13487"
-    },
-    {
-      "from": "TABLE-R-5",
-      "label": "Титова Инна Дмитриевна",
-      "target": "S-GRADE-TITOVA-FUNCTIONS",
-      "type": "NAVIGATE",
-      "node": "10368:13497"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "Поиск по фамилии",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12761"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "Все группы",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12767"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "ИУ5-34Б",
-      "target": "F-10-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12770"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "ИУ5-35Б",
-      "target": "F-20-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12773"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "Все дисциплины",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12777"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "Модели данных",
-      "target": "F-01-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12780"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "Основы программирования",
-      "target": "F-02-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12783"
-    },
-    {
-      "from": "F-00-SEARCH",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12786"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:12849"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Все группы",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12855"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "ИУ5-34Б",
-      "target": "F-10-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12858"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "ИУ5-35Б",
-      "target": "F-20-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12861"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Все дисциплины",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12865"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Модели данных",
-      "target": "F-01-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12868"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Основы программирования",
-      "target": "F-02-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12871"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:12874"
-    },
-    {
-      "from": "F-00-DESC",
-      "label": "Поменять сортировку",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13059"
-    },
-    {
-      "from": "F-00-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13063"
-    },
-    {
-      "from": "F-00-LIST",
-      "label": "ИУ5-34Б",
-      "target": "F-10-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13072"
-    },
-    {
-      "from": "F-00-LIST",
-      "label": "ИУ5-35Б",
-      "target": "F-20-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13075"
-    },
-    {
-      "from": "F-00-LIST",
-      "label": "Модели данных",
-      "target": "F-01-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13082"
-    },
-    {
-      "from": "F-00-LIST",
-      "label": "Основы программирования",
-      "target": "F-02-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13085"
-    },
-    {
-      "from": "F-00-LIST",
-      "label": "Поменять сортировку",
-      "target": "F-00-DESC",
-      "type": "CHANGE_TO",
-      "node": "10368:13273"
-    },
-    {
-      "from": "F-01-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13277"
-    },
-    {
-      "from": "F-01-LIST",
-      "label": "ИУ5-34Б",
-      "target": "F-11-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13286"
-    },
-    {
-      "from": "F-01-LIST",
-      "label": "ИУ5-35Б",
-      "target": "F-21-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13289"
-    },
-    {
-      "from": "F-01-LIST",
-      "label": "Все дисциплины",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13293"
-    },
-    {
-      "from": "F-01-LIST",
-      "label": "Основы программирования",
-      "target": "F-02-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13299"
-    },
-    {
-      "from": "F-01-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13302"
-    },
-    {
-      "from": "F-02-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13444"
-    },
-    {
-      "from": "F-02-LIST",
-      "label": "ИУ5-34Б",
-      "target": "F-12-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13453"
-    },
-    {
-      "from": "F-02-LIST",
-      "label": "ИУ5-35Б",
-      "target": "F-22-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13456"
-    },
-    {
-      "from": "F-02-LIST",
-      "label": "Все дисциплины",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13460"
-    },
-    {
-      "from": "F-02-LIST",
-      "label": "Модели данных",
-      "target": "F-01-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13463"
-    },
-    {
-      "from": "F-02-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13469"
-    },
-    {
-      "from": "F-10-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13553"
-    },
-    {
-      "from": "F-10-LIST",
-      "label": "Все группы",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13559"
-    },
-    {
-      "from": "F-10-LIST",
-      "label": "ИУ5-35Б",
-      "target": "F-20-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13565"
-    },
-    {
-      "from": "F-10-LIST",
-      "label": "Модели данных",
-      "target": "F-11-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13572"
-    },
-    {
-      "from": "F-10-LIST",
-      "label": "Основы программирования",
-      "target": "F-12-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13575"
-    },
-    {
-      "from": "F-10-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13578"
-    },
-    {
-      "from": "F-11-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13652"
-    },
-    {
-      "from": "F-11-LIST",
-      "label": "Все группы",
-      "target": "F-01-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13658"
-    },
-    {
-      "from": "F-11-LIST",
-      "label": "ИУ5-35Б",
-      "target": "F-21-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13664"
-    },
-    {
-      "from": "F-11-LIST",
-      "label": "Все дисциплины",
-      "target": "F-10-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13668"
-    },
-    {
-      "from": "F-11-LIST",
-      "label": "Основы программирования",
-      "target": "F-12-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13674"
-    },
-    {
-      "from": "F-11-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13677"
-    },
-    {
-      "from": "F-12-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13751"
-    },
-    {
-      "from": "F-12-LIST",
-      "label": "Все группы",
-      "target": "F-02-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13757"
-    },
-    {
-      "from": "F-12-LIST",
-      "label": "ИУ5-35Б",
-      "target": "F-22-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13763"
-    },
-    {
-      "from": "F-12-LIST",
-      "label": "Все дисциплины",
-      "target": "F-10-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13767"
-    },
-    {
-      "from": "F-12-LIST",
-      "label": "Модели данных",
-      "target": "F-11-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13770"
-    },
-    {
-      "from": "F-12-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13776"
-    },
-    {
-      "from": "F-20-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13826"
-    },
-    {
-      "from": "F-20-LIST",
-      "label": "Все группы",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13832"
-    },
-    {
-      "from": "F-20-LIST",
-      "label": "ИУ5-34Б",
-      "target": "F-10-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13835"
-    },
-    {
-      "from": "F-20-LIST",
-      "label": "Модели данных",
-      "target": "F-21-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13845"
-    },
-    {
-      "from": "F-20-LIST",
-      "label": "Основы программирования",
-      "target": "F-22-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13848"
-    },
-    {
-      "from": "F-20-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13851"
-    },
-    {
-      "from": "F-21-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13896"
-    },
-    {
-      "from": "F-21-LIST",
-      "label": "Все группы",
-      "target": "F-01-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13902"
-    },
-    {
-      "from": "F-21-LIST",
-      "label": "ИУ5-34Б",
-      "target": "F-11-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13905"
-    },
-    {
-      "from": "F-21-LIST",
-      "label": "Все дисциплины",
-      "target": "F-20-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13912"
-    },
-    {
-      "from": "F-21-LIST",
-      "label": "Основы программирования",
-      "target": "F-22-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13918"
-    },
-    {
-      "from": "F-21-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13921"
-    },
-    {
-      "from": "F-22-LIST",
-      "label": "Поиск по фамилии",
-      "target": "F-00-SEARCH",
-      "type": "CHANGE_TO",
-      "node": "10368:13949"
-    },
-    {
-      "from": "F-22-LIST",
-      "label": "Все группы",
-      "target": "F-02-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13955"
-    },
-    {
-      "from": "F-22-LIST",
-      "label": "ИУ5-34Б",
-      "target": "F-12-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13958"
-    },
-    {
-      "from": "F-22-LIST",
-      "label": "Все дисциплины",
-      "target": "F-20-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13965"
-    },
-    {
-      "from": "F-22-LIST",
-      "label": "Модели данных",
-      "target": "F-21-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13968"
-    },
-    {
-      "from": "F-22-LIST",
-      "label": "Сбросить",
-      "target": "F-00-LIST",
-      "type": "CHANGE_TO",
-      "node": "10368:13974"
-    },
-    {
       "from": "A-MAIN",
       "label": "Ноябрь 2026",
       "target": "A-EMPTY",
@@ -3123,7 +3567,8 @@
       "label": "Сохранить",
       "target": "O-PDF",
       "type": "OVERLAY",
-      "node": "10368:14989"
+      "node": "10368:14989",
+      "reset": true
     },
     {
       "from": "D-OTHER",
@@ -3137,7 +3582,8 @@
       "label": "Сохранить",
       "target": "O-PDF",
       "type": "OVERLAY",
-      "node": "10368:15114"
+      "node": "10368:15114",
+      "reset": true
     },
     {
       "from": "PDF-00-OPTIONS",
@@ -3880,6 +4326,1973 @@
       "target": "U-2-UPDATED",
       "type": "CHANGE_TO",
       "node": "10368:20473"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Акулов Павел Денисович",
+      "target": "S-GRADE-AKULOV-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14260"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Березина Нина Олеговна",
+      "target": "S-GRADE-BEREZINA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14270"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Зверева Вера Андреевна",
+      "target": "S-GRADE-ZVEREVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14280"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Казин Илья Романович",
+      "target": "S-GRADE-KAZIN-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14289"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Морозова Лидия Игоревна",
+      "target": "S-GRADE-MOROZOVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14299"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Савин Егор Петрович",
+      "target": "S-GRADE-SAVIN-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:14309"
+    },
+    {
+      "from": "TABLE-R-1",
+      "label": "Титова Инна Дмитриевна",
+      "target": "S-GRADE-TITOVA-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:14319"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Титова Инна Дмитриевна",
+      "target": "S-GRADE-TITOVA-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:14474"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Савин Егор Петрович",
+      "target": "S-GRADE-SAVIN-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:14484"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Морозова Лидия Игоревна",
+      "target": "S-GRADE-MOROZOVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14494"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Казин Илья Романович",
+      "target": "S-GRADE-KAZIN-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14504"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Зверева Вера Андреевна",
+      "target": "S-GRADE-ZVEREVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14514"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Березина Нина Олеговна",
+      "target": "S-GRADE-BEREZINA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14523"
+    },
+    {
+      "from": "TABLE-R-2",
+      "label": "Акулов Павел Денисович",
+      "target": "S-GRADE-AKULOV-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14533"
+    },
+    {
+      "from": "TABLE-R-3",
+      "label": "Зверева Вера Андреевна",
+      "target": "S-GRADE-ZVEREVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14689"
+    },
+    {
+      "from": "TABLE-R-4",
+      "label": "Зверева Вера Андреевна",
+      "target": "S-GRADE-ZVEREVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14784"
+    },
+    {
+      "from": "TABLE-R-5",
+      "label": "Акулов Павел Денисович",
+      "target": "S-GRADE-AKULOV-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14878"
+    },
+    {
+      "from": "TABLE-R-5",
+      "label": "Березина Нина Олеговна",
+      "target": "S-GRADE-BEREZINA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14888"
+    },
+    {
+      "from": "TABLE-R-5",
+      "label": "Зверева Вера Андреевна",
+      "target": "S-GRADE-ZVEREVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14898"
+    },
+    {
+      "from": "TABLE-R-5",
+      "label": "Казин Илья Романович",
+      "target": "S-GRADE-KAZIN-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14907"
+    },
+    {
+      "from": "TABLE-R-5",
+      "label": "Морозова Лидия Игоревна",
+      "target": "S-GRADE-MOROZOVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:14917"
+    },
+    {
+      "from": "TABLE-R-6",
+      "label": "Морозова Лидия Игоревна",
+      "target": "S-GRADE-MOROZOVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:15052"
+    },
+    {
+      "from": "TABLE-R-6",
+      "label": "Казин Илья Романович",
+      "target": "S-GRADE-KAZIN-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:15062"
+    },
+    {
+      "from": "TABLE-R-6",
+      "label": "Зверева Вера Андреевна",
+      "target": "S-GRADE-ZVEREVA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:15072"
+    },
+    {
+      "from": "TABLE-R-6",
+      "label": "Березина Нина Олеговна",
+      "target": "S-GRADE-BEREZINA-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:15081"
+    },
+    {
+      "from": "TABLE-R-6",
+      "label": "Акулов Павел Денисович",
+      "target": "S-GRADE-AKULOV-KEYS",
+      "type": "NAVIGATE",
+      "node": "10393:15091"
+    },
+    {
+      "from": "TABLE-R-7",
+      "label": "Савин Егор Петрович",
+      "target": "S-GRADE-SAVIN-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:15354"
+    },
+    {
+      "from": "TABLE-R-7",
+      "label": "Титова Инна Дмитриевна",
+      "target": "S-GRADE-TITOVA-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:15364"
+    },
+    {
+      "from": "TABLE-R-8",
+      "label": "Титова Инна Дмитриевна",
+      "target": "S-GRADE-TITOVA-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:15470"
+    },
+    {
+      "from": "TABLE-R-8",
+      "label": "Савин Егор Петрович",
+      "target": "S-GRADE-SAVIN-FUNCTIONS",
+      "type": "NAVIGATE",
+      "node": "10393:15480"
+    },
+    {
+      "from": "F-00-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-00-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14214"
+    },
+    {
+      "from": "F-00-LIST",
+      "label": "ИУ5-34Б",
+      "target": "F-10-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14223"
+    },
+    {
+      "from": "F-00-LIST",
+      "label": "ИУ5-35Б",
+      "target": "F-20-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14226"
+    },
+    {
+      "from": "F-00-LIST",
+      "label": "Модели данных",
+      "target": "F-01-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14233"
+    },
+    {
+      "from": "F-00-LIST",
+      "label": "Основы программирования",
+      "target": "F-02-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14236"
+    },
+    {
+      "from": "F-00-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-00-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14424"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-00-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14428"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-10-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14437"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-20-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14440"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "Модели данных",
+      "target": "F-01-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14447"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "Основы программирования",
+      "target": "F-02-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14450"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14453"
+    },
+    {
+      "from": "F-00-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14638"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14642"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "ИУ5-34Б",
+      "target": "F-10-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14651"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "ИУ5-35Б",
+      "target": "F-20-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14654"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "Модели данных",
+      "target": "F-01-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14661"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "Основы программирования",
+      "target": "F-02-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14664"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14667"
+    },
+    {
+      "from": "F-00-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-00-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14733"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-00-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14737"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-10-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14746"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-20-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14749"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "Модели данных",
+      "target": "F-01-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14756"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "Основы программирования",
+      "target": "F-02-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:14759"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14762"
+    },
+    {
+      "from": "F-00-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-00-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14828"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-01-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:14832"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "ИУ5-34Б",
+      "target": "F-11-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14841"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "ИУ5-35Б",
+      "target": "F-21-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14844"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "Все дисциплины",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14848"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "Основы программирования",
+      "target": "F-02-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14854"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:14857"
+    },
+    {
+      "from": "F-01-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-01-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15002"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-01-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15006"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-11-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15015"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-21-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15018"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "Все дисциплины",
+      "target": "F-00-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15022"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "Основы программирования",
+      "target": "F-02-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15028"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15031"
+    },
+    {
+      "from": "F-01-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-01-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15176"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-01-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15180"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "ИУ5-34Б",
+      "target": "F-11-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15189"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "ИУ5-35Б",
+      "target": "F-21-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15192"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "Все дисциплины",
+      "target": "F-00-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15196"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "Основы программирования",
+      "target": "F-02-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15202"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15205"
+    },
+    {
+      "from": "F-01-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-01-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15240"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-01-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15244"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-11-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15253"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-21-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15256"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "Все дисциплины",
+      "target": "F-00-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15260"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "Основы программирования",
+      "target": "F-02-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15266"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15269"
+    },
+    {
+      "from": "F-01-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-01-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15304"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-02-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15308"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "ИУ5-34Б",
+      "target": "F-12-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15317"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "ИУ5-35Б",
+      "target": "F-22-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15320"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "Все дисциплины",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15324"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "Модели данных",
+      "target": "F-01-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15327"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15333"
+    },
+    {
+      "from": "F-02-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-02-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15420"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-02-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15424"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-12-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15433"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-22-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15436"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "Все дисциплины",
+      "target": "F-00-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15440"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "Модели данных",
+      "target": "F-01-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15443"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15449"
+    },
+    {
+      "from": "F-02-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-02-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15536"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-02-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15540"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "ИУ5-34Б",
+      "target": "F-12-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15549"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "ИУ5-35Б",
+      "target": "F-22-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15552"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "Все дисциплины",
+      "target": "F-00-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15556"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "Модели данных",
+      "target": "F-01-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15559"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15565"
+    },
+    {
+      "from": "F-02-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-02-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15619"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-02-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15623"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-12-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15632"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-22-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15635"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "Все дисциплины",
+      "target": "F-00-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15639"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "Модели данных",
+      "target": "F-01-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15642"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15648"
+    },
+    {
+      "from": "F-02-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-02-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15702"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-10-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15706"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "Все группы",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15712"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "ИУ5-35Б",
+      "target": "F-20-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15718"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "Модели данных",
+      "target": "F-11-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15725"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "Основы программирования",
+      "target": "F-12-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15728"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15731"
+    },
+    {
+      "from": "F-10-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-10-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15805"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-10-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15809"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "Все группы",
+      "target": "F-00-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15815"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-20-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15821"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "Модели данных",
+      "target": "F-11-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15828"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "Основы программирования",
+      "target": "F-12-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15831"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15834"
+    },
+    {
+      "from": "F-10-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-10-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15908"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-10-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15912"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "Все группы",
+      "target": "F-00-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15918"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "ИУ5-35Б",
+      "target": "F-20-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15924"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "Модели данных",
+      "target": "F-11-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15931"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "Основы программирования",
+      "target": "F-12-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:15934"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:15937"
+    },
+    {
+      "from": "F-10-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-10-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15972"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-10-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15976"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "Все группы",
+      "target": "F-00-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15982"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-20-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15988"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "Модели данных",
+      "target": "F-11-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15995"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "Основы программирования",
+      "target": "F-12-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:15998"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16001"
+    },
+    {
+      "from": "F-10-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-10-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16036"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-11-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16040"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "Все группы",
+      "target": "F-01-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16046"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "ИУ5-35Б",
+      "target": "F-21-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16052"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "Все дисциплины",
+      "target": "F-10-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16056"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "Основы программирования",
+      "target": "F-12-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16062"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16065"
+    },
+    {
+      "from": "F-11-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-11-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16139"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-11-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16143"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "Все группы",
+      "target": "F-01-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16149"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-21-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16155"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "Все дисциплины",
+      "target": "F-10-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16159"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "Основы программирования",
+      "target": "F-12-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16165"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16168"
+    },
+    {
+      "from": "F-11-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-11-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16242"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-11-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16246"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "Все группы",
+      "target": "F-01-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16252"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "ИУ5-35Б",
+      "target": "F-21-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16258"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "Все дисциплины",
+      "target": "F-10-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16262"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "Основы программирования",
+      "target": "F-12-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16268"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16271"
+    },
+    {
+      "from": "F-11-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-11-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16306"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-11-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16310"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "Все группы",
+      "target": "F-01-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16316"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-21-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16322"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "Все дисциплины",
+      "target": "F-10-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16326"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "Основы программирования",
+      "target": "F-12-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16332"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16335"
+    },
+    {
+      "from": "F-11-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-11-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16370"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-12-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16374"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "Все группы",
+      "target": "F-02-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16380"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "ИУ5-35Б",
+      "target": "F-22-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16386"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "Все дисциплины",
+      "target": "F-10-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16390"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "Модели данных",
+      "target": "F-11-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16393"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16399"
+    },
+    {
+      "from": "F-12-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-12-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16427"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-12-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16431"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "Все группы",
+      "target": "F-02-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16437"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-22-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16443"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "Все дисциплины",
+      "target": "F-10-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16447"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "Модели данных",
+      "target": "F-11-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16450"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16456"
+    },
+    {
+      "from": "F-12-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-12-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16484"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-12-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16488"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "Все группы",
+      "target": "F-02-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16494"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "ИУ5-35Б",
+      "target": "F-22-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16500"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "Все дисциплины",
+      "target": "F-10-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16504"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "Модели данных",
+      "target": "F-11-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16507"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16513"
+    },
+    {
+      "from": "F-12-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-12-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16542"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-12-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16546"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "Все группы",
+      "target": "F-02-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16552"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "ИУ5-35Б",
+      "target": "F-22-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16558"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "Все дисциплины",
+      "target": "F-10-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16562"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "Модели данных",
+      "target": "F-11-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16565"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16571"
+    },
+    {
+      "from": "F-12-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-12-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16600"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-20-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16604"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "Все группы",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16610"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "ИУ5-34Б",
+      "target": "F-10-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16613"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "Модели данных",
+      "target": "F-21-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16623"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "Основы программирования",
+      "target": "F-22-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16626"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16629"
+    },
+    {
+      "from": "F-20-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-20-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16674"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-20-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16678"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "Все группы",
+      "target": "F-00-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16684"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-10-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16687"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "Модели данных",
+      "target": "F-21-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16697"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "Основы программирования",
+      "target": "F-22-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16700"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16703"
+    },
+    {
+      "from": "F-20-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-20-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16748"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-20-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16752"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "Все группы",
+      "target": "F-00-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16758"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "ИУ5-34Б",
+      "target": "F-10-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16761"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "Модели данных",
+      "target": "F-21-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16771"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "Основы программирования",
+      "target": "F-22-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16774"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16777"
+    },
+    {
+      "from": "F-20-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-20-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16806"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-20-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16810"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "Все группы",
+      "target": "F-00-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16816"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-10-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16819"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "Модели данных",
+      "target": "F-21-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16829"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "Основы программирования",
+      "target": "F-22-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16832"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16835"
+    },
+    {
+      "from": "F-20-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-20-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16864"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-21-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16868"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "Все группы",
+      "target": "F-01-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16874"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "ИУ5-34Б",
+      "target": "F-11-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16877"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "Все дисциплины",
+      "target": "F-20-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16884"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "Основы программирования",
+      "target": "F-22-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16890"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16893"
+    },
+    {
+      "from": "F-21-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-21-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16921"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-21-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16925"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "Все группы",
+      "target": "F-01-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16931"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-11-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16934"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "Все дисциплины",
+      "target": "F-20-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16941"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "Основы программирования",
+      "target": "F-22-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:16947"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16950"
+    },
+    {
+      "from": "F-21-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-21-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16978"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-21-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:16982"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "Все группы",
+      "target": "F-01-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16988"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "ИУ5-34Б",
+      "target": "F-11-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16991"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "Все дисциплины",
+      "target": "F-20-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:16998"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "Основы программирования",
+      "target": "F-22-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17004"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17007"
+    },
+    {
+      "from": "F-21-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-21-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17036"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-21-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17040"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "Все группы",
+      "target": "F-01-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17046"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-11-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17049"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "Все дисциплины",
+      "target": "F-20-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17056"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "Основы программирования",
+      "target": "F-22-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17062"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17065"
+    },
+    {
+      "from": "F-21-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-21-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17094"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "Поиск по фамилии",
+      "target": "F-22-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17098"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "Все группы",
+      "target": "F-02-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17104"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "ИУ5-34Б",
+      "target": "F-12-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17107"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "Все дисциплины",
+      "target": "F-20-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17114"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "Модели данных",
+      "target": "F-21-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17117"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17123"
+    },
+    {
+      "from": "F-22-LIST",
+      "label": "Поменять сортировку",
+      "target": "F-22-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17168"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-22-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17172"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "Все группы",
+      "target": "F-02-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17178"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-12-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17181"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "Все дисциплины",
+      "target": "F-20-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17188"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "Модели данных",
+      "target": "F-21-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17191"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17197"
+    },
+    {
+      "from": "F-22-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-22-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17242"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "Поиск по фамилии",
+      "target": "F-22-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17246"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "Все группы",
+      "target": "F-02-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17252"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "ИУ5-34Б",
+      "target": "F-12-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17255"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "Все дисциплины",
+      "target": "F-20-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17262"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "Модели данных",
+      "target": "F-21-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17265"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17271"
+    },
+    {
+      "from": "F-22-SEARCH",
+      "label": "Поменять сортировку",
+      "target": "F-22-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17300"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "Поиск по фамилии",
+      "target": "F-22-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17304"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "Все группы",
+      "target": "F-02-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17310"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "ИУ5-34Б",
+      "target": "F-12-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17313"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "Все дисциплины",
+      "target": "F-20-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17320"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "Модели данных",
+      "target": "F-21-SEARCH-DESC",
+      "type": "CHANGE_TO",
+      "node": "10393:17323"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "Сбросить",
+      "target": "F-00-LIST",
+      "type": "CHANGE_TO",
+      "node": "10393:17329"
+    },
+    {
+      "from": "F-22-SEARCH-DESC",
+      "label": "Поменять сортировку",
+      "target": "F-22-SEARCH",
+      "type": "CHANGE_TO",
+      "node": "10393:17358"
     }
   ],
   "screenshots": [
@@ -4331,6 +6744,22 @@
       "states": {
         "grade": "G-4-VIEW-0",
         "pdf": "PDF-11-SAVED"
+      }
+    },
+    {
+      "name": "R-BOTH-DESC",
+      "screen": "R-ALL",
+      "states": {
+        "grade": "G-2-VIEW-0",
+        "filters": "F-11-DESC"
+      }
+    },
+    {
+      "name": "R-BOTH-SEARCH",
+      "screen": "R-ALL",
+      "states": {
+        "grade": "G-2-VIEW-0",
+        "filters": "F-11-SEARCH-DESC"
       }
     }
   ]

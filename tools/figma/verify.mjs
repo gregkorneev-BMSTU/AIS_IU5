@@ -1,3 +1,4 @@
+import { checkFilters } from './verify-filters.mjs';
 import { checkReferenceSource, checkReferenceRegistry } from './verify-reference.mjs';
 import { dataset } from './dataset.mjs';
 import { readFile, readdir } from 'node:fs/promises';
@@ -36,9 +37,10 @@ assert(!data.results.some(r=>r.student===data.target.student&&r.lesson===data.ta
 assert(data.newStudent.email.endsWith('@example.test')&&data.newStudent.updatedEmail.endsWith('@example.test'));
 assert(!data.courses.some(c=>c.group===data.groups[0].number&&c.discipline===data.disciplines[1].id));
 console.log('PASS: связи, шкала, исходное состояние, внесение и коррекция, второй контроль, пустое пересечение.');
+const registry=process.argv[2]?JSON.parse(await readFile(process.argv[2],'utf8')):null;
+await checkFilters(data,registry);
 await checkReferenceSource();
-if (!process.argv[2]) process.exit(0);
-const registry = JSON.parse(await readFile(process.argv[2], 'utf8'));
+if (!registry) process.exit(0);
 const index = new Map(registry.screens.map(s=>[s.id,s]));
 assert.equal(index.size,registry.screens.length);
 assert.equal(index.get('LOGIN').node,registry.start);
@@ -107,7 +109,7 @@ for(const {screen,states} of registry.screenshots) {
 if(registry.screens.some(s=>s.id.startsWith('S-REF-')))await checkReferenceRegistry(registry);
 else {
   assert.equal(registry.totals.frames,58);
-  console.warn('Архивный реестр без справочника. Новые слои и переходы по нему не проверены.');
+  console.warn('Реестр без справочника. Проверка экранов справочника пропущена.');
 }
 if (process.argv[3]) {
   const files=(await readdir(process.argv[3])).filter(name=>name.endsWith('.png'));

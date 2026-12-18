@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+
+export async function checkFilters(DATA,registry) {
+  const states=new Map();
+  let current;
+  function action(_,label,route) {
+    if(route) current.links.set(label,route.to);
+  }
+  const source=await Promise.all(['renderer.js','screens.js'].map(name=>readFile(new URL(name,import.meta.url),'utf8')));
+  vm.runInNewContext(source.join('\n')+`
+    ({frame,text,action,field,button,table}=stubs);
+    buildResultFilters();
+  `,{
+    DATA,
+    stubs:{
+      frame:()=>({}), text(){}, action,
+      field:(p,label,v,x,y,w,opts)=>action(p,label,opts.to),
+      button:(p,label,x,y,to)=>action(p,label,to),
+      table(member,opts){member.opts=opts;return {height:0};},
+    },
+    makeComponent:()=>({createInstance(){return this;}}),
+    buildSet(name,models,w,h,draw) {
+      for(const model of models) {
+        current={links:new Map()};
+        states.set(model.id,current);
+        draw({appendChild(instance){current.table=instance.opts;}},model);
+      }
+      return states;
+    },
+  });
+  const groups=['Все группы',...DATA.groups.map(g=>g.number)];
+  const subjects=['Все дисциплины',...DATA.disciplines.map(d=>d.name)];
+  const id=(g,s,q,d)=>`F-${g}${s}-${['LIST','DESC','SEARCH','SEARCH-DESC'][2*q+d]}`;
+  assert.equal(states.size,36);
+  for(const g of groups.keys())for(const s of subjects.keys())
+    for(const q of [0,1])for(const d of [0,1]) {
+      const key=id(g,s,q,d);
+      const {links,table}=states.get(key);
+      const names=DATA.students.filter(student=>
+        (!g||student.group===groups[g])&&(!q||student.name.startsWith('Зверева '))&&
+        (!s||DATA.courses.some(c=>c.group===student.group&&c.discipline===DATA.disciplines[s-1].id))
+      ).map(student=>student.name).sort((a,b)=>a.localeCompare(b,'ru'));
+      if(d)names.reverse();
+      assert.deepEqual(Array.from(table.rows,row=>row.cells[0]),names,key);
+      assert.equal(table.desc,Boolean(d));
+      assert(table.sort);
+      assert.equal(Boolean(table.empty),!names.length);
+      const expected=new Map([['Поиск по фамилии',id(g,s,1-q,d)],['Поменять сортировку',id(g,s,q,1-d)]]);
+      groups.forEach((v,i)=>{if(i!==g)expected.set(v,id(i,s,q,d));});
+      subjects.forEach((v,i)=>{if(i!==s)expected.set(v,id(g,i,q,d));});
+      if(g||s||q||d)expected.set('Сбросить','F-00-LIST');
+      assert.deepEqual(links,expected,key);
+      if(registry) {
+        const actual=registry.transitions.filter(t=>t.from===key);
+        assert.equal(actual.length,expected.size,key);
+        assert(actual.every(t=>t.type==='CHANGE_TO'),key);
+        assert.deepEqual(new Map(actual.map(t=>[t.label,t.target])),expected,key);
+      }
+    }
+  console.log('PASS: 36 выборок и 251 переход между ними.');
+}
