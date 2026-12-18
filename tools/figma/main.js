@@ -24,6 +24,7 @@ async function run(command) {
   busy=true;
   try {
     show('Выполняется…');
+    if(command==='remove-surname')await removeTeacherSurname();
     if(command==='check-lists')await checkLists();
     if(command==='lists')await updateLists();
     if(command==='documents')await updateDocumentFilters();

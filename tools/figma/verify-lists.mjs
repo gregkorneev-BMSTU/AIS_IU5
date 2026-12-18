@@ -26,12 +26,13 @@ const render=vm.runInNewContext(files.join('\n')+`
 for(const grade of [0,2,4]){
   render(grade);
   const base='LIST-T-RESULTS-'+grade+'-';
-  for(let search=0;search<=1;search++)for(let mark=0;mark<=4;mark++)for(let status=0;status<=2;status++){
-    const id=base+[search,mark,status].join('-');
+  for(let mark=0;mark<=4;mark++)for(let status=0;status<=2;status++){
+    const id=base+[0,mark,status].join('-');
     const {rows,links}=states.get(id);
-    const expected=[5,4,grade,3,2].filter((n,i)=>(!search||i===2)&&(!mark||n===mark+1)&&(!status||Boolean(n)===(status===2)));
+    const expected=[5,4,grade,3,2].filter(n=>(!mark||n===mark+1)&&(!status||Boolean(n)===(status===2)));
     assert.deepEqual(Array.from(rows,r=>Number(r.cells[2])||0),expected);
-    if(search||mark||status)assert.equal(links.get('Сбросить'),base+'0-0-0');
+    assert.ok(!links.has('Зверева'));
+    if(mark||status)assert.equal(links.get('Сбросить'),base+'0-0-0');
     for(const to of links.values())if(to)assert.ok(states.has(to)&&to!==id);
   }
 }

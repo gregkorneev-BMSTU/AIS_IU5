@@ -4,7 +4,6 @@ function listOptions(id,rows) {
   const column=(i,label=v=>v)=>values(i).map(v=>[label(v),r=>r.cells[i]===v]);
   const surname=v=>v.split(' ')[0];
   if(id.startsWith('T-RESULTS'))return [
-    [['Зверева',r=>r.cells[0]===targetStudent.name]],
     scale.map(n=>[String(n),r=>r.cells[2]===String(n)]),
     [['Без оценки',r=>r.cells[2]==='—'],['С оценкой',r=>r.cells[2]!=='—']]
   ];
@@ -18,15 +17,16 @@ function listOptions(id,rows) {
 function listMaster(id,options) {
   const {rows,w}=options;
   const groups=listOptions(id,rows);
-  const key=choice=>'LIST-'+id+'-'+choice.join('-');
+  // Preserve the published variant IDs with the surname selector off.
+  const result=id.startsWith('T-RESULTS');
+  const key=choice=>'LIST-'+id+(result?'-0-':'-')+choice.join('-');
   const choices=groups.reduce((all,group)=>all.flatMap(a=>[0,...group.map((_,i)=>i+1)].map(n=>a.concat(n))),[[]]);
   const models=choices.map(choice=>({choice,id:key(choice)}));
-  const result=id.startsWith('T-RESULTS');
   const height=52+85+Math.max(140,47*rows.length);
   const variants=buildSet('Фильтры · '+id,models,w,height,(root,{choice})=>{
     let x=0;
     groups.forEach((group,i)=>{
-      if(result&&i===1){text(root,'Оценка',x,9,{size:14,color:C.body});x+=64;}
+      if(result&&i===0){text(root,'Оценка',x,9,{size:14,color:C.body});x+=64;}
       group.forEach(([label],j)=>{
         const selected=choice[i]===j+1;
         const next=choice.slice();
@@ -119,7 +119,29 @@ async function checkLists(){
   const index=new Map(nodes.filter(n=>n.getPluginData('screen')).map(n=>[screenId(n),n]));
   const links=nodes.filter(n=>n.getPluginData('action')&&parentPosition(n).id.startsWith('LIST-'));
   for(const node of links)readTransition(node,index);
-  const ids=['T-RESULTS','S-STUDENTS','S-DISC','T-GROUP-34','LIST-T-RESULTS-0-0-0-1','LIST-T-RESULTS-2-0-1-0','LIST-T-RESULTS-4-1-3-0'];
+  const ids=['T-RESULTS','S-STUDENTS','S-DISC','T-GROUP-34','LIST-T-RESULTS-0-0-0-1','LIST-T-RESULTS-2-0-1-0','LIST-T-RESULTS-4-0-3-0'];
   for(const id of ids)await upload(id+'.png',await index.get(id).exportAsync({format:'PNG'}));
   await upload('registry.json',utf8(JSON.stringify({links:links.length,ids})));
+}
+
+// Keep existing instances and their interactions in the published file.
+async function removeTeacherSurname(){
+  await initialize();
+  if(figma.currentPage.name!==PAGE)throw Error('Откройте страницу сценариев.');
+  const variants=ownedNodes(figma.currentPage).filter(n=>n.type==='COMPONENT'&&n.getPluginData('screen')&&/^LIST-T-RESULTS-\d-/.test(screenId(n)));
+  const unused=variants.filter(n=>screenId(n).split('-')[4]==='1');
+  const keep=variants.filter(n=>!unused.includes(n));
+  if(unused.length!==45||keep.length!==45)throw Error('Неожиданный набор вариантов.');
+  const changes=keep.map(n=>{
+    const button=n.children.find(c=>c.name==='Переход: Зверева');
+    const label=n.children.find(c=>c.type==='TEXT'&&c.characters==='Оценка');
+    if(!button||!label)throw Error(screenId(n));
+    return {button,offset:label.x,controls:n.children.filter(c=>c.x>=label.x&&c.x<n.width-110)};
+  });
+  for(const {button,offset,controls} of changes){
+    for(const c of controls)c.x-=offset;
+    button.remove();
+  }
+  for(const n of unused)n.remove();
+  await checkLists();
 }
