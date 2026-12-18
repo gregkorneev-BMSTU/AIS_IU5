@@ -383,9 +383,9 @@ function studentAddForm(parent,mode) {
   if(mode==='group')menu(p,'Учебные группы',371,375,335,[[person.group,to('ready'),false]]);
 }
 
-function resultSelection(group=0,subject=0,search=false,desc=false) {
+function resultSelection(group=0,subject=0,search=false,desc=false,type=0,date=0) {
   const mode=search?(desc?'SEARCH-DESC':'SEARCH'):(desc?'DESC':'LIST');
-  return `F-${group}${subject}-${mode}`;
+  return `F-${group}${subject}-${mode}`+(type||date?`-T${type}D${date}`:'');
 }
 const resultTableY=328;
 const resultWidths=[262,112,251,111,82,308];
@@ -409,34 +409,41 @@ function staffFilters() {
 function buildResultFilters() {
   const groupNames=['Все группы',...DATA.groups.map(g=>g.number)];
   const subjects=['Все дисциплины',...DATA.disciplines.map(d=>d.name)];
+  const types=['Все виды',...new Set(DATA.lessons.map(l=>l.controlType))];
+  const dates=['Все даты',...new Set(DATA.lessons.map(l=>formatDate(l.date)))];
   const models=[];
+  for(const type of types.keys())for(const date of dates.keys())
   for(const group of groupNames.keys())for(const subject of subjects.keys()) {
     for(const search of [false,true])for(const desc of [false,true]) {
-      const label=`Группа=${group}, Дисциплина=${subject}, Поиск=${search?'Зверева':'Все'}, Порядок=${desc?'Я–А':'А–Я'}`;
-      models.push({id:resultSelection(group,subject,search,desc),label,group,subject,search,desc});
+      const label=`Группа=${group}, Дисциплина=${subject}, Поиск=${search?'Зверева':'Все'}, Порядок=${desc?'Я–А':'А–Я'}, Контроль=${type}, Дата=${date}`;
+      models.push({id:resultSelection(group,subject,search,desc,type,date),label,group,subject,search,desc,type,date});
     }
   }
   const defaultId=resultSelection();
   const panes=new Map();
-  const filter=buildSet('Выборка результатов',models,CW,509,(root,{group,subject,search,desc})=>{
-    const control=frame(root,'Поиск и фильтры',0,0,CW,124,C.white,{radius:10,border:C.border});
-    const view=({g=group,s=subject,find=search,reverse=desc})=>change(resultSelection(g,s,find,reverse));
-    field(control,'Поиск по фамилии',search?'Зверева':'Зверева · найти',16,13,215,
+  const filter=buildSet('Выборка результатов',models,CW,577,(root,{group,subject,search,desc,type,date})=>{
+    const control=frame(root,'Поиск и фильтры',0,0,CW,132,C.white,{radius:10,border:C.border});
+    const view=({g=group,s=subject,find=search,reverse=desc,t=type,d=date})=>change(resultSelection(g,s,find,reverse,t,d));
+    field(control,'Поиск по фамилии',search?'Зверева':'Зверева · найти',16,10,215,
       {icon:'search',placeholder:!search,to:view({find:!search})});
-    text(control,'Группа',249,13,{size:13,weight:'semibold',color:C.body});
-    groupNames.forEach((value,i)=>button(control,value,249+i*103,37,
-      i===group?null:view({g:i}),{width:97,kind:i===group?'primary':'secondary'}));
-    text(control,'Дисциплина',568,13,{size:13,weight:'semibold',color:C.body});
-    let subjectX=568;
-    subjects.forEach((value,i)=>{
-      const widths=[124,119,204], width=widths[i];
-      button(control,value,subjectX,37,i===subject?null:view({s:i}),{width,kind:i===subject?'primary':'secondary'});
-      subjectX+=width+8;
-    });
-    const hasConditions=Boolean(group||subject||search||desc);
-    button(control,'Сбросить',1013,79,hasConditions?change(defaultId):null,{kind:hasConditions?'secondary':'disabled',width:107});
-    if(search)text(control,'Поиск по фамилии «Зверева»',17,89,{size:13,color:C.muted});
-    const relevant=resultRecords.filter(({s,c})=>(!group||groupNames[group]===c.group)&&(!subject||subjects[subject]===labelCourse(c))&&(!search||s.id===demo.student))
+    function options(values,selected,x,y,widths,prop) {
+      values.forEach((value,i)=>{
+        const width=widths[i];
+        button(control,value,x,y,i===selected?null:view({[prop]:i}),{width,kind:i===selected?'primary':'secondary'});
+        x+=width+8;
+      });
+    }
+    text(control,'Группа',249,10,{size:13,weight:'semibold',color:C.body});
+    options(groupNames,group,249,34,[101,101,101],'g');
+    text(control,'Дисциплина',586,10,{size:13,weight:'semibold',color:C.body});
+    options(subjects,subject,586,34,[148,139,231],'s');
+    options(types,type,16,83,[100,185,253],'t');
+    options(dates,date,586,83,[100,119,119],'d');
+    const hasConditions=Boolean(group||subject||search||desc||type||date);
+    button(control,'Сбросить',997,83,hasConditions?change(defaultId):null,{kind:hasConditions?'secondary':'disabled',width:123});
+    const relevant=resultRecords.filter(({s,c,l})=>
+      (!group||groupNames[group]===c.group)&&(!subject||subjects[subject]===labelCourse(c))&&
+      (!type||types[type]===l.controlType)&&(!date||dates[date]===formatDate(l.date))&&(!search||s.id===demo.student))
       .sort((a,b)=>nameOrder(a.s,b.s)*(desc?-1:1));
     const tableKey=JSON.stringify([desc,relevant.map(({s,l})=>[s.id,l.id])]);
     if(!panes.has(tableKey)) {

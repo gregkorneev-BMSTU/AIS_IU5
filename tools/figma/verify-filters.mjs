@@ -32,34 +32,42 @@ export async function checkFilters(DATA,registry) {
   });
   const groups=['Все группы',...DATA.groups.map(g=>g.number)];
   const subjects=['Все дисциплины',...DATA.disciplines.map(d=>d.name)];
-  const id=(g,s,q,d)=>`F-${g}${s}-${['LIST','DESC','SEARCH','SEARCH-DESC'][2*q+d]}`;
-  assert.equal(states.size,36);
-  for(const g of groups.keys())for(const s of subjects.keys())
-    for(const q of [0,1])for(const d of [0,1]) {
-      const key=id(g,s,q,d);
-      const {links,table}=states.get(key);
-      const names=DATA.students.filter(student=>
-        (!g||student.group===groups[g])&&(!q||student.name.startsWith('Зверева '))&&
-        (!s||DATA.courses.some(c=>c.group===student.group&&c.discipline===DATA.disciplines[s-1].id))
-      ).map(student=>student.name).sort((a,b)=>a.localeCompare(b,'ru'));
-      if(d)names.reverse();
-      assert.deepEqual(Array.from(table.rows,row=>row.cells[0]),names,key);
-      assert.equal(table.desc,Boolean(d));
-      assert(table.sort);
-      assert.equal(Boolean(table.empty),!names.length);
-      const expected=new Map([['Поиск по фамилии',id(g,s,1-q,d)],['Поменять сортировку',id(g,s,q,1-d)]]);
-      groups.forEach((v,i)=>{if(i!==g)expected.set(v,id(i,s,q,d));});
-      subjects.forEach((v,i)=>{if(i!==s)expected.set(v,id(g,i,q,d));});
-      if(g||s||q||d)expected.set('Сбросить','F-00-LIST');
-      assert.deepEqual(links,expected,key);
-      if(registry) {
-        const actual=registry.transitions.filter(t=>t.from===key);
-        assert.equal(actual.length,expected.size,key);
-        assert(actual.every(t=>t.type==='CHANGE_TO'),key);
-        assert.deepEqual(new Map(actual.map(t=>[t.label,t.target])),expected,key);
+  const types=['Все виды',...DATA.lessons.map(l=>l.controlType)];
+  const dates=['Все даты',...DATA.lessons.map(l=>l.date.split('-').reverse().join('.'))];
+  assert.equal(states.size,324);
+  for(const t of types.keys())for(const date of dates.keys()) {
+    const id=(g,s,q,d,k=t,r=date)=>`F-${g}${s}-${['LIST','DESC','SEARCH','SEARCH-DESC'][2*q+d]}`+(k||r?`-T${k}D${r}`:'');
+
+    for(const g of groups.keys())for(const s of subjects.keys())
+      for(const q of [0,1])for(const d of [0,1]) {
+        const key=id(g,s,q,d);
+        const {links,table}=states.get(key);
+        const names=DATA.students.filter(student=>
+          (!g||student.group===groups[g])&&(!q||student.name.startsWith('Зверева '))&&
+          DATA.courses.some(c=>c.group===student.group&&(!s||c.discipline===DATA.disciplines[s-1].id)&&
+            DATA.lessons.some(l=>l.course===c.id&&(!t||l.controlType===types[t])&&(!date||l.date===DATA.lessons[date-1].date)))
+        ).map(student=>student.name).sort((a,b)=>a.localeCompare(b,'ru'));
+        if(d)names.reverse();
+        assert.deepEqual(Array.from(table.rows,row=>row.cells[0]),names,key);
+        assert.equal(table.desc,Boolean(d));
+        assert(table.sort);
+        assert.equal(Boolean(table.empty),!names.length);
+        const expected=new Map([['Поиск по фамилии',id(g,s,1-q,d)],['Поменять сортировку',id(g,s,q,1-d)]]);
+        groups.forEach((v,i)=>{if(i!==g)expected.set(v,id(i,s,q,d));});
+        subjects.forEach((v,i)=>{if(i!==s)expected.set(v,id(g,i,q,d));});
+        types.forEach((v,i)=>{if(i!==t)expected.set(v,id(g,s,q,d,i,date));});
+        dates.forEach((v,i)=>{if(i!==date)expected.set(v,id(g,s,q,d,t,i));});
+        if(g||s||q||d||t||date)expected.set('Сбросить','F-00-LIST');
+        assert.deepEqual(links,expected,key);
+        if(registry) {
+          const actual=registry.transitions.filter(t=>t.from===key);
+          assert.equal(actual.length,expected.size,key);
+          assert(actual.every(t=>t.type==='CHANGE_TO'),key);
+          assert.deepEqual(new Map(actual.map(t=>[t.label,t.target])),expected,key);
+        }
       }
-    }
-  console.log('PASS: 36 выборок и 251 переход между ними.');
+  }
+  console.log('PASS: 324 выборки и 3563 перехода между ними.');
 }
 
 export async function checkDocumentFilters(DATA) {

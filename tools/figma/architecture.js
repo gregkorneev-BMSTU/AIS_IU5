@@ -25,7 +25,9 @@ function buildSet(name,models,w,h,draw) {
   for(const [index,model] of models.entries()) {
     const component=figma.createComponent(); screenPage.appendChild(component);
     component.resize(w,h); component.fills=[]; component.name=model.label||`Состояние=${model.id}`;
-    component.x=9600; component.y=firstY+index*(h+24);
+    const rowsPerColumn=72;
+    component.x=9600+Math.floor(index/rowsPerColumn)*(w+24);
+    component.y=firstY+(index%rowsPerColumn)*(h+24);
     tag(component,model.id,model.label||model.id,'Система',name,'variant');
     draw(component,model);
     variants.set(model.id,component);
@@ -381,7 +383,7 @@ async function updateResultFilters() {
   const pane=index.get('R-ALL')?.children.find(n=>n.type==='INSTANCE'&&n.name==='Выборка результатов');
   if(!old||!pane||(await pane.getMainComponentAsync())?.id!==old.id||old.parent.type!=='COMPONENT_SET')
     throw Error('Не найдена стандартная выборка результатов.');
-  if(index.has('F-11-SEARCH-DESC'))throw Error('Фильтры уже обновлены.');
+  if(index.has('F-00-LIST-T1D0'))throw Error('Фильтры уже обновлены.');
   const oldSet=old.parent;
   const tables=[...index].filter(([id])=>/^TABLE-R-\d+$/.test(id)).map(([,node])=>node);
   for(const [id,node] of index)if(id.startsWith('S-GRADE-'))SCREENS.set(id,node);
